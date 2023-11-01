@@ -12,7 +12,7 @@ export function Header() {
   const toggleMobileMenu = () => setIsMobileOpen(!isMobileOpen)
 
   return (
-    <nav className="m-12">
+    <nav className="">
       <div className="mx-auto">
         <div className="relative flex h-16 items-center justify-between">
           <div className="flex items-center">
