@@ -26,7 +26,7 @@ export function Header() {
 
             <Link href="/">Home</Link>
             <Link href="/about">About</Link>
-          </div>
+          </div> 
           </div>
           <div className="flex items-center">
             <ThemeSwitcher />
