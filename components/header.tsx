@@ -20,19 +20,21 @@ export function Header() {
               {process.env.NEXT_PUBLIC_SITE_NAME}
             </Link>
           </div>
-          <div className="hidden sm:ml-12 sm:flex sm:items-center space-x-6 text-sm font-medium">
+          <div className="flex sm:items-center space-x-6 text-sm font-medium sm:ml-12 hidden">
+
             <Link href="/">Home</Link>
             <Link href="/about">About</Link>
           </div>
           <div className="flex items-center">
             <ThemeSwitcher />
             <button
-              onClick={toggleMobileMenu}
-              type="button"
-              className="inline-flex items-center justify-center rounded-md p-2 text-black sm:hidden focus:outline-none"
-              aria-controls="mobile-menu"
-              aria-expanded="false"
-            >
+  onClick={toggleMobileMenu}
+  type="button"
+  className="inline-flex items-center justify-center p-2 text-black rounded-md sm:hidden focus:outline-none"
+  aria-controls="mobile-menu"
+  aria-expanded="false"
+>
+
               <span className="sr-only">Open main menu</span>
               <MenuIcon className="h-5 w-5" />
             </button>
