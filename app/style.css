@@ -1,0 +1,114 @@
+/* Define your styles in an external CSS file */
+.text-container {
+    display: inline-block;
+    
+    border: 2px solid transparent; /* Initial border style */
+
+   
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  padding: 10px;
+  border: 2px solid transparent; /* Initial border style */
+  max-width: 400px; /* Set the maximum width to 200px */
+  overflow: hidden; /* Hide content that exceeds the max width */
+  }
+  
+  @keyframes pulse-border {
+    0% {
+      border-color: green;
+      transform: scale(1);
+    }
+    50% {
+      border-color: green;
+      transform: scale(1.1);
+    }
+    100% {
+      border-color: green;
+      transform: scale(1);
+    }
+  }
+  
+  .pulsing-border {
+    animation: pulse-border 2s infinite; /* Apply pulsing animation to the border */
+  }
+  
+  .styled-text {
+    font-size: 14px;
+    font-weight: normal;
+    color: inherit;
+    padding-left: 5px;
+  }
+  
+  .green-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: green;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite; /* Apply pulsing animation to the dot */
+    
+  }
+  
+  @keyframes pulse-dot {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .button-container {
+    display: flex;
+    align-items: center;
+  }
+  
+  .button {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-top: 10px;
+    
+    text-decoration: none;
+    border: none;
+    border-radius: 50px; /* This creates a circular button with a radius of 50 */
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .create {
+    background-color: #007BFF;
+    color: #fff;
+  }
+
+  .button:hover {
+    background-color: #0056b3; /* Change the background color on hover */
+  }
+  
+  .icon {
+    display: inline-block; /* Ensure the SVG is displayed inline */
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  
+  .text {
+    display: inline-block; /* Ensure the text is displayed inline */
+  }
+  
+  .subscribe-button {
+   
+    background-color: #38943d; /* Change the color to your preference */
+    color: #000000;
+       
+  }
+  
+  .subscribe-button:hover {
+    background-color: #29a329; /* Change the background color on hover */
+  }
+  
