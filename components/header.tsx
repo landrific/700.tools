@@ -40,7 +40,7 @@ export function Header() {
 
 
               <span className="sr-only">Open main menu</span>
-              <MenuIcon className="h-5 w-5" />
+              <MenuIcon className="h-5 w-5" style={{color: '#2b90a7'}} />
             </button>
           </div>
         </div>
