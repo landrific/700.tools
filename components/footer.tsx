@@ -4,6 +4,10 @@ import { LinkedinIcon, TwitterIcon, InstagramIcon } from "lucide-react";
 
 
 export function Footer() {
+  const twitter = process.env.NEXT_PUBLIC_TWITTER_HANDLE;
+  const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_HANDLE;
+  const instagram = process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE;
+
   return (
     <footer className="mt-24 flex justify-center">
       <div className="space-y-12 pt-16">
@@ -19,30 +23,19 @@ export function Footer() {
         <div className="flex items-center justify-center">
   <a
     target="_blank"
-    href="https://twitter.com/nextjs"
+    href={"https://twitter.com/"+twitter}
     rel="noopener noreferrer"
     aria-label="Twitter"
     className="mr-2" // Add margin-right for spacing
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      className="r-18jsvk2 r-4qtqp9 r-yyyyoo r-rxcuwo r-1777fci r-m327ed r-dnmrzs r-494qqr r-bnwqim r-1plcrui r-lrvibr"
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-    </svg>
+    
+   
+<svg className="fill-current" height="20" viewBox="0 0 1200 1227" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"></path></svg>
   </a>
 
   <a
     target="_blank"
-    href="https://www.linkedin.com/"
+    href={"https://www.linkedin.com/in/"+linkedin}
     rel="noopener noreferrer"
     aria-label="LinkedIn"
     className="mr-2" // Add margin-right for spacing
@@ -52,7 +45,7 @@ export function Footer() {
 
   <a
     target="_blank"
-    href="https://www.instagram.com/"
+    href={"https://www.instagram.com/"+instagram}
     rel="noopener noreferrer"
     aria-label="Instagram"
   >

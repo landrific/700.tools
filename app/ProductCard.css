@@ -24,9 +24,16 @@
 .product-card img {
   max-width: 100%;
   height: auto;
+  
   align-self: center; /* Center vertically within the card content */
   border-radius: 10px;
+  margin: 10px;
 }
+
+
+
+
+/* Additional styles for the image if needed */
 
 .product-title {
   font-size: 24px;
@@ -42,8 +49,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 100px; /* You can adjust the height as needed */
+  
+  height: 50vh;
 }
 
 .no-items-found p {
@@ -57,7 +64,7 @@
   border: 1px solid #ccc;
   border-radius: 20px; /* Adjust the radius as needed */
   padding: 10px;
-  margin-bottom: 20px; /* Add spacing between the search bar and results */
+ 
 }
 
 .search-bar input {

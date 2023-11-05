@@ -6,7 +6,7 @@ import "./globals.css"
 import { fontSans } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 
-const title = "600.tools"
+const title = "700.tools"
 const description =
   "A Next.js markdown blog for developers using the new App Router."
 export const metadata = {
@@ -63,6 +63,9 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
+      <head>
+        
+      </head>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
@@ -70,9 +73,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="mx-auto max-w-2xl px-4 ">
+          <div className="mx-auto max-w-2xl px-4 " >
             <Header />
-            <main>{children}</main>
+            <main className="mb-12">{children}</main>
             <Footer />
           </div>
         </ThemeProvider>

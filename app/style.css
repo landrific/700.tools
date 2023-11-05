@@ -8,9 +8,9 @@
   align-items: center;
   margin-bottom: 20px;
   margin-top: 20px;
-  padding: 10px;
+  
   border: 2px solid transparent; /* Initial border style */
-  max-width: 400px; /* Set the maximum width to 200px */
+  
   overflow: hidden; /* Hide content that exceeds the max width */
   }
   
@@ -63,31 +63,18 @@
   }
 
   .button-container {
-    display: flex;
+    
     align-items: center;
   }
   
-  .button {
-    display: inline-block;
-    padding: 5px 10px;
-    margin-top: 10px;
-    
-    text-decoration: none;
-    border: none;
-    border-radius: 50px; /* This creates a circular button with a radius of 50 */
-    text-align: center;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
+ 
   
   .create {
     background-color: #007BFF;
     color: #fff;
   }
 
-  .button:hover {
-    background-color: #0056b3; /* Change the background color on hover */
-  }
+  
   
   .icon {
     display: inline-block; /* Ensure the SVG is displayed inline */
@@ -112,3 +99,49 @@
     background-color: #29a329; /* Change the background color on hover */
   }
   
+
+/* Add this CSS in your style.css or equivalent stylesheet */
+
+.product-card-wrapper {
+  position: relative;
+}
+
+.promoted-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+}
+
+
+/* Styles for larger screens */
+.button-container {
+  display: flex;
+  align-items: center;
+}
+
+.button-container a {
+  text-decoration: none;
+}
+
+.buttons {
+  flex-direction: column;
+   
+}
+/* Styles for smaller screens */
+@media screen and (max-width: 768px) {
+  .button-container {
+    flex-direction: column;
+    
+  }
+
+  
+  .search-bar {
+    
+    margin-top: 10px;
+  }
+}

@@ -6,7 +6,12 @@ const nextConfig = {
   swcMinify: true,
   experimental: {
     appDir: true,
+    
   },
+  apiRoutes: {
+    upload: "/api/upload",
+  },
+  
 }
 
 module.exports = withContentlayer(nextConfig)

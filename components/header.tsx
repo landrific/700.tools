@@ -1,5 +1,5 @@
 "use client"
-
+import { Image } from "@nextui-org/react"
 import { useState } from "react"
 import Link from "next/link"
 import { MenuIcon } from "lucide-react"
@@ -12,12 +12,12 @@ export function Header() {
   const toggleMobileMenu = () => setIsMobileOpen(!isMobileOpen)
 
   return (
-    <nav className="">
+    <nav style={{paddingTop: '10px', paddingBottom: '10px'}}>
       <div className="mx-auto">
         <div className="relative flex h-16 items-center justify-between">
           <div className="flex items-center">
             <Link href="/" className="text-3xl font-black">
-              {process.env.NEXT_PUBLIC_SITE_NAME}
+              <Image src="/logo.png" width="130px" height="30px" />
             </Link>
           </div>
 

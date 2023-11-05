@@ -6,10 +6,23 @@ import { allPosts } from "contentlayer/generated"
 import { format, parseISO } from "date-fns"
 import { ArrowRightIcon } from "lucide-react"
 import { NewspaperIcon } from "lucide-react"
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
 
+import { Badge } from "@/components/ui/badge"
+
+import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
+ 
+import { Button2 } from "@/components/ui/button"
+
+import { RocketIcon } from "@radix-ui/react-icons"
 import "./style.css"
 import './ProductCard.css';
+
 
 
 import {
@@ -24,6 +37,11 @@ import {
 
 
 import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button} from "@nextui-org/react";
+import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Input, useDisclosure} from "@nextui-org/react";
+
+
+import {MailIcon} from './MailIcon';
+
 
 
 
@@ -33,14 +51,39 @@ const products = [
     id: 1,
     name: 'Landrific Ai',
     type: 'Shopify App',
+    promoted: 'yes',
     slogan: 'Sell digital products with 0% fee',
     image: '/logo.png',
+    twitter: "ismailelkasmi1",
+    date: "02/11/2023",
   },
   {
     id: 2,
     name: 'Landrific Ai',
     type: 'SaaS',
+    promoted: 'yes',
     slogan: 'get you gpt',
+    date: "03/11/2023",
+    image:
+      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+  },
+  {
+    id: 5,
+    name: '5',
+    type: 'SaaS',
+    promoted: 'no',
+    slogan: 'get you gpt',
+    date: "04/10/2023", // A newer date
+    image:
+      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+  },
+  {
+    id: 3,
+    name: '3',
+    type: 'SaaS',
+    promoted: 'no',
+    slogan: 'get you gpt',
+    date: "03/10/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -48,6 +91,17 @@ const products = [
 
 
 export default function Home() {
+  const {isOpen, onOpen, onClose} = useDisclosure();
+  const {onOpenChange} = useDisclosure();
+
+  const [backdrop, setBackdrop] = React.useState('opaque')
+
+  const backdrops = ["opaque", "blur", "transparent"];
+
+  const handleOpen = (backdrop: any) => {
+    setBackdrop(backdrop)
+    onOpen();
+  }
 
   const [selectedKeys, setSelectedKeys] = React.useState(new Set(["text"]));
 
@@ -73,14 +127,78 @@ export default function Home() {
     setShowFilters(false); // Close the dropdown when an option is selected
   };
 
-  const filteredProducts = products.filter(
-    (product) =>
-      (selectedFilter === 'All' || product.type === selectedFilter) &&
-      (product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.slogan.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.type.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  const [isLoading, setIsLoading] = useState(false);
 
+  const handleClick = () => {
+    setIsLoading(true);
+
+    // Simulate an asynchronous operation (e.g., an API call)
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 5000); // Replace this with your actual async operation
+  };
+
+  const [isLoading2, setIsLoading2] = useState(false);
+
+  const handleClick2 = () => {
+    setIsLoading2(true);
+
+    // Simulate an asynchronous operation (e.g., an API call)
+    setTimeout(() => {
+      setIsLoading2(false);
+    }, 5000); // Replace this with your actual async operation
+  };
+
+  const promotedProducts = products.filter((product) => product.promoted === 'yes');
+  const nonPromotedProducts = products.filter((product) => product.promoted !== 'yes');
+
+ 
+  
+  // Sort promotedProducts so that newer dates come first, and then sort them by date
+  promotedProducts.sort((a, b) => {
+    const dateA = new Date(a.date?.split('/').reverse().join('/'));
+    const dateB = new Date(b.date?.split('/').reverse().join('/'));
+  
+    if (dateA > dateB) {
+      return -1; // Sort newer dates first
+    } else if (dateA < dateB) {
+      return 1;
+    } else {
+      return 0; // Dates are equal, no change in order
+    }
+  });
+  
+ 
+  
+
+// Sort promotedProducts so that newer dates come first, and then sort them by date
+nonPromotedProducts.sort((a, b) => {
+  const dateA = new Date(a.date?.split('/').reverse().join('/'));
+  const dateB = new Date(b.date?.split('/').reverse().join('/'));
+
+  if (dateA > dateB) {
+    return -1; // Sort newer dates first
+  } else if (dateA < dateB) {
+    return 1;
+  } else {
+    return 0; // Dates are equal, no change in order
+  }
+});
+
+  // Combine promoted and non-promoted products
+  const sortedProducts = [...promotedProducts, ...nonPromotedProducts];
+
+  const filteredProducts = sortedProducts.filter((product) => {
+    const filterMatch =
+      selectedFilter === 'All' || product.type === selectedFilter;
+  
+    const searchMatch =
+      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.slogan.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.type.toLowerCase().includes(searchTerm.toLowerCase());
+  
+    return filterMatch && searchMatch;
+  });
 
   const filterOptions = [
     { value: 'All', label: 'All' },
@@ -90,39 +208,47 @@ export default function Home() {
     { value: 'Shopify', label: 'Shopify', icon: 'shopify-icon.png' },
     // Add more options as needed
   ];
+
+  
+   
+
   return (
     <>
     <div>
-  
+    <Alert>
+      <RocketIcon className="h-4 w-4" />
+      <AlertTitle>Heads up!</AlertTitle>
+      <AlertDescription>
+      <span className="green-dot"></span>
+      <span className="styled-text">Only 700 Spots Remaining</span>
+      <br/>
+      Your Access to the Ultimate List of 700 Tools. <br/>
+      Hand-Selected and Human-Maintained. <p/>
+      </AlertDescription>
+    </Alert>
+
 
     <div className="text-container">
-      <span className="green-dot"></span>
-      <span className="styled-text">Only 600 Spots Remaining</span>
-      <br/>
-      Your Access to the Ultimate List of 600 Tools. <br/>
-      Hand-Selected and Human-Maintained. <p/>
+    <div className="button-container space-x-3">
+  
+  <div className="buttons space-x-2" >
+<Link href={"/tools/create"} >
+    <Button radius="full" color="primary"  isLoading={isLoading} onClick={handleClick} >
+    {isLoading ? 'Loading...' : <><b>+</b>Submit Tool</>}
+      </Button>
+</Link>
 
-      <div className="button-container space-x-2">
-  <a className="button create" href="/tools/create">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="icon">
-      <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"></path>
-    </svg>
-    <span className="text">Submit tool</span>
-  </a>
-  <a className="button subscribe-button" href="subscribe-link">
-    <svg xmlns="http://w3.org/2000/svg" className="icon" height="1em" viewBox="0 0 512 512">
-      <path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
-    </svg>
-    <span className="text">Subscribe</span>
-  </a>
-</div>
 
-    </div>
+      
+<Link href={"/subscribe"} >
+      <Button onPress={onOpen} radius="full" color="primary"  isLoading={isLoading2} onClick={handleClick2} >
+      {isLoading2 ? 'Loading...' : <><EnvelopeClosedIcon /> Subscribe</>}
 
-    
-
-<div>
-<div className="search-bar">
+      </Button>
+      </Link>
+      </div>
+      
+      <div className="search-bar">
         <input
           type="text"
           placeholder="Search..."
@@ -133,34 +259,59 @@ export default function Home() {
           Filters
         </button>
       </div>
+  
+</div>
 
-      
-   
-      
+    </div>
 
- {filteredProducts.length > 0 ? (
+    
+
+<div>
+
+
+      {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
             <Link key={product.id} href={`/${product.id}`}>
-              <div className="product-card">
-                <img
-                  src={product.image}
-                  alt="Product Image"
-                  height={50}
-                  width={50}
-                />
-                <div className="card-content">
-                  <h2 className="product-title">{product.name}</h2>
-                  <p className="product-slogan">{product.slogan}</p>
+              <div className="product-card-wrapper">
+                {product.promoted === 'yes' && (
+                  <div className="promoted-badge"><Badge>Promoted</Badge></div>
+                )} 
+                
+                {product.promoted !== 'yes' && 
+                  (new Date() - new Date(product.date?.split('/').reverse().join('/'))) < 7 * 24 * 60 * 60 * 1000 && 
+                  (
+                  <div className="promoted-badge"><Badge>New</Badge></div>
+                )
+                
+                }
+                <div className="product-card">
+                  <img
+                    src={product.image}
+                    alt="Product Image"
+                    height={80}
+                    width={80}
+                  />
+                  <div className="card-content">
+                    <h2 className="product-title">{product.name}</h2>
+                    <p className="product-slogan">{product.slogan}</p>
+
+
+                    {product.twitter ? (
+                    <small style={{paddingTop: '10px'}}>by <Link style={{color: '#3b6a31'}} href={"https://x.com/" + product.twitter } about="_blank">@{product.twitter}</Link>
+                    
+                    </small> ) : null
+}
+                  </div>
                 </div>
               </div>
             </Link>
-         ))
-         ) : (
+          ))
+        ) : (
           <div className="no-items-found">
-          <p>No items found</p>
-          
-        </div>
-         )}
+            <p>No items found</p>
+          </div>
+        )}
+
       </div>
     
     
