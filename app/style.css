@@ -108,8 +108,8 @@
 
 .promoted-badge {
   position: absolute;
-  top: -10px;
-  right: -10px;
+  top: -17px;
+  right: 0px;
   
   color: #fff;
   padding: 4px 8px;
@@ -122,6 +122,7 @@
 .button-container {
   display: flex;
   align-items: center;
+  margin-bottom: "10px";
 }
 
 .button-container a {
@@ -136,12 +137,56 @@
 @media screen and (max-width: 768px) {
   .button-container {
     flex-direction: column;
+    margin-bottom: "10px";
     
   }
 
   
-  .search-bar {
-    
-    margin-top: 10px;
+  
+}
+
+.max-w-2xl-c {
+  max-width: 54rem;
+}
+
+@media screen and (max-width: 768px) { /* Adjust the breakpoint as needed */
+  .product-card-wrapper {
+    display: flex;
+    flex-wrap: wrap;
   }
+  .product-card-wrapper a {
+    flex-basis: 50%; /* Display two items in a row */
+  }
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* Distribute space evenly between cards */
+}
+
+.card {
+  width: 49%; /* Adjust the width as per your design */
+  
+  padding-bottom: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+ 
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%; /* On mobile, display 1 card in a row */
+  }
+}
+
+
+.centered-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

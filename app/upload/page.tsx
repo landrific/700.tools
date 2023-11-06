@@ -1,49 +1,42 @@
-"use client";
+import { PrismaClient } from '@prisma/client';
 
-// components/UserForm.tsx
+import { useRouter } from 'next/navigation';
 
-import { useState } from 'react';
-import { connectToMongoDB, getDatabase } from '../mongodb';
+const prisma = new PrismaClient();
 
-const UserForm: React.FC = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
 
-  const handleSaveUser = async () => {
-    try {
-      await connectToMongoDB();
-      const db = getDatabase();
-      const usersCollection = db.collection('users');
+async function displayUsers({ params }: { params: { id: any | null } }) {
+   
+  const uu: any | null = params.id;
 
-      const user = {
-        name,
-        email,
-      };
 
-      await usersCollection.insertOne(user);
-      console.log('User saved to MongoDB');
-    } catch (error) {
-      console.error('Error saving user:', error);
-    }
-  };
+ 
+  const users = await prisma.user.findMany({
+    where: {
+      name: uu,
+      
+    },
+  });
+
+   // Assuming you have 'usersJson' as a JSON string
+const usersJson = JSON.stringify(users, null, 2);
+
+// Parse the JSON string into a JavaScript object
+const usersArray = [JSON.parse(usersJson)];
+
+function convertTextToHtml(text: string) {
+  return { __html: text };
+}
 
   return (
     <div>
-      <input
-        type="text"
-        placeholder="Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <button onClick={handleSaveUser}>Save User</button>
+  
+
+  {users.map((user) => (
+            <div dangerouslySetInnerHTML={convertTextToHtml(user.name)} />
+          ))}
     </div>
   );
-};
+}
 
-export default UserForm;
+export default displayUsers;

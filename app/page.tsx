@@ -18,6 +18,9 @@ import { Badge } from "@/components/ui/badge"
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
  
 import { Button2 } from "@/components/ui/button"
+import { PhoneIcon, AddIcon, WarningIcon } from '@chakra-ui/icons'
+
+import {Chip, Avatar} from "@nextui-org/react";
 
 import { RocketIcon } from "@radix-ui/react-icons"
 import "./style.css"
@@ -54,7 +57,7 @@ const products = [
     promoted: 'yes',
     slogan: 'Sell digital products with 0% fee',
     image: '/logo.png',
-    twitter: "ismailelkasmi1",
+    twitter: "isma",
     date: "02/11/2023",
   },
   {
@@ -73,7 +76,7 @@ const products = [
     type: 'SaaS',
     promoted: 'no',
     slogan: 'get you gpt',
-    date: "04/10/2023", // A newer date
+    date: "04/11/2023", // A newer date
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -135,7 +138,7 @@ export default function Home() {
     // Simulate an asynchronous operation (e.g., an API call)
     setTimeout(() => {
       setIsLoading(false);
-    }, 5000); // Replace this with your actual async operation
+    }, 30000); // Replace this with your actual async operation
   };
 
   const [isLoading2, setIsLoading2] = useState(false);
@@ -146,7 +149,7 @@ export default function Home() {
     // Simulate an asynchronous operation (e.g., an API call)
     setTimeout(() => {
       setIsLoading2(false);
-    }, 5000); // Replace this with your actual async operation
+    }, 30000); // Replace this with your actual async operation
   };
 
   const promotedProducts = products.filter((product) => product.promoted === 'yes');
@@ -215,7 +218,11 @@ nonPromotedProducts.sort((a, b) => {
   return (
     <>
     <div>
-    <Alert>
+
+<div className="card-container">
+
+      <div className="product-card-wrapper card">
+    <Alert>      
       <RocketIcon className="h-4 w-4" />
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription>
@@ -225,16 +232,16 @@ nonPromotedProducts.sort((a, b) => {
       Your Access to the Ultimate List of 700 Tools. <br/>
       Hand-Selected and Human-Maintained. <p/>
       </AlertDescription>
-    </Alert>
+      </Alert>
+    </div>
 
-
-    <div className="text-container">
-    <div className="button-container space-x-3">
-  
-  <div className="buttons space-x-2" >
+    <div  className="product-card-wrapper card">
+    <Alert >
+      
+    <div className="buttons space-x-2" >
 <Link href={"/tools/create"} >
     <Button radius="full" color="primary"  isLoading={isLoading} onClick={handleClick} >
-    {isLoading ? 'Loading...' : <><b>+</b>Submit Tool</>}
+    {isLoading ? 'Loading...' : <><AddIcon boxSize={10} />Submit Tool</>}
       </Button>
 </Link>
 
@@ -247,6 +254,13 @@ nonPromotedProducts.sort((a, b) => {
       </Button>
       </Link>
       </div>
+    </Alert>
+    </div>
+
+    </div>
+
+
+    
       
       <div className="search-bar">
         <input
@@ -255,24 +269,18 @@ nonPromotedProducts.sort((a, b) => {
           value={searchTerm}
           onChange={handleSearch}
         />
-        <button className="filter-button" onClick={handleToggleFilters}>
-          Filters
-        </button>
+        
       </div>
   
-</div>
 
-    </div>
-
-    
-
-<div>
+<div className="card-container">
 
 
       {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
-            <Link key={product.id} href={`/${product.id}`}>
+            <Link className="card" key={product.id} href={`/${product.id}`}>
               <div className="product-card-wrapper">
+              
                 {product.promoted === 'yes' && (
                   <div className="promoted-badge"><Badge>Promoted</Badge></div>
                 )} 
@@ -280,27 +288,49 @@ nonPromotedProducts.sort((a, b) => {
                 {product.promoted !== 'yes' && 
                   (new Date() - new Date(product.date?.split('/').reverse().join('/'))) < 7 * 24 * 60 * 60 * 1000 && 
                   (
-                  <div className="promoted-badge"><Badge>New</Badge></div>
+                  <div className="promoted-badge">
+                        <Chip
+      variant="shadow"
+      classNames={{
+        base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+        content: "drop-shadow shadow-black text-white",
+      }}
+    >
+      New
+    </Chip>
+                  </div>
                 )
                 
                 }
                 <div className="product-card">
                   <img
                     src={product.image}
-                    alt="Product Image"
+                    alt={product.name}
                     height={80}
                     width={80}
                   />
                   <div className="card-content">
                     <h2 className="product-title">{product.name}</h2>
+                    {product.twitter ? (
+                      <div className="flex gap-4">
+      <Chip
+        variant="flat"
+        
+        
+      >
+       by <Link href={"https://x.com/"+product.twitter} > @{product.twitter} </Link>
+      </Chip>
+      
+    </div>
+
+                    ) : null
+}
                     <p className="product-slogan">{product.slogan}</p>
 
 
-                    {product.twitter ? (
-                    <small style={{paddingTop: '10px'}}>by <Link style={{color: '#3b6a31'}} href={"https://x.com/" + product.twitter } about="_blank">@{product.twitter}</Link>
                     
-                    </small> ) : null
-}
+                    
+
                   </div>
                 </div>
               </div>
@@ -308,7 +338,8 @@ nonPromotedProducts.sort((a, b) => {
           ))
         ) : (
           <div className="no-items-found">
-            <p>No items found</p>
+            
+            <img src="/nop.png" height={320} width={320} />
           </div>
         )}
 

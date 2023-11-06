@@ -64,7 +64,7 @@ export default function SignUpFormReact() {
     // Indicate if the last sign up was less than a minute ago
     if (
       previousTimestamp &&
-      Number(previousTimestamp) + 60 * 1000 > timestamp
+      Number(previousTimestamp) + 5 * 1000 > timestamp
     ) {
       setFormState(ERROR);
       setErrorMessage("Too many signups, please try again in a little while");
@@ -165,7 +165,7 @@ export default function SignUpFormReact() {
             paddingTop: '40px',
           }}>
         <Link href="/" className="no-underline">
-        <Button color="danger" variant="bordered">
+        <Button color="success" variant="bordered">
         Back Home
       </Button>
         </Link>

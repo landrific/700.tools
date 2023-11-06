@@ -3,13 +3,16 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb"
-  url      = env("DATABASE_URL")
+  provider = "mysql"
+  url = env("DATABASE_URL")
+  relationMode = "prisma"
 }
+  
 
 
 model User {
-  id    Int    @id @map("_id")
-  name  String
+  id    String      @id @default(cuid())
+  name  String @unique
+  toolName    String   @unique
   email String @unique
 }
