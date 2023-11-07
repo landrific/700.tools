@@ -1,34 +1,33 @@
 import React from 'react';
-import prismadb from "@/lib/prismadb";
 
-export default function App() {
+const MyComponent: React.FC = () => {
   const handleButtonClick = async () => {
     try {
-      const user = await prismadb.user.findUnique({
-        where: { id: "111" },
+      const response = await fetch('/updateOrCreateUser', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id: "111" }),
       });
 
-      if (user) {
-        await prismadb.user.update({
-          where: { id: "111" },
-          data: { name: "9999", email: "888", toolName: "lan" },
-        });
+      if (response.ok) {
+        const data = await response.json();
+        alert(data.message);
       } else {
-        await prismadb.user.create({
-          data: { name: "tt", email: "iii", toolName: "lan" },
-        });
-
-      alert('Success: Data updated or created.');
+        alert('Error: Something went wrong. Please check the console for details.');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Error: Something went wrong. Please check the console for details.');
     }
-    } catch {
-      
-    }
-      
   };
 
   return (
     <div>
-      <button onClick={handleButtonClick}>Fetch Data</button>
+      <button onClick={handleButtonClick}>Update or Create User</button>
     </div>
   );
-}
+};
+
+export default MyComponent;
