@@ -1,33 +1,62 @@
-import React from 'react';
+"use client";
+// pages/createUser.js
+import { useState } from 'react';
+import { PrismaClient } from '@prisma/client';
 
-const MyComponent: React.FC = () => {
-  const handleButtonClick = async () => {
+const prisma = new PrismaClient();
+
+export default function CreateUser() {
+  const [name, setName] = useState('');
+  const [toolName, setToolName] = useState('');
+  const [email, setEmail] = useState('');
+  const [alertMessage, setAlertMessage] = useState(null);
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
     try {
-      const response = await fetch('/updateOrCreateUser', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const user = await prisma.user.create({
+        data: {
+          name,
+          toolName,
+          email,
         },
-        body: JSON.stringify({ id: "111" }),
       });
-
-      if (response.ok) {
-        const data = await response.json();
-        alert(data.message);
-      } else {
-        alert('Error: Something went wrong. Please check the console for details.');
-      }
+      setAlertMessage(`User created: ${user.name}`);
     } catch (error) {
-      console.error('Error:', error);
-      alert('Error: Something went wrong. Please check the console for details.');
+      setAlertMessage('Error creating user. Please try again.');
+      console.error('Error creating user:', error);
     }
   };
 
   return (
     <div>
-      <button onClick={handleButtonClick}>Update or Create User</button>
+      <h1>Create User</h1>
+      {alertMessage && (
+        <div className={alertMessage.includes('Error') ? 'error-alert' : 'success-alert'}>
+          {alertMessage}
+        </div>
+      )}
+      <form onSubmit={handleFormSubmit}>
+        <input
+          type="text"
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Tool Name"
+          value={toolName}
+          onChange={(e) => setToolName(e.target.value)}
+        />
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <button type="submit">Create User</button>
+      </form>
     </div>
   );
-};
-
-export default MyComponent;
+}
