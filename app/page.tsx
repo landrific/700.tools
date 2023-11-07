@@ -286,22 +286,22 @@ nonPromotedProducts.sort((a, b) => {
                 )} 
                 
                 {product.promoted !== 'yes' && 
-                  (new Date() - new Date(product.date?.split('/').reverse().join('/'))) < 7 * 24 * 60 * 60 * 1000 && 
-                  (
-                  <div className="promoted-badge">
-                        <Chip
-      variant="shadow"
-      classNames={{
-        base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-        content: "drop-shadow shadow-black text-white",
-      }}
-    >
-      New
-    </Chip>
-                  </div>
-                )
-                
-                }
+  (new Date() - new Date(product.date?.split('/').reverse().join('/'))) < 7 * 24 * 60 * 60 * 1000 && 
+  (
+    <div className="promoted-badge">
+      <Chip
+        variant="shadow" 
+        classNames={{
+          base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+          content: "drop-shadow shadow-black text-white",
+        }}
+      >
+        New
+      </Chip>
+    </div>
+  )
+}
+
                 <div className="product-card">
                   <img
                     src={product.image}

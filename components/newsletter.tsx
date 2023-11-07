@@ -191,7 +191,7 @@ export function SignUpFormReact() {
 
   function SignUpFormError() {
     return (
-      <div className="flex items-center justify-center w-full"> 
+      <div className="flex items-center justify-center w-full" > 
 
 
         <p
