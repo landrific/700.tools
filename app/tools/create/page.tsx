@@ -1,8 +1,9 @@
 "use client"
 
 import React from "react";
-import {Input} from "@nextui-org/react";
+import {Button, Input} from "@nextui-org/react";
 import { useState } from "react";
+import prismadb from "@/lib/prismadb";
 
 export default function App() {
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -19,6 +20,32 @@ export default function App() {
     }
   };
 
+  const handleButtonClick = async () => {
+    try {
+      const user = await prismadb.user.findUnique({
+        where: { id: "111" },
+      });
+  
+      if (user) {
+        await prismadb.user.update({
+          where: { id: "111" },
+          data: { name: "9999", email: "888", toolName: "lan" },
+        });
+      } else {
+        await prismadb.user.create({
+          data: { name: "tt", email: "iii", toolName: "lan" },
+        });
+      }
+  
+      alert('Success: Data updated or created.');
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Error: Something went wrong. Please check the console for details.');
+    }
+  };
+  
+
+ 
   return (
     <div className="flex flex-col gap-4" >
         <div className="flex w-full flex-wrap md:flex-nowrap mb-6 md:mb-0 gap-4" style={{ justifyContent: 'center', alignItems: 'center', height: '50px', marginTop: '20px', marginBottom: '30px'}}>
@@ -131,7 +158,7 @@ export default function App() {
           }
         />
       </div>
-      
+      <Button onClick={handleButtonClick}>Create</Button>
     </div>  
   );
 }

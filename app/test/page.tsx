@@ -1,30 +1,34 @@
-import React from "react";
-import {Card, CardHeader, CardBody, CardFooter, Divider, Link, Image} from "@nextui-org/react";
+import React from 'react';
 
-export default function App() {
+const MyComponent: React.FC = () => {
+  const handleButtonClick = async () => {
+    try {
+      const user = await prismadb.user.findUnique({
+        where: { id: "111" },
+      });
+
+      if (user) {
+        await prismadb.user.update({
+          where: { id: "111" },
+          data: { name: "9999", email: "888", toolName: "lan" },
+        });
+      } else {
+        await prismadb.user.create({
+          data: { name: "tt", email: "iii", toolName: "lan" },
+        });
+
+      alert('Success: Data updated or created.');
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Error: Something went wrong. Please check the console for details.');
+    }
+  };
+
   return (
-    <Card className="max-w-[33%]">
-      <CardHeader className="flex gap-3">
-        <div style={{width: '80px', height: '70px',borderRadius: '10px', backgroundColor: 'red'}} >
-        <Image
-          alt="nextui logo"
-          height={70}
-          radius="sm"
-          src="/logo.png"
-          width={70}
-        />
-        </div>
-        <div className="flex flex-col">
-          <p className="text-md">NextUI</p>
-          <p className="text-small text-default-500">nextui.org</p>
-        </div>
-      </CardHeader>
-      <Divider/>
-      <CardBody>
-        <p>Make beautiful websites regardless of your design experience.</p>
-      </CardBody>
-      <Divider/>
-      
-    </Card>
+    <div>
+      <button onClick={handleButtonClick}>Fetch Data</button>
+    </div>
   );
-}
+};
+
+export default MyComponent;
