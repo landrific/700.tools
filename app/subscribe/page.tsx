@@ -146,7 +146,7 @@ export default function SignUpFormReact() {
          
           
           <Alert style={{width: '400px'}}>
-      <EnvelopeOpenIcon className="h-4 w-4" />
+      <EnvelopeOpenIcon className="w-4 h-4" />
       <AlertTitle>Thank you for subscribing!</AlertTitle>
       <AlertDescription>
       
@@ -196,7 +196,7 @@ export default function SignUpFormReact() {
             <Input
                   autoFocus
                   endContent={
-                    <MailIcon className="text-2xl text-default-400 pointer-events-none flex-shrink-0" />
+                    <MailIcon className="flex-shrink-0 text-2xl pointer-events-none text-default-400 m9" />
                   }
                   label="Email"
                   type="text"
