@@ -7,12 +7,13 @@
     "plugin:tailwindcss/recommended",
     "next", "prettier"
   ],
-  "plugins": ["tailwindcss"],
+  "plugins": ["tailwindcss", "next-eslint-plugin-tailwindcss"],
   "rules": {
     "@next/next/no-html-link-for-pages": "off",
     "react/jsx-key": "off",
     "tailwindcss/no-custom-classname": "off",
-    "tailwindcss/classnames-order": "error"
+    "tailwindcss/classnames-order": "error",
+    
   },
   "settings": {
     "tailwindcss": {
