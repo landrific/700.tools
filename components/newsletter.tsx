@@ -166,7 +166,9 @@ export function SignUpFormReact() {
             <Input
                   autoFocus
                   endContent={
-                    <MailIcon className="pointer-events-none shrink-0 mx-2 text-default-400 text-2xl" />
+                    <MailIcon
+  className="pointer-events-none shrink-0 mx-2 text-default-400 text-2xl"
+/>
                    
                   }
                   label="Email"
@@ -189,13 +191,9 @@ export function SignUpFormReact() {
 
   function SignUpFormError() {
     return (
-      <div
-        style={{
-          alignItems: "center",
-          justifyContent: "center",
-          width: "100%",
-        }}
-      >
+      <div className="flex items-center justify-center w-full">
+
+
         <p
           style={{
             fontFamily: "Inter, sans-serif",
