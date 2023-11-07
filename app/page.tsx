@@ -76,7 +76,7 @@ const products = [
     type: 'SaaS',
     promoted: 'no',
     slogan: 'get you gpt',
-    date: "04/11/2023", // A newer date
+    date: "25/09/2023", // A newer date
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -86,7 +86,7 @@ const products = [
     type: 'SaaS',
     promoted: 'no',
     slogan: 'get you gpt',
-    date: "03/10/2023",
+    date: "29/10/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -285,22 +285,42 @@ nonPromotedProducts.sort((a, b) => {
                   <div className="promoted-badge"><Badge>Promoted</Badge></div>
                 )} 
                 
-                {product.promoted !== 'yes' && 
-  (new Date() - new Date(product.date?.split('/').reverse().join('/'))) < 7 * 24 * 60 * 60 * 1000 && 
-  (
-    <div className="promoted-badge">
-      <Chip
-        variant="shadow" 
-        classNames={{
-          base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-          content: "drop-shadow shadow-black text-white",
-        }}
-      >
-        New
-      </Chip>
+                <div>
+      {products.map((product) => {
+        // Parse the product date and current date
+        const productDate: any = new Date(product.date);
+        const currentDate: any = new Date();
+        
+        // Calculate the time difference in milliseconds
+        const timeDifference = currentDate - productDate;
+        
+        // Check if the product is promoted and less than 7 days old
+        const isNew = product.id === 3 && timeDifference > 7 * 24 * 60 * 60 * 1000;
+
+        return (
+          <div key={product.id}>
+            
+            
+             {isNew &&  (
+              <div className="promoted-badge">
+              <Chip
+                variant="shadow" 
+                classNames={{
+                  base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+                  content: "drop-shadow shadow-black text-white",
+                }}
+              >
+                New
+              </Chip>
+            </div>
+            )}
+            
+          </div>
+        );
+      })}
     </div>
-  )
-}
+            
+              
 
                 <div className="product-card">
                   <img
