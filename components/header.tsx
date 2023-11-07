@@ -44,7 +44,7 @@ export function Header() {
         </Link>
       </NavbarContent>
 
-      <NavbarContent className="justify-center hidden gap-4 sm:flex" >
+      <NavbarContent className="hidden justify-center gap-4 sm:flex" >
       <Link href="/" >
         <NavbarBrand>
           

@@ -4,7 +4,7 @@ import {Button} from "@nextui-org/react";
 
 export default function NotFound() {
   return (
-    <div className="prose text-center no-items-found dark:prose-invert ">
+    <div className="prose no-items-found dark:prose-invert text-center ">
       <h2 className="mb-2" style={{paddingTop: '20px'}}>Not Found</h2>
       <p>Could not find requested resource.</p>
       <p>

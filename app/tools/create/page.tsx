@@ -48,7 +48,7 @@ export default function App() {
  
   return (
     <div className="flex flex-col gap-4" >
-        <div className="flex flex-wrap w-full gap-4 mb-6 md:flex-nowrap md:mb-0" style={{ justifyContent: 'center', alignItems: 'center', height: '50px', marginTop: '20px', marginBottom: '30px'}}>
+        <div className="mb-6 flex w-full flex-wrap gap-4 md:mb-0 md:flex-nowrap" style={{ justifyContent: 'center', alignItems: 'center', height: '50px', marginTop: '20px', marginBottom: '30px'}}>
        
         
 
@@ -86,7 +86,7 @@ export default function App() {
         
       </div>
 
-      <div className="flex flex-wrap w-full gap-4 mb-6 md:flex-nowrap md:mb-0">
+      <div className="mb-6 flex w-full flex-wrap gap-4 md:mb-0 md:flex-nowrap">
         <Input
           type="text"
           label="Tool Name"
@@ -111,7 +111,7 @@ export default function App() {
           placeholder="landrific"
           
           startContent={
-            <div className="flex items-center pointer-events-none">
+            <div className="pointer-events-none flex items-center">
               <span className="text-default-400 text-small">@</span>
             </div>
           }
@@ -120,7 +120,7 @@ export default function App() {
         
       </div>
 
-      <div className="flex flex-wrap w-full gap-4 mb-6 md:flex-nowrap md:mb-0">
+      <div className="mb-6 flex w-full flex-wrap gap-4 md:mb-0 md:flex-nowrap">
        
       <Input
           type="text"
@@ -140,7 +140,7 @@ export default function App() {
           description="Minimum Price per Month, or 0 for Freemium"
           isRequired
           startContent={
-            <div className="flex items-center pointer-events-none">
+            <div className="pointer-events-none flex items-center">
               <span className="text-default-400 text-small">$</span>
             </div>
           }
@@ -152,7 +152,7 @@ export default function App() {
           isRequired
           
           startContent={
-            <div className="flex items-center pointer-events-none">
+            <div className="pointer-events-none flex items-center">
               <span className="text-default-400 text-small">https://</span> 
             </div>
           }

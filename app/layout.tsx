@@ -74,7 +74,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="px-4 mx-auto max-w-2xl-c" >
+          <div className="max-w-2xl-c mx-auto px-4" >
             <Header />
             <main className="mb-12" style={{paddingTop: '10px'}}>{children}</main>
             <Footer />

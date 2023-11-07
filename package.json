@@ -7,7 +7,7 @@
     "build": "next build",
     "preview": "next build && next start",
     "start": "next start",
-    "lint": "next lint --fix",
+    "lint": "next lint",
     "postbuild": "next-sitemap --config next-sitemap.config.js"
   },
   "dependencies": {
@@ -19,7 +19,7 @@
     "@fortawesome/react-fontawesome": "^0.2.0",
     "@nextui-org/button": "^2.0.21",
     "@nextui-org/dropdown": "^2.1.10",
-    "@nextui-org/react": "^2.1.13",
+    "@nextui-org/react": "^2.2.6",
     "@nextui-org/system": "^2.0.10",
     "@nextui-org/theme": "^2.1.9",
     "@prisma/client": "^5.5.2",
@@ -61,7 +61,6 @@
     "react-draft-wysiwyg": "^1.15.0",
     "react-icons": "^4.11.0",
     "react-image-uploader": "^1.0.0",
-    "react-quill": "^0.0.2",
     "reading-time": "^1.5.0",
     "rehype-autolink-headings": "^6.1.1",
     "rehype-code-titles": "^1.2.0",
