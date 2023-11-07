@@ -276,7 +276,7 @@ nonPromotedProducts.sort((a, b) => {
 <div className="card-container">
 
 
-      {filteredProducts.length > 0 ? (
+{filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
             <Link className="card" key={product.id} href={`/${product.id}`}>
               <div className="product-card-wrapper">
@@ -295,7 +295,7 @@ nonPromotedProducts.sort((a, b) => {
         const timeDifference = currentDate - productDate;
         
         // Check if the product is promoted and less than 7 days old
-        const isNew = product.id === 3 && timeDifference > 7 * 24 * 60 * 60 * 1000;
+        const isNew = product.promoted === 'yes' && timeDifference > 7 * 24 * 60 * 60 * 1000;
 
         return (
           <div key={product.id}>
