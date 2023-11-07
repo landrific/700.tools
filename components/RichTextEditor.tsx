@@ -1,6 +1,6 @@
 // components/RichTextEditor.tsx
 
-import ReactQuill from 'react-quill';
+
 import 'react-quill/dist/quill.snow.css';
 
 interface RichTextEditorProps {
@@ -15,7 +15,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
 
   return (
     <div>
-      <ReactQuill style={{height: '300px'}} value={value} onChange={handleChange} />
+      
     </div>
   );
 };
