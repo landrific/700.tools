@@ -65,15 +65,15 @@ export default function App() {
           label="Tool Name"
           isRequired
           placeholder="700 Tools"
-          labelPlacement="outside"
+          
           
         />
          <Input
           type="text"
           label="Short Description"
           isRequired
-          placeholder="700 Tools"
-          labelPlacement="outside"
+          placeholder="700 Tools: Founder tool showcase."
+          
           
         />
         
@@ -82,7 +82,7 @@ export default function App() {
           label="Twitter/X"
           isRequired
           placeholder="landrific"
-          labelPlacement="outside"
+          
           startContent={
             <div className="pointer-events-none flex items-center">
               <span className="text-default-400 text-small">@</span>
@@ -99,7 +99,7 @@ export default function App() {
           type="text"
           label="Plan Name"
           placeholder="Premium"
-          labelPlacement="outside"
+          
           
           isRequired
           
@@ -109,7 +109,7 @@ export default function App() {
           type="number"
           label="Price"
           placeholder="0.00"
-          labelPlacement="outside"
+          
           description="Minimum Price per Month, or 0 for Freemium"
           isRequired
           startContent={
@@ -123,7 +123,7 @@ export default function App() {
           label="Website"
           placeholder="700.tools"
           isRequired
-          labelPlacement="outside"
+          
           startContent={
             <div className="pointer-events-none flex items-center">
               <span className="text-default-400 text-small">https://</span>
