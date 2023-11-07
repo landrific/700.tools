@@ -1,6 +1,7 @@
 import React from 'react';
+import prismadb from "@/lib/prismadb";
 
-const MyComponent: React.FC = () => {
+export default function App() {
   const handleButtonClick = async () => {
     try {
       const user = await prismadb.user.findUnique({
@@ -18,10 +19,11 @@ const MyComponent: React.FC = () => {
         });
 
       alert('Success: Data updated or created.');
-    } catch (error) {
-      console.error('Error:', error);
-      alert('Error: Something went wrong. Please check the console for details.');
     }
+    } catch {
+      
+    }
+      
   };
 
   return (
@@ -29,6 +31,4 @@ const MyComponent: React.FC = () => {
       <button onClick={handleButtonClick}>Fetch Data</button>
     </div>
   );
-};
-
-export default MyComponent;
+}
