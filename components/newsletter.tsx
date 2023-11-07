@@ -166,7 +166,8 @@ export function SignUpFormReact() {
             <Input
                   autoFocus
                   endContent={
-                    <MailIcon className="pointer-events-none shrink-0 mx-2 text-default-400 text-2xl" />                   
+                    <MailIcon className="pointer-events-none shrink-0 mx-2 text-default-400 text-2xl" />
+                   
                   }
                   label="Email"
                   type="text"
