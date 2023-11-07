@@ -76,7 +76,6 @@
     "typescript": "^5.0.4"
   },
   "devDependencies": {
-    "eslint-config-prettier": "^9.0.0",
-    "prettier-plugin-tailwindcss": "^0.5.6"
+    
   }
 }
