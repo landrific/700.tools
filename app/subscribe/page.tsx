@@ -267,35 +267,38 @@ export default function SignUpFormReact() {
   function SignUpFormButton({ props }: any) {
     return (
       <>
-    
-
-<Button isLoading={Loading} type="submit" style={{
-          background: formStyles.buttonColor,
-          fontSize: `${formStyles.buttonFontSizePx}px`,
-          color: formStyles.buttonFontColor,
-          fontFamily: `'${formStyles.buttonFont}', sans-serif`,
-          width: isInline ? "100%" : "100%",
-          marginTop: '10px',
-          whiteSpace: isInline ? "nowrap" : "normal",
-          height: "38px",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "row",
-          padding: "9px 17px",
-          boxShadow: "0px 1px 2px rgba(0, 0, 0, 0.05)",
-          borderRadius: "6px",
-          textAlign: "center",
-          fontStyle: "normal",
-          fontWeight: 500,
-          lineHeight: "20px",
-          border: "none",
-          cursor: "pointer",
-        }}>
-{formState === SUBMITTING ? "Please wait..." : formStyles.buttonText}
-</Button>  
-</>
+        <Button
+          isLoading={Loading}
+          type="submit"
+          style={{
+            background: formStyles.buttonColor,
+            fontSize: `${formStyles.buttonFontSizePx}px`,
+            color: formStyles.buttonFontColor,
+            fontFamily: `'${formStyles.buttonFont}', sans-serif`,
+            width: isInline ? "100%" : "100%",
+            marginTop: "10px",
+            whiteSpace: isInline ? "nowrap" : "normal",
+            height: "38px",
+            alignItems: "center",
+            justifyContent: "center",
+            flexDirection: "row",
+            padding: "9px 17px",
+            boxShadow: "0px 1px 2px rgba(0, 0, 0, 0.05)",
+            borderRadius: "6px",
+            textAlign: "center",
+            fontStyle: "normal",
+            fontWeight: 500,
+            lineHeight: "20px",
+            border: "none",
+            cursor: "pointer",
+          }}
+        >
+          {formState === SUBMITTING ? "Please wait..." : formStyles.buttonText}
+        </Button>
+      </>
     );
   }
+  
 }
 
 function isValidEmail(email: any) {

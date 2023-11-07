@@ -75,9 +75,11 @@ export function DemoCreateAccount() {
       endContent={
         <button className="focus:outline-none" type="button" onClick={toggleVisibility}>
           {isVisible ? (
-            <EyeSlashFilledIcon className="text-2xl text-default-400 pointer-events-none" />
+            <EyeSlashFilledIcon className="pointer-events-none text-default-400 text-2xl" />
+
           ) : (
-            <EyeFilledIcon className="text-2xl text-default-400 pointer-events-none" />
+            <EyeFilledIcon className="pointer-events-none text-default-400 text-2xl" />
+
 
 
           )}
