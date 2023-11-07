@@ -25,8 +25,12 @@ import {Chip, Avatar} from "@nextui-org/react";
 import { RocketIcon } from "@radix-ui/react-icons"
 import "./style.css"
 import './ProductCard.css';
+import { Inter as FontSans } from "next/font/google"
 
-
+export const fontSans = FontSans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
 
 import {
   Card,
