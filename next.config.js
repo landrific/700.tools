@@ -8,9 +8,7 @@ const nextConfig = {
     appDir: true,
     
   },
-  apiRoutes: {
-    upload: "/api/upload",
-  },
+  
   
 }
 

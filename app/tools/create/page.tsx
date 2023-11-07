@@ -77,6 +77,19 @@ export default function App() {
           
         />
         
+        <Input
+          type="text"
+          label="Twitter/X"
+          isRequired
+          placeholder="landrific"
+          labelPlacement="outside"
+          startContent={
+            <div className="pointer-events-none flex items-center">
+              <span className="text-default-400 text-small">@</span>
+            </div>
+          }
+          
+        />
         
       </div>
 
