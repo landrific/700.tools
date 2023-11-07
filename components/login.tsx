@@ -34,11 +34,11 @@ export function DemoCreateAccount() {
       <CardContent className="grid gap-4">
         <div className="grid grid-cols-2 gap-6">
           <Button variant="outline">
-            <Icons.gitHub className="mr-2 h-4 w-4" />
+            <Icons.gitHub className="w-4 h-4 mr-2" />
             Github
           </Button>
           <Button variant="outline">
-            <Icons.google className="mr-2 h-4 w-4" />
+            <Icons.google className="w-4 h-4 mr-2" />
             Google
           </Button>
         </div>
@@ -47,7 +47,7 @@ export function DemoCreateAccount() {
             <span className="w-full border-t" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground">
+            <span className="px-2 bg-background text-muted-foreground">
               Or continue with
             </span>
           </div>
@@ -75,10 +75,10 @@ export function DemoCreateAccount() {
       endContent={
         <button className="focus:outline-none" type="button" onClick={toggleVisibility}>
           {isVisible ? (
-            <EyeSlashFilledIcon className="pointer-events-none text-default-400 text-2xl" />
+            <EyeSlashFilledIcon className="text-2xl pointer-events-none text-default-400" />
 
           ) : (
-            <EyeFilledIcon className="pointer-events-none text-default-400 text-2xl" />
+            <EyeFilledIcon className="text-2xl pointer-events-none text-default-400 " />
 
 
 

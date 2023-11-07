@@ -34,7 +34,7 @@ export function Header() {
         <NavbarMenuToggle aria-label={isMenuOpen ? "Close menu" : "Open menu"} />
       </NavbarContent>
 
-      <NavbarContent className="sm:hidden pr-3" justify="center">
+      <NavbarContent className="pr-3 sm:hidden " justify="center">
       <Link href="/" >
         <NavbarBrand>
           
@@ -44,7 +44,7 @@ export function Header() {
         </Link>
       </NavbarContent>
 
-      <NavbarContent className="justify-center gap-4 hidden sm:flex" >
+      <NavbarContent className="justify-center hidden gap-4 sm:flex" >
       <Link href="/" >
         <NavbarBrand>
           
