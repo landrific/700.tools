@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge"
 
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
  
-import { Button2 } from "@/components/ui/button"
+
 import { PhoneIcon, AddIcon, WarningIcon } from '@chakra-ui/icons'
 
 import {Chip, Avatar} from "@nextui-org/react";
@@ -223,7 +223,7 @@ nonPromotedProducts.sort((a, b) => {
 
       <div className="product-card-wrapper card">
     <Alert>      
-      <RocketIcon className="h-4 w-4" />
+      <RocketIcon className="w-4 h-4" />
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription>
       <span className="green-dot"></span>
@@ -238,7 +238,7 @@ nonPromotedProducts.sort((a, b) => {
     <div  className="product-card-wrapper card">
     <Alert >
       
-    <div className="buttons space-x-2" >
+    <div className="space-x-2 buttons" >
 <Link href={"/tools/create"} >
     <Button radius="full" color="primary"  isLoading={isLoading} onClick={handleClick} >
     {isLoading ? 'Loading...' : <><AddIcon boxSize={10} />Submit Tool</>}
