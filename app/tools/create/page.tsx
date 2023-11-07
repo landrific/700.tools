@@ -82,6 +82,16 @@ export default function App() {
 
       <div className="flex w-full flex-wrap md:flex-nowrap mb-6 md:mb-0 gap-4">
        
+      <Input
+          type="text"
+          label="Plan Name"
+          placeholder="Premium"
+          labelPlacement="outside"
+          
+          isRequired
+          
+        />
+
         <Input
           type="number"
           label="Price"
