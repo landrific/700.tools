@@ -48,7 +48,7 @@ export default function App() {
  
   return (
     <div className="flex flex-col gap-4" > 
-        <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 md:flex-nowrap" style={{ justifyContent: 'center', alignItems: 'center', height: '50px', marginTop: '20px', marginBottom: '30px'}}>
+        <div className="flex flex-wrap w-full gap-4 mb-6 mm md:mb-0 md:flex-nowrap" style={{ justifyContent: 'center', alignItems: 'center', height: '50px', marginTop: '20px', marginBottom: '30px'}}>
        
         
 

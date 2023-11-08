@@ -167,7 +167,7 @@ export function SignUpFormReact() {
                   autoFocus
                   endContent={
                     <MailIcon
-  className="text-default-400 pointer-events-none mx-2 shrink-0 text-2xl"
+  className="mx-2 text-2xl pointer-events-none ty text-default-400 shrink-0"
 />
                    
                   }
@@ -191,7 +191,7 @@ export function SignUpFormReact() {
 
   function SignUpFormError() {
     return (
-      <div className="flex w-full items-center justify-center" > 
+      <div className="flex items-center justify-center w-full" > 
 
 
         <p
