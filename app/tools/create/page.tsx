@@ -63,7 +63,7 @@ export default function App() {
     >
       <p>Drag & Drop Image Here</p>
       {imageSrc && <img src={imageSrc} height={80} width={160} alt="Dropped Image" />}
-      <label htmlFor="file-input">
+      <label >
         <p>Or click to select a file</p>
       </label>
       <input
