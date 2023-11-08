@@ -18,7 +18,7 @@ import { Badge } from "@/components/ui/badge"
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
  
 
-import { PhoneIcon, AddIcon, WarningIcon } from '@chakra-ui/icons'
+import { PhoneIcon, AddIcon, WarningIcon, EmailIcon } from '@chakra-ui/icons'
 
 import {Chip, Avatar} from "@nextui-org/react";
 
@@ -242,22 +242,22 @@ nonPromotedProducts.sort((a, b) => {
     <div  className="product-card-wrapper card">
     <Alert >
       
-    <div className="buttons space-x-2" >
+    <div className="space-x-2">
 <Link href={"/tools/create"} >
     <Button radius="full" color="primary"  isLoading={isLoading} onClick={handleClick} >
     {isLoading ? 'Loading...' : <><AddIcon boxSize={10} />Submit Tool</>}
       </Button>
 </Link>
 
-
-      
 <Link href={"/subscribe"} >
-      <Button onPress={onOpen} radius="full" color="primary"  isLoading={isLoading2} onClick={handleClick2} >
-      {isLoading2 ? 'Loading...' : <><EnvelopeClosedIcon /> Subscribe</>}
-
+    <Button radius="full" color="primary"  isLoading={isLoading2} onClick={handleClick2} >
+    {isLoading2 ? 'Loading...' : <><EmailIcon boxSize={10} />Subscribe</>}
       </Button>
-      </Link>
-      </div>
+</Link>
+      
+</div>
+
+     
     </Alert>
     </div>
 
