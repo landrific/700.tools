@@ -25,12 +25,9 @@ import "./style.css"
 import './ProductCard.css';
 import { Inter as FontSans } from "next/font/google"
 
+import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, Checkbox, Input} from "@nextui-org/react";
 
-
-
-
-import {Button} from "@nextui-org/react";
-import {useDisclosure} from "@nextui-org/react";
+import { SignUpFormReact } from "@/components/newsletter";
 
 
 
@@ -82,16 +79,7 @@ const products = [
 
 export default function Home() {
   const {isOpen, onOpen, onClose} = useDisclosure();
-  const {onOpenChange} = useDisclosure();
 
-  const [backdrop, setBackdrop] = React.useState('opaque')
-
-  const backdrops = ["opaque", "blur", "transparent"];
-
-  const handleOpen = (backdrop: any) => {
-    setBackdrop(backdrop)
-    onOpen();
-  }
 
   const [selectedKeys, setSelectedKeys] = React.useState(new Set(["text"]));
 
@@ -210,7 +198,7 @@ nonPromotedProducts.sort((a, b) => {
 
       <div className="product-card-wrapper card">
     <Alert>      
-      <RocketIcon className="h-4 w-4" />
+      <RocketIcon className="w-4 h-4" />
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription>
       <span className="green-dot"></span>
@@ -226,19 +214,49 @@ nonPromotedProducts.sort((a, b) => {
     <Alert >
       
     <div className="space-x-2">
-<Link href={"/tools/create"} >
-    <Button radius="full" color="primary"  isLoading={isLoading} onClick={handleClick} >
-    {isLoading ? 'Loading...' : <><AddIcon boxSize={10} />Submit Tool</>}
-      </Button>
-</Link>
-
-<Link href={"/subscribe"} >
-    <Button radius="full" color="primary"  isLoading={isLoading2} onClick={handleClick2} >
-    {isLoading2 ? 'Loading...' : <><EmailIcon boxSize={10} />Subscribe</>}
-      </Button>
-</Link>
+  <Link href={"/tools/create"}>
+    <Button
+      radius="full"
+      style={{backgroundColor: '#2589c5', color: 'white'}}
       
+      onClick={handleClick}
+      
+    >
+     <AddIcon boxSize={10} />Submit Tool
+    </Button>
+  </Link>
+
+  <Link href={"/#"}>
+    <Button onPress={onOpen}
+      radius="full"
+      
+      style={{backgroundColor: '#2589c5', color: 'white'}}
+      
+      onClick={handleClick2}
+      
+    >
+      <EmailIcon boxSize={10} />Subscribe
+    </Button>
+  </Link>
 </div>
+
+<Modal 
+        backdrop="blur"  isOpen={isOpen} onClose={onClose}
+        placement="top-center"
+      >
+        <ModalContent>
+          {(onClose) => (
+            <>
+              
+              <ModalBody style={{marginBottom: '10px'}}>
+                
+                <SignUpFormReact />
+              </ModalBody>
+              
+            </>
+          )}
+        </ModalContent>
+      </Modal>
 
      
     </Alert>

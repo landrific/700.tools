@@ -37,19 +37,19 @@ export function Header() {
 
       <NavbarContent className="pr-3 sm:hidden " justify="center">
       <Link href="/" >
-        <NavbarBrand>
+        <NavbarBrand style={{padding: '8px'}}>
           
-          <Image src="/logo.png" height={50} width={70} />
+          <Image src="/logo.png" height={50} width={100} />
           
         </NavbarBrand>
         </Link>
       </NavbarContent>
 
-      <NavbarContent className="hidden justify-center gap-4 sm:flex" >
+      <NavbarContent className="justify-center hidden gap-4 sm:flex" >
       <Link href="/" >
-        <NavbarBrand>
+        <NavbarBrand style={{padding: '8px'}}>
           
-          <Image src="/logo.png" height={50} width={90} />
+          <Image src="/logo.png" height={50} width={130} />
           
         </NavbarBrand>
         </Link>

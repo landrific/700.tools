@@ -7,21 +7,15 @@ export function Account() {
       
       <Dropdown placement="bottom-end">
         <DropdownTrigger>
-          <User
-          
+        <Avatar
+            isBordered
             as="button"
-            description="@ismailelaksmi"
-            name="Ismail El Kasmi"
-            avatarProps={{
-              isBordered: true,
-              src: "https://i.pravatar.cc/150?u=a042581f4e29026024d",
-            }}
             className="transition-transform"
-            
+            src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
           />
         </DropdownTrigger>
         <DropdownMenu aria-label="User Actions" variant="flat">
-          <DropdownItem key="profile" className="h-14 gap-2">
+          <DropdownItem key="profile" className="gap-2 h-14">
             <p className="font-bold">Signed in as</p>
             <p className="font-bold">@ismailelkasmi</p>
           </DropdownItem>
