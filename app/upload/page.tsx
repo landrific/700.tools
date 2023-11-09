@@ -35,11 +35,11 @@ function handlbtn() {
   return (
     <div>
   {users.map((user) => (
-          <div key={user.id} dangerouslySetInnerHTML={convertTextToHtml(user.name)} />
+          <div key={user?.id} dangerouslySetInnerHTML={convertTextToHtml(user.name)} />
         ))}
 
   {users.map((user) => (
-            <Link href={"/tools/" + user.email} >
+            <Link key={user.email} href={"/tools/" + user.email} >
               <div dangerouslySetInnerHTML={convertTextToHtml(user?.name)} />
             </Link>
           ))}

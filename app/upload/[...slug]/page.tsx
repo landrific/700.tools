@@ -46,11 +46,11 @@ function DisplayUsers() {
       <Input
         type='text'
         name='email'
-        key={email}
+        
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
-      <button key={email} onClick={handleBtn}>SIGN UP</button>
+      <button onClick={handleBtn}>SIGN UP</button>
     </>
   );
 }
