@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link"
 
-
+import { Label } from "@/components/ui/label"
 import React, { useState, useEffect } from 'react';
 import {
   Alert,
@@ -26,6 +26,17 @@ import './ProductCard.css';
 import { Inter as FontSans } from "next/font/google"
 
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, Checkbox, Input} from "@nextui-org/react";
+
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 import { SignUpFormReact } from "@/components/newsletter";
 
@@ -241,7 +252,7 @@ nonPromotedProducts.sort((a, b) => {
  
 </div>
 
-<Modal  className="newsletter"
+<Modal 
         backdrop="blur"  isOpen={isOpen} onClose={onClose}
         placement="top-center"
       >
@@ -259,6 +270,8 @@ nonPromotedProducts.sort((a, b) => {
         </ModalContent>
       </Modal>
 
+
+     
      
     </Alert>
     </div>
@@ -313,7 +326,7 @@ nonPromotedProducts.sort((a, b) => {
             
               
 
-                <div className="product-card">
+                <div className="products">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -327,9 +340,10 @@ nonPromotedProducts.sort((a, b) => {
       <Chip
         variant="flat"
         
-        
+        size="sm"
       >
-       by <Link href={"https://x.com/"+product.twitter} target="_blank"> @{product.twitter} </Link>
+        
+        <Link href={"https://x.com/"+product.twitter} target="_blank" > @{product.twitter} </Link>
       </Chip>
       
     </div>
