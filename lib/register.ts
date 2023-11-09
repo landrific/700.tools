@@ -1,8 +1,8 @@
-"use client"
 import { PrismaClient } from '@prisma/client';
-export {PrismaClient} from "@prisma/client"
 
-const prisma = new PrismaClient()
+import { useRouter } from 'next/navigation';
+
+const prisma = new PrismaClient();
 
 export const register = async (email) => {
 

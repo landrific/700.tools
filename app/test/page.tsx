@@ -18,7 +18,7 @@ export async function createUser(email: string) {
   }
 
   const newUser = await prisma.users.create({
-    data: { name: email },
+    data: { name: email, email: email, toolName: email },
   });
 
   return newUser;
