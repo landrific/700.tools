@@ -107,7 +107,7 @@ export default function App() {
         <Input
           type="text"
           label="Twitter/X"
-          isRequired
+          
           placeholder="landrific"
           
           startContent={

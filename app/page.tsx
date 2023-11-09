@@ -223,7 +223,7 @@ nonPromotedProducts.sort((a, b) => {
       onClick={handleClick}
       
     >
-     {Loading ? "Loading..." : <><AddIcon boxSize={10} />Submit Tool</>}
+     <AddIcon boxSize={10} />Submit Tool
     </Button>
   </Link>
 

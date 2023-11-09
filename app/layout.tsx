@@ -23,9 +23,7 @@ export const metadata2: Metadata = {
   
 }
 
-interface RootLayoutProps {
-  children: React.ReactNode
-}
+
 
 const metadata = {
   title: '700.tools - List and Grow Your Tools',

@@ -223,3 +223,7 @@
 .image-drop-zone img {
   max-width: 100%;
 }
+
+.p{
+  cursor: pointer;
+}

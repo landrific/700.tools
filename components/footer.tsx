@@ -1,7 +1,8 @@
-import Link from "next/link"
 
 import { LinkedinIcon, TwitterIcon, InstagramIcon } from "lucide-react";
-
+import Link from "next/link"
+import Image from "next/image";
+import React, { useState } from 'react';
 
 export function Footer() {
   const twitter = process.env.NEXT_PUBLIC_TWITTER_HANDLE;
@@ -12,9 +13,20 @@ export function Footer() {
     <footer className="mt-24 flex justify-center">
       <div className="space-y-12 pt-16">
         <nav className="space-x-6 text-center text-sm font-medium">
+        <Link href="/" >
+        
+          
+          <Image alt="700.tools" src="/logo.png" height={50} width={100} />
+          
+       
+        </Link>
+
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
           
+          <Link href={'/contact'} ><li className="text-gray-500 text-md pb-2 font-semibold hover:{hover} cursor-pointer">
+							Contact
+						</li></Link>
         </nav>
 
         

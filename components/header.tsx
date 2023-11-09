@@ -1,11 +1,11 @@
 "use client"
-import { Image } from "@nextui-org/react"
+import Image from "next/image";
 import { useState } from "react"
-
+import Link from "next/link"
 import { MenuIcon } from "lucide-react"
 
 import React from "react";
-import {Navbar, NavbarBrand, NavbarMenuToggle, NavbarMenuItem, NavbarMenu, NavbarContent, NavbarItem, Link, Button} from "@nextui-org/react";
+import {Navbar, NavbarBrand, NavbarMenuToggle, NavbarMenuItem, NavbarMenu, NavbarContent, NavbarItem, Button} from "@nextui-org/react";
 
 import {AcmeLogo} from "./AcmeLogo";
 
@@ -39,7 +39,7 @@ export function Header() {
       <Link href="/" >
         <NavbarBrand style={{padding: '8px'}}>
           
-          <Image src="/logo.png" height={50} width={100} />
+          <Image alt="700.tools" src="/logo.png" height={50} width={100} />
           
         </NavbarBrand>
         </Link>
@@ -49,7 +49,7 @@ export function Header() {
       <Link href="/" >
         <NavbarBrand style={{padding: '8px'}}>
           
-          <Image src="/logo.png" height={50} width={130} />
+          <Image alt="700.tools" src="/logo.png" height={50} width={130} />
           
         </NavbarBrand>
         </Link>
@@ -88,7 +88,7 @@ export function Header() {
                 index === 2 ? "warning" : index === menuItems.length - 1 ? "danger" : "foreground"
               }
               href={item}
-              size="lg"
+             
             >
               {item}
             </Link>
