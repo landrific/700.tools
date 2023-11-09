@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { PrismaClient } from '@prisma/client';
 import { useRouter } from 'next/router'; 
-
+import { Input } from '@nextui-org/react';
 const prisma = new PrismaClient();
 
 function DisplayUsers() {
@@ -43,14 +43,14 @@ function DisplayUsers() {
 
   return (
     <>
-      <input
+      <Input
         type='text'
         name='email'
         key={email}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
-      <button onClick={handleBtn}>SIGN UP</button>
+      <button key={email} onClick={handleBtn}>SIGN UP</button>
     </>
   );
 }
