@@ -241,7 +241,7 @@ nonPromotedProducts.sort((a, b) => {
  
 </div>
 
-<Modal 
+<Modal  className="newsletter"
         backdrop="blur"  isOpen={isOpen} onClose={onClose}
         placement="top-center"
       >
