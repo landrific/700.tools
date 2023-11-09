@@ -105,15 +105,16 @@ export default function Home() {
     setShowFilters(false); // Close the dropdown when an option is selected
   };
 
-  const [isLoading, setIsLoading] = useState(false);
+  const [Loading, setLoading] = useState(false);
+
 
   const handleClick = () => {
-    setIsLoading(true);
+    setLoading(true);
 
     // Simulate an asynchronous operation (e.g., an API call)
     setTimeout(() => {
-      setIsLoading(false);
-    }, 30000); // Replace this with your actual async operation
+      setLoading(false);
+    }, 20000); // Replace this with your actual async operation
   };
 
   const [isLoading2, setIsLoading2] = useState(false);
@@ -218,11 +219,11 @@ nonPromotedProducts.sort((a, b) => {
     <Button
       radius="full"
       style={{backgroundColor: '#2589c5', color: 'white'}}
-      
+     
       onClick={handleClick}
       
     >
-     <AddIcon boxSize={10} />Submit Tool
+     {Loading ? "Loading..." : <><AddIcon boxSize={10} />Submit Tool</>}
     </Button>
   </Link>
 
@@ -247,7 +248,7 @@ nonPromotedProducts.sort((a, b) => {
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader>Subsc</ModalHeader>
+              <ModalHeader>Discover More, Subscribe Now</ModalHeader>
               <ModalBody style={{marginBottom: '10px'}}>
                 
                 <SignUpFormReact />

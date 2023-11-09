@@ -194,6 +194,7 @@ export function SignUpFormReact() {
               
             }}
           >
+            
             <Input
                   autoFocus
                   startContent={
@@ -302,7 +303,6 @@ export function SignUpFormReact() {
         >
           {formState === SUBMITTING ? "Please wait..." : formStyles.buttonText}
         </Button>
-
         
       </>
     );

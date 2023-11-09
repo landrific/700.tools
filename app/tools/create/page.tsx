@@ -79,33 +79,8 @@ export default function App() {
     </div>
 
        
-      {imageURL ? (
-        <img
-        
-        onClick={() => document.getElementById('file-input')?.click()}
-          src={imageURL}
-          alt="Selected Image"
-          style={{ maxWidth: '160px', borderRadius: '15px' }}
-        />
-      ) : (
-        <img
-        
-        onClick={() => document.getElementById('file-input')?.click()}
-          src="https://cdn.700.tools/addIcon.png" // Replace with the path to your default image
-          alt="Default Image"
-          style={{ maxWidth: '160px', minWidth: '160px', borderRadius: '15px' }}
-        />
-      )}
-      
-      <input
-        type="file"
-        id="file-input"
-        accept="image/*"
-        onChange={handleFileChange}
-        style={{ display: 'none' }}
-        hidden
-      />
-      
+     
+     
   
         
         
