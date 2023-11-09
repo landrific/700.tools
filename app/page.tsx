@@ -215,7 +215,7 @@ nonPromotedProducts.sort((a, b) => {
     <Alert >
       
     <div className="space-x-2">
-  <Link key="create" href={`/tools/create`}> 
+  <Link href={`/tools/create`}> 
     <Button
       radius="full"
       style={{backgroundColor: '#2589c5', color: 'white'}}
