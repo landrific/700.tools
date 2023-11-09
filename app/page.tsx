@@ -329,7 +329,7 @@ nonPromotedProducts.sort((a, b) => {
         
         
       >
-       by <Link href={"https://x.com/"+product.twitter} > @{product.twitter} </Link>
+       by <Link href={"https://x.com/"+product.twitter} target="_blank"> @{product.twitter} </Link>
       </Chip>
       
     </div>
