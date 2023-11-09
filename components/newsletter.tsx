@@ -191,7 +191,7 @@ export function SignUpFormReact() {
               alignItems: "center",
               justifyContent: "center",
               width: "100%",
-              paddingTop: '40px',
+              
             }}
           >
             <Input

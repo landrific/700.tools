@@ -226,7 +226,7 @@ nonPromotedProducts.sort((a, b) => {
     </Button>
   </Link>
 
-  <Link href={"/#"}>
+  
     <Button onPress={onOpen}
       radius="full"
       
@@ -237,7 +237,7 @@ nonPromotedProducts.sort((a, b) => {
     >
       <EmailIcon boxSize={10} />Subscribe
     </Button>
-  </Link>
+ 
 </div>
 
 <Modal 
@@ -247,7 +247,7 @@ nonPromotedProducts.sort((a, b) => {
         <ModalContent>
           {(onClose) => (
             <>
-              
+              <ModalHeader>Subsc</ModalHeader>
               <ModalBody style={{marginBottom: '10px'}}>
                 
                 <SignUpFormReact />
