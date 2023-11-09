@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 
 const prisma = new PrismaClient();
 
-export const register = async (email) => {
+export const register = async (email: any) => {
 
     const users = await prisma.users.findUnique({
       where: { toolName: email },
