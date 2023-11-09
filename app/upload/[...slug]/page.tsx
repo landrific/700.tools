@@ -46,6 +46,7 @@ function DisplayUsers() {
       <input
         type='text'
         name='email'
+        key={email}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
