@@ -10,23 +10,14 @@ export function Footer() {
   const instagram = process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE;
 
   return (
-    <footer className="mt-24 flex justify-center">
-      <div className="space-y-12 pt-16">
-        <nav className="space-x-6 text-center text-sm font-medium">
-        <Link href="/" >
+    <footer className="flex justify-center mt-24">
+      <div className="pt-16 space-y-12">
+        <nav className="space-x-6 text-sm font-medium text-center">
         
-          
-          <Image alt="700.tools" src="/logo.png" height={50} width={100} />
-          
-       
-        </Link>
-
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
           
-          <Link href={'/contact'} ><li className="text-gray-500 text-md pb-2 font-semibold hover:{hover} cursor-pointer">
-							Contact
-						</li></Link>
+         
         </nav>
 
         
