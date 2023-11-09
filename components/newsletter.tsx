@@ -25,7 +25,7 @@ const formStyles = {
   "buttonText": "Subscribe",
   "buttonFont": "Inter",
   "buttonFontColor": "#ffffff",
-  "buttonColor": "#6432ce",
+  "buttonColor": "#2589c5",
   "buttonFontSizePx": 14,
   "successMessage": "Thanks! We'll be in touch!",
   "successFont": "Inter",
