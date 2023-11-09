@@ -1,3 +1,15 @@
+.body {
+
+  min-height: 100vh;
+}
+
+
+
+#footer {
+  margin-top: auto;
+}
+
+
 /* Define your styles in an external CSS file */
 .text-container {
     display: inline-block;

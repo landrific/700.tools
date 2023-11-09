@@ -1,39 +1,81 @@
-"use client";
+"use client"
 
-import { createClient } from '@supabase/supabase-js';
-import { useState, useEffect } from 'react';
+// pages/index.tsx
+import { useState } from 'react';
+import { PrismaClient } from '@prisma/client';
 
-// Initialize Supabase client
-const supabase = createClient(
-  "https://jegzxzbcgjwgjyldalor.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZ3p4emJjZ2p3Z2p5bGRhbG9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE2OTk1NTE0MDMsImV4cCI6MjAxNTEyNzQwM30.bs5oMudwxsmPcDMwqzgeS5QabLHvetdX1iUggdieit8"
-);
+const prisma = new PrismaClient();
 
-export default function App() {
-  const [data, setData] = useState(null);
+export async function createUser(email: string) {
+  const existingUser = await prisma.users.findUnique({
+    where: { id: 1 },
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Fetch data from Supabase
-        const { data: result, error } = await supabase
-          .from('users')
-          .select('*')
-          .single();
+  if (existingUser) {
+    // User with the given email already exists, you can handle this case as needed.
+    console.log('User already exists:', existingUser);
+    return existingUser;
+  }
 
-        if (error) {
-          throw error;
-        }
+  const newUser = await prisma.users.create({
+    data: { name: email },
+  });
 
-        console.log(result);
-        setData(result);
-      } catch (error) {
-        console.error('Error fetching data from Supabase:', error.message);
+  return newUser;
+}
+
+export default function Home() {
+  const [email, setEmail] = useState('');
+  const [createdUser, setCreatedUser] = useState(null);
+
+  const handleCreateUser = async () => {
+    try {
+      const newUser = await createUser(email);
+      setCreatedUser(newUser);
+    } catch (error) {
+      console.error('Error creating user:', error);
+    }
+  };
+
+  // Fetch user data based on email
+  const handleFetchUser = async () => {
+    try {
+      const existingUser = await prisma.users.findUnique({
+        where: { name: 1 },
+      });
+
+      if (existingUser) {
+        console.log('User found:', existingUser);
+        setCreatedUser(existingUser);
+      } else {
+        console.log('User not found.');
       }
-    };
+    } catch (error) {
+      console.error('Error fetching user:', error);
+    }
+  };
 
-    fetchData();
-  }, []); // Empty dependency array to run the effect once on component mount
+  return (
+    <div>
+      <h1>Store and Fetch Email in Database</h1>
+      <label>
+        Email:
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </label>
+      <button onClick={handleCreateUser}>Create User</button>
+      <button onClick={handleFetchUser}>Fetch User</button>
 
-  return <div>Data: {JSON.stringify(data)}</div>;
+      {createdUser && (
+        <div>
+          <h2>User Details</h2>
+          <p>Email: {createdUser.name}</p>
+          <p>ID: {createdUser.id}</p>
+        </div>
+      )}
+    </div>
+  );
 }
