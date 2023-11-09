@@ -1,75 +1,57 @@
-import React from 'react';
-import { register } from '@/lib/register';
-import { PrismaClient } from '@prisma/client';
+"use client";
 
-import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
+import { PrismaClient } from '@prisma/client';
+import { useRouter } from 'next/router'; 
 
 const prisma = new PrismaClient();
 
-async function displayUsers({ params }: { params: { slug: any } }) {
-  let newUserName = ''; // Directly manage the state within the component
-  const [users, setUsers] = React.useState<any[]>([]);
-  const tool = params.slug + '';
+function DisplayUsers() {
+  const [email, setEmail] = useState('');
+  const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const handleBtn = async () => {
     try {
-      await register(newUserName);
+      // Update the state with the input value
+      setEmail(email);
 
-      // Display a success message or perform additional actions if needed
-      alert(`User "${newUserName}" registered successfully`);
-
-      // Fetch and update the users after registration
-      const response = await fetchUsers();
-      setUsers(response);
-    } catch (error) {
-      console.error('Error registering user:', error);
-      // Display an error message or handle the error appropriately
-    }
-  };
-
-  const fetchUsers = async () => {
-    try {
-      const response = await prisma.users.findMany({
-        where: {
-          toolName: tool,
-        },
+      // Check if the user already exists
+      const existingUser = await prisma.users.findUnique({
+        where: { toolName: email },
       });
-      return response;
-    } catch (error) {
-      console.error('Error fetching users:', error);
-      return [];
-    }
-  };
 
-  const convertTextToHtml = (text: string) => {
-    return { __html: text };
+      if (existingUser) {
+        // If user exists, update the data
+        await prisma.users.update({
+          where: { toolName: email },
+          data: { name: email, email: email, toolName: email },
+        });
+      } else {
+        // If user doesn't exist, create a new user
+        await prisma.users.create({
+          data: { name: email, email: email, toolName: email },
+        });
+      }
+
+      // Optional: Redirect to another page after storing data
+      router.push('/success'); // Update the route accordingly
+    } catch (error) {
+      console.error('Error storing data:', error);
+      // Handle the error as needed
+    }
   };
 
   return (
-    <div>
-      <h1>User Details</h1>
-      {users.map((user) => (
-        <div key={user.id} dangerouslySetInnerHTML={convertTextToHtml(user.name)} />
-      ))}
-
-      <form onSubmit={handleSubmit}>
-        <label>
-          New User Name:
-          <input
-            type="text"
-            onChange={(e) => (newUserName = e.target.value)}
-          />
-        </label>
-        <button type="submit">Create/Update User</button>
-      </form>
-
-      <pre>
-        <code>{JSON.stringify(users, null, 2)}</code>
-      </pre>
-    </div>
+    <>
+      <input
+        type='text'
+        name='email'
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <button onClick={handleBtn}>SIGN UP</button>
+    </>
   );
 }
 
-export default displayUsers;
+export default DisplayUsers;

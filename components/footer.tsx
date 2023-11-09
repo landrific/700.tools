@@ -15,6 +15,7 @@ export function Footer() {
         <nav className="space-x-6 text-sm font-medium text-center">
         
           <Link href="/">Home</Link>
+          
           <Link href="/about">About</Link>
           
          

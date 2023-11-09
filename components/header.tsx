@@ -59,8 +59,8 @@ export function Header() {
           </Link>
         </NavbarItem>
         <NavbarItem>
-          <Link href="#" aria-current="page">
-            Blog
+          <Link href="upload" aria-current="page">
+            UPLOAD
           </Link>
         </NavbarItem>
         <NavbarItem>

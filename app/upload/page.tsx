@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
-
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 const prisma = new PrismaClient();
 
@@ -24,16 +24,24 @@ const usersJson = JSON.stringify(users, null, 2);
 // Parse the JSON string into a JavaScript object
 const usersArray = [JSON.parse(usersJson)];
 
-function convertTextToHtml(text: string) {
+function convertTextToHtml(text: any) {
   return { __html: text };
+}
+
+function handlbtn() {
+  
 }
 
   return (
     <div>
-  
+  {users.map((user) => (
+          <div key={user.id} dangerouslySetInnerHTML={convertTextToHtml(user.name)} />
+        ))}
 
   {users.map((user) => (
-            <div dangerouslySetInnerHTML={convertTextToHtml(user.name)} />
+            <Link href={"/tools/" + user.email} >
+              <div dangerouslySetInnerHTML={convertTextToHtml(user?.name)} />
+            </Link>
           ))}
     </div>
   );
