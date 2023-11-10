@@ -35,7 +35,7 @@ const YourComponent = () => {
   return (
     <div>
       {apiStatus === 'success' && (
-        <p>Webhook API call successful! Do something with the success.</p>
+        <p>{apiStatus}</p>
       )}
 
       {apiStatus === 'error' && (
