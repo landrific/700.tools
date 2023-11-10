@@ -1,43 +1,50 @@
-// pages/index.tsx
+"use client";
 
-import { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
-const YourPage = () => {
+const YourComponent = () => {
+  const [apiStatus, setApiStatus] = useState(''); // Possible values: 'success', 'error', or ''
+
   useEffect(() => {
-    // Function to make the API call
     const callWebhookAPI = async () => {
       try {
-        const response = await fetch('/api/webhooks', {
+        await fetch('/api/webhooks', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          // Include your payload here if needed
           body: JSON.stringify({
             key: 'value',
             // Include your payload properties here
           }),
         });
 
-        if (response.ok) {
-          console.log('Webhook API call successful');
-        } else {
-          console.error('Webhook API call failed');
-        }
+        // Update the API status to indicate success
+        setApiStatus('success');
       } catch (error) {
         console.error('Error calling webhook API:', error);
+
+        // Update the API status to indicate error
+        setApiStatus('error');
       }
     };
 
-    // Call the function when the component mounts
     callWebhookAPI();
-  }, []); // Empty dependency array ensures the effect runs once when the component mounts
+  }, []);
 
   return (
     <div>
-      <p>Your content goes here.</p>
+      {apiStatus === 'success' && (
+        <p>Webhook API call successful! Do something with the success.</p>
+      )}
+
+      {apiStatus === 'error' && (
+        <p>Oops! There was an error with the Webhook API call.</p>
+      )}
+
+      {apiStatus === '' && <p>Your content goes here.</p>}
     </div>
   );
 };
 
-export default YourPage;
+export default YourComponent;
