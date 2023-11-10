@@ -14,12 +14,12 @@ export const register = async (email: any) => {
   
     if (users) {
       await prisma.users.update({
-        where: { id: email },
-        data: { id: email, name: email, email: email, toolName: email },
+        where: { toolName: email },
+        data: { name: email, email: email, toolName: email },
       });
     } else {
       await prisma.users.create({
-        data: { id: email, name: email, email: email, toolName: email },
+        data: { name: email, email: email, toolName: email },
       });
     }
   
