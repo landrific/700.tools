@@ -1,50 +1,38 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 
-const YourComponent = () => {
-  const [apiStatus, setApiStatus] = useState(''); // Possible values: 'success', 'error', or ''
+const ApiCallComponent: React.FC = () => {
+  const [result, setResult] = useState<string | null>(null);
 
   useEffect(() => {
-    const callWebhookAPI = async () => {
+    const fetchData = async () => {
+      const url = "https://generativelanguage.googleapis.com/v1beta3/models/text-bison-001:generateText?key=AIzaSyDgsBDF7G656tW2erUMXDdQ9gbpp2ALzCc";
+      
+      const data = {
+        prompt: {
+          text: "morocco?",
+        },
+      };
+
       try {
-        await fetch('/api/webhooks', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            key: 'value',
-            // Include your payload properties here
-          }),
-        });
-
-        // Update the API status to indicate success
-        setApiStatus('success');
+        const response = await axios.post(url, data);
+        setResult(JSON.stringify(response.data, null, 2));
       } catch (error) {
-        console.error('Error calling webhook API:', error);
-
-        // Update the API status to indicate error
-        setApiStatus('error');
+        console.error(error);
       }
     };
 
-    callWebhookAPI();
+    fetchData();
   }, []);
 
   return (
     <div>
-      {apiStatus === 'success' && (
-        <p>{apiStatus}</p>
-      )}
-
-      {apiStatus === 'error' && (
-        <p>Oops! There was an error with the Webhook API call.</p>
-      )}
-
-      {apiStatus === '' && <p>Your content goes here.</p>}
+      <h1>API Call Result:</h1>
+      <pre>{result}</pre>
     </div>
   );
 };
 
-export default YourComponent;
+export default ApiCallComponent;
