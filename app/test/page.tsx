@@ -1,64 +1,43 @@
-"use client"
-import React, { useState } from "react";
-import { Input } from "@nextui-org/react";
-import { register } from "@/lib/register";
+// pages/index.tsx
 
-import prismadb from "@/lib/prismadb";
+import { useEffect } from 'react';
 
-import { PrismaClient } from '@prisma/client'
-
-
-const prisma = new PrismaClient()
-
-async function handleRegistration(email: any) {
- 
-     
- 
-    
-      const users = await prisma.users.findMany({ 
-        where: { 
-          email: { 
-            contains: email,
+const YourPage = () => {
+  useEffect(() => {
+    // Function to make the API call
+    const callWebhookAPI = async () => {
+      try {
+        const response = await fetch('/api/webhooks', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
           },
-        },
-       
-        
-      });
-  
-     
-    
-      if (users) {
-        await prisma.users.update({
-          where: { toolName: email },
-          data: { name: email, email: email, toolName: email },
+          // Include your payload here if needed
+          body: JSON.stringify({
+            key: 'value',
+            // Include your payload properties here
+          }),
         });
-      } else {
-        await prisma.users.create({
-          data: { name: email, email: email, toolName: email },
-        });
+
+        if (response.ok) {
+          console.log('Webhook API call successful');
+        } else {
+          console.error('Webhook API call failed');
+        }
+      } catch (error) {
+        console.error('Error calling webhook API:', error);
       }
-    
-      return users;
-}
+    };
 
-export default function App() {
-  const [value, setValue] = React.useState("");
-
-  function handleGet() {
-    handleRegistration(value);
-  }
+    // Call the function when the component mounts
+    callWebhookAPI();
+  }, []); // Empty dependency array ensures the effect runs once when the component mounts
 
   return (
-    <div className="w-full flex flex-col gap-2 max-w-[240px]">
-      <Input
-        label="Email"
-        placeholder="Enter your email"
-        value={value}
-        onValueChange={setValue}
-      />
-      <p onClick={handleGet} className="text-default-500 text-small">
-        Input value: {value}
-      </p>
+    <div>
+      <p>Your content goes here.</p>
     </div>
   );
-}
+};
+
+export default YourPage;
