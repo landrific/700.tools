@@ -3,6 +3,7 @@ import { LinkedinIcon, TwitterIcon, InstagramIcon } from "lucide-react";
 import Link from "next/link"
 import Image from "next/image";
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 
 export function Footer() {
   const twitter = process.env.NEXT_PUBLIC_TWITTER_HANDLE;
@@ -66,6 +67,7 @@ export function Footer() {
           </p>
         </div>
       </div>
+      <Analytics />
     </footer>
   )
 }

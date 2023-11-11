@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react"
 import Link from "next/link"
 import { MenuIcon } from "lucide-react"
-
+import { Analytics } from '@vercel/analytics/react';
 import React from "react";
 import {Navbar, NavbarBrand, NavbarMenuToggle, NavbarMenuItem, NavbarMenu, NavbarContent, NavbarItem, Button} from "@nextui-org/react";
 
@@ -26,6 +26,7 @@ export function Header() {
   ];
 
   return (
+    
         <Navbar
       isBordered
       isMenuOpen={isMenuOpen}
@@ -95,6 +96,7 @@ export function Header() {
           </NavbarMenuItem>
         ))}
       </NavbarMenu>
+      <Analytics />
     </Navbar>
   )
 }

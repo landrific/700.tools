@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
-
+import { Analytics } from '@vercel/analytics/react';
 import { Inter as FontSans } from "next/font/google"
 
 
@@ -61,6 +61,7 @@ export default function RootLayout({
             <Header />
             <main className="mb-12" style={{paddingTop: '10px'}}>{children}</main>
             <Footer />
+            <Analytics />
           </div>
         </ThemeProvider>
       </body>
