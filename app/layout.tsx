@@ -10,7 +10,7 @@ import { Analytics } from '@vercel/analytics/react';
 export const metadata = {
   title: "700.tools - List and Grow Your Tools",
   description: 'Elevate your tech journey with cutting-edge tools. Showcase, discover, and connect.',
-  image: '/feature.jpg',
+  image: 'https://cdn.700.tools/feature.jpg',
 }
 
 
@@ -24,8 +24,8 @@ export default function RootLayout({
       <head>
       <script async src="https://analytics.eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></script>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap"></link>
-      <link rel="icon" href="/favicon.jpg" sizes="any" />
-      
+      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
+
       <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
         <meta property="og:title" content={metadata.title} />
@@ -37,8 +37,6 @@ export default function RootLayout({
         <meta name="twitter:description" content={metadata.description} />
         <meta name="twitter:image" content={metadata.image} />
         
-  
-        <link rel="icon" href="/favicon.png" sizes="any" />
       
       </head>
 
