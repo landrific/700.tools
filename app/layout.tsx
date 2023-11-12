@@ -6,7 +6,6 @@ import Head
 const inter = Inter({ subsets: ['latin'] })
 
 
-
 export const metadata = {
   title: "700.tools - List and Grow Your Tools",
   description: 'Elevate your tech journey with cutting-edge tools. Showcase, discover, and connect.',
