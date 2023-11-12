@@ -1,24 +1,23 @@
 const data = {
-    sitename: "Comming Soon Template",
-    sitetagline: "Comming Soon Template Tagline",
-    sitelogo: "",
+   
+    sitelogo: "/logo.png",
     title: "Comming Soon",
-    description: "We&apos;re currently working 👨‍💻 hard to bring you something great, and we can&apos;t wait to share it with you 📅. Our team is putting the finishing touches on a new project 🚀 that we think you&apos;ll love 😍.",
+    description: "🚀 Welcome to 700 – your ultimate tech playground! Showcase your innovations, discover the latest cutting-edge tools, and connect with a global community of tech enthusiasts. Elevate your journey in the world of innovation. Coming soon! 💡",
     newsletterheading: "Stay tuned for our live updates!",
-    copyrightText: 'Copyright © 2023 | Design and Developed By &nbsp;<a target="_blank" class="no-underline md:underline" href="https://github.com/baikaresandip">Baikare Sandip</a>',
+    copyrightText: 'Copyright © 2023 | Design and Developed By &nbsp;<a target="_blank" class="no-underline md:underline" href="https://landrific.online">Landrific</a>',
     socialIconsHeading: "Follow Us 📣",
     socialIcons: [
         {
-            icon: "facebook",
-            link: "#",
+            icon: "producthunt",
+            link: "https://www.producthunt.com/products/700.tools",
         },
         {
             icon: "twitter",
-            link: "#",
+            link: "https://twitter.com/ismailelkasmi1",
         },
         {
             icon: "linkedIn",
-            link: "#",
+            link: "https://www.linkedin.com/in/ismailelkasmi1",
         },
     ],
 }

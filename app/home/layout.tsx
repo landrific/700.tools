@@ -51,7 +51,7 @@ export default function RootLayout({
         <meta name="twitter:image" content={metadata.image} />
         
   
-        <link rel="icon" href="/favicon.png" />
+        <link rel="icon" href="/favicon.png" sizes="any" />
       
       </head>
       <body

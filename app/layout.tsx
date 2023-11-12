@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
   title: "700.tools - List and Grow Your Tools",
-  description: 'desc',
+  description: 'Elevate your tech journey with cutting-edge tools. Showcase, discover, and connect.',
 }
 
 export default function RootLayout({
@@ -18,8 +18,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <Head>
-        
-        <link rel="icon" href="/favicon.png" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap"></link>
+      <link rel="icon" href="/favicon.png" sizes="any" />
       </Head>
 
       <body className={inter.className}>{children}</body>
