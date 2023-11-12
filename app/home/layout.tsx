@@ -49,6 +49,10 @@ export default function RootLayout({
         <meta name="twitter:title" content={metadata.title} />
         <meta name="twitter:description" content={metadata.description} />
         <meta name="twitter:image" content={metadata.image} />
+        
+  
+        <link rel="icon" href="/favicon.png" />
+      
       </head>
       <body
         className={cn(
