@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google'
 import Head
  from 'next/head'
 const inter = Inter({ subsets: ['latin'] })
+import { Analytics } from '@vercel/analytics/react';
 
 
 export const metadata = {
@@ -25,6 +26,8 @@ export default function RootLayout({
       </Head>
 
       <body className={inter.className}>{children}</body>
+
+      <Analytics />
     </html>
   )
 }
