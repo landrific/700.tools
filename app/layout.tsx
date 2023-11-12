@@ -5,6 +5,8 @@ import Head
  from 'next/head'
 const inter = Inter({ subsets: ['latin'] })
 
+
+
 export const metadata = {
   title: "700.tools - List and Grow Your Tools",
   description: 'Elevate your tech journey with cutting-edge tools. Showcase, discover, and connect.',
@@ -18,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <Head>
+      <script async src="https://analytics.eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></script>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap"></link>
       <link rel="icon" href="/favicon.png" sizes="any" />
       </Head>
