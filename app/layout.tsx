@@ -25,9 +25,12 @@ export default function RootLayout({
       <link rel="icon" href="/favicon.png" sizes="any" />
       </Head>
 
-      <body className={inter.className}>{children}</body>
-
+      <body className={inter.className}>{children}
+      
       <Analytics />
+      </body>
+
+      
     </html>
   )
 }
