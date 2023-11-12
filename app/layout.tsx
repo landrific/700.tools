@@ -24,7 +24,7 @@ export default function RootLayout({
       <head>
       <script async src="https://analytics.eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></script>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap"></link>
-      <link rel="icon" href="/feature.jpg" sizes="any" />
+      <link rel="icon" href="/favicon.jpg" sizes="any" />
       
       <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
