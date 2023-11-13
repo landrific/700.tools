@@ -1,79 +1,381 @@
-"use client"
+"use client";
 
-import Image from 'next/image'
-import { Inter } from 'next/font/google'
+import Image from "next/image";
+import Link from "next/link"
 
-import SignUpFormReact from './newsletter';
+import { Label } from "@/components/ui/label"
+import React, { useState, useEffect } from 'react';
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+
+import { Badge } from "@/components/ui/badge"
+
+import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
 
 
-import data from './data/data';
+import { PhoneIcon, AddIcon, WarningIcon, EmailIcon } from '@chakra-ui/icons'
+
+import { Chip } from "@nextui-org/react";
+
+import { RocketIcon } from "@radix-ui/react-icons"
+import "./style.css"
+import './ProductCard.css';
+import { Inter as FontSans } from "next/font/google"
+
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, Checkbox, Input } from "@nextui-org/react";
+
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
+import { SignUpFormReact } from "@/components/newsletter";
 
 
-const inter = Inter({ subsets: ['latin'] })
+
+
+
+const products = [
+  {
+    id: 1,
+    name: 'Landrific Ai',
+    type: 'Shopify App',
+    promoted: 'yes',
+    slogan: 'Sell digital products with 0% fee',
+    image: '/logo.png',
+    twitter: "isma",
+    date: "02/11/2023",
+  },
+  {
+    id: 2,
+    name: 'Landrific Ai',
+    type: 'SaaS',
+    promoted: 'no',
+    slogan: 'get you gpt',
+    date: "03/11/2023",
+    image:
+      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+  },
+  {
+    id: 5,
+    name: '5',
+    type: 'SaaS',
+    promoted: 'no',
+    slogan: 'get you gpt',
+    date: "25/09/2023", // A newer date
+    image:
+      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+  },
+  {
+    id: 3,
+    name: '3',
+    type: 'SaaS',
+    promoted: 'no',
+    slogan: 'get you gpt',
+    date: "29/10/2023",
+    image:
+      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+  },
+];
+
 
 export default function Home() {
-  const currentYear = new Date().getFullYear()
-  const {
-    
-    description,
-    copyrightText,
-    newsletterheading,
-    sitelogo,
-    socialIcons,
-    socialIconsHeading,
-    title,
-  } = data
+  const { isOpen, onOpen, onClose } = useDisclosure();
+
+
+  const [selectedKeys, setSelectedKeys] = React.useState(new Set(["text"]));
+
+  const selectedValue = React.useMemo(
+    () => Array.from(selectedKeys).join(", ").replaceAll("_", " "),
+    [selectedKeys]
+  );
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedFilter, setSelectedFilter] = useState('All');
+
+  const handleSearch = (event: any) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleToggleFilters = () => {
+    setShowFilters(!showFilters);
+  };
+
+  const handleFilterChange = (value: any) => {
+    setSelectedFilter(value);
+    setShowFilters(false); // Close the dropdown when an option is selected
+  };
+
+  const [Loading, setLoading] = useState(false);
+
+
+  const handleClick = () => {
+    setLoading(true);
+
+    // Simulate an asynchronous operation (e.g., an API call)
+    setTimeout(() => {
+      setLoading(false);
+    }, 20000); // Replace this with your actual async operation
+  };
+
+  const [isLoading2, setIsLoading2] = useState(false);
+
+  const handleClick2 = () => {
+    setIsLoading2(true);
+
+    // Simulate an asynchronous operation (e.g., an API call)
+    setTimeout(() => {
+      setIsLoading2(false);
+    }, 30000); // Replace this with your actual async operation
+  };
+
+  const promotedProducts = products.filter((product) => product.promoted === 'yes');
+  const nonPromotedProducts = products.filter((product) => product.promoted !== 'yes');
+
+
+
+  // Sort promotedProducts so that newer dates come first, and then sort them by date
+  promotedProducts.sort((a, b) => {
+    const dateA = new Date(a.date?.split('/').reverse().join('/'));
+    const dateB = new Date(b.date?.split('/').reverse().join('/'));
+
+    if (dateA > dateB) {
+      return -1; // Sort newer dates first
+    } else if (dateA < dateB) {
+      return 1;
+    } else {
+      return 0; // Dates are equal, no change in order
+    }
+  });
+
+
+
+
+  // Sort promotedProducts so that newer dates come first, and then sort them by date
+  nonPromotedProducts.sort((a, b) => {
+    const dateA = new Date(a.date?.split('/').reverse().join('/'));
+    const dateB = new Date(b.date?.split('/').reverse().join('/'));
+
+    if (dateA > dateB) {
+      return -1; // Sort newer dates first
+    } else if (dateA < dateB) {
+      return 1;
+    } else {
+      return 0; // Dates are equal, no change in order
+    }
+  });
+
+  // Combine promoted and non-promoted products
+  const sortedProducts = [...promotedProducts, ...nonPromotedProducts];
+
+  const filteredProducts = sortedProducts.filter((product) => {
+    const filterMatch =
+      selectedFilter === 'All' || product.type === selectedFilter;
+
+    const searchMatch =
+      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.slogan.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.type.toLowerCase().includes(searchTerm.toLowerCase());
+
+    return filterMatch && searchMatch;
+  });
+
+  const filterOptions = [
+    { value: 'All', label: 'All' },
+    { value: 'Products', label: 'Products', icon: '/logo.png' },
+    { value: 'SaaS', label: 'SaaS', icon: 'saas-icon.png' },
+    { value: 'App', label: 'App', icon: 'app-icon.png' },
+    { value: 'Shopify', label: 'Shopify', icon: 'shopify-icon.png' },
+    // Add more options as needed
+  ];
+
+
+
 
   return (
     <>
-      <main className="flex flex-col items-center justify-between min-h-screen bg-slate-950 ">
-       
+      <div>
 
-        <div className="relative flex flex-col place-items-center ">
-          <h2 className='text-center font-heading text-6xl sm:text-7xl leading-[5rem] sm:leading-[7rem] lg:leading-[7rem] font-bold ' style={{margin: '10px 0px 5px 0px'}}>
-            <span className='text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-violet-500'>{title}</span>
-            <span className=''>⏳</span>
-          </h2>
-          <div className='mt-10 text-center lg:m-7 ' >
-         
-         <div>
-           <label htmlFor="email" className="block text-sm font-light leading-6 text-slate-100">{newsletterheading}</label>
-           <div className="flex flex-col mt-2 lg:flex md:flex-row">
-           <SignUpFormReact />
-           </div>
-         </div>
-       
-     </div>
-          <p className='max-w-3xl px-6 text-2xl font-thin text-center md:text-3xl text-slate-100' style={{margin: '20px 0px 0px 0px'}} dangerouslySetInnerHTML={{
-            __html: description
-          }}>
-          </p>
+        <div className="card-container">
+
+          <div className="product-card-wrapper card">
+            <Alert>
+              <RocketIcon className="w-4 h-4" />
+              <AlertTitle>Heads up!</AlertTitle>
+              <AlertDescription>
+                <span className="green-dot"></span>
+                <span className="styled-text">Only 700 Spots Remaining</span>
+                <br />
+                Your Access to the Ultimate List of 700 Tools. <br />
+                Hand-Selected and Human-Maintained. <p />
+              </AlertDescription>
+            </Alert>
+          </div>
+
+          <div className="product-card-wrapper card">
+            <Alert >
+
+              <div className="space-x-2">
+                <Link href={`/tools/create`}>
+                  <Button
+                    radius="full"
+                    style={{ backgroundColor: '#2589c5', color: 'white' }}
+
+                    onClick={handleClick}
+
+                  >
+                    <AddIcon boxSize={10} />Submit Tool
+                  </Button>
+                </Link>
+
+
+                <Button onPress={onOpen}
+                  radius="full"
+
+                  style={{ backgroundColor: '#2589c5', color: 'white' }}
+
+                  onClick={handleClick2}
+
+                >
+                  <EmailIcon boxSize={10} />Subscribe
+                </Button>
+
+              </div>
+
+              <Modal
+                backdrop="blur" isOpen={isOpen} onClose={onClose}
+                placement="top-center"
+              >
+                <ModalContent>
+                  {(onClose) => (
+                    <>
+                      <ModalHeader>Discover More, Subscribe Now</ModalHeader>
+                      <ModalBody style={{ marginBottom: '10px' }}>
+
+                        <SignUpFormReact />
+                      </ModalBody>
+
+                    </>
+                  )}
+                </ModalContent>
+              </Modal>
+
+
+
+
+            </Alert>
+          </div>
+
         </div>
-        
-       
-        <footer className='text-center text-slate-500'>
-          <div className='my-4 text-center' >
-            <ul className='flex flex-wrap justify-center lg:flex '>
-              <li className='px-2'> {socialIconsHeading} </li>
-              {socialIcons.map((social, index) =>
-              (
-                <li key={index} className='px-2 capitalize'>
-                  <a target='_blank' href={social.link}> {social.icon}  </a>
-                </li>
-              )
-              )}
-            </ul>
-          </div>
-          <div className='' style={{marginBottom: '15px'}}>
-            <p className='' dangerouslySetInnerHTML={{
-              __html: copyrightText
-            }}>
-            </p>
 
-          </div>
-        </footer>
 
-      </main>
+
+
+        <div className="search-bar">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={handleSearch}
+          />
+
+        </div>
+
+
+        <div className="card-container">
+
+
+          {filteredProducts.length > 0 ? (
+            filteredProducts.map((product) => (
+              <Link className="card" key={product.id} href={`/${product.id}`}>
+                <div className="product-card-wrapper">
+
+                  {product.promoted === 'yes' ? (
+                    <div className="promoted-badge">
+                      <Badge>Promoted</Badge>
+                    </div>
+                  ) : (
+                    <div className="promoted-badge">
+                      <Chip
+                        variant="shadow"
+                        classNames={{
+                          base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+                          content: "drop-shadow shadow-black text-white",
+                        }}
+                      >
+                        New
+                      </Chip>
+                    </div>
+                  )}
+
+                  <div>
+
+
+
+                  </div>
+
+
+
+                  <div className="products">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      height={80}
+                      width={80}
+                    />
+                    <div className="card-content">
+                      <h2 className="product-title">{product.name}</h2>
+                      {product.twitter ? (
+                        <div className="flex gap-4">
+                          <Chip
+                            variant="flat"
+
+                            size="sm"
+                          >
+
+                            <Link href={"https://x.com/" + product.twitter} target="_blank" > @{product.twitter} </Link>
+                          </Chip>
+
+                        </div>
+
+                      ) : null
+                      }
+                      <p className="product-slogan">{product.slogan}</p>
+
+
+
+
+
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))
+          ) : (
+            <div className="no-items-found">
+
+              <img src="/nop.png" height={320} width={320} />
+            </div>
+          )}
+
+        </div>
+
+
+
+
+
+      </div>
+
     </>
   )
 }
