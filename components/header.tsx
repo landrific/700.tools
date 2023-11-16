@@ -1,6 +1,5 @@
 "use client"
-import { getServerSession } from 'next-auth'
-import { authOptions } from '../app/api/auth/[...nextauth]/route'
+
 
 import Image from "next/image";
 import { useState, useEffect } from "react"
@@ -15,19 +14,9 @@ import {AcmeLogo} from "./AcmeLogo";
 import { ThemeSwitcher } from "./theme-switcher"
 import { Account } from "./Account";
 
-export async function Header() {
-  const [session, setSession] = useState(null);
-
-  useEffect(() => {
-    const fetchSession = async () => {
-      const session = await getServerSession(authOptions);
-      setSession(session);
-    };
-
-    fetchSession();
-  }, []);
-
-  const user = session?.user || {};
+export function Header() {
+  
+  
 
   const [isMobileOpen, setIsMobileOpen] = useState(false)
 
