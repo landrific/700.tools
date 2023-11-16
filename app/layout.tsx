@@ -7,7 +7,8 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { Analytics } from '@vercel/analytics/react';
 import { Inter as FontSans } from "next/font/google"
-
+// layout.tsx
+import { Providers } from './providers'
 
 import "./style.css"
 
@@ -62,7 +63,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="px-4 mx-auto max-w-2xl-c" >
             <Header />
-            <main className="mb-12" style={{paddingTop: '10px'}}>{children}</main>
+            <main className="mb-12" style={{paddingTop: '10px'}}><Providers>{children}</Providers></main>
             <Footer />
             <Analytics />
           </div>

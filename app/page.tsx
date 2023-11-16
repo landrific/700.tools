@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge"
 
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
 
-
+import {Card, CardBody} from "@nextui-org/react";
 import { PhoneIcon, AddIcon, WarningIcon, EmailIcon } from '@chakra-ui/icons'
 
 import { Chip } from "@nextui-org/react";
@@ -26,23 +26,16 @@ import './ProductCard.css';
 import { Inter as FontSans } from "next/font/google"
 
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, Checkbox, Input } from "@nextui-org/react";
+import {Select, SelectItem} from "@nextui-org/react";
 
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
 
 import { SignUpFormReact } from "@/components/newsletter";
 
+import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem} from "@nextui-org/react";
 
 
-
+import { getServerSession } from 'next-auth'
+import { authOptions } from './api/auth/[...nextauth]/route'
 
 const products = [
   {
@@ -85,19 +78,44 @@ const products = [
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
+  
+
+  {
+    id: 4,
+    name: 'lakhr',
+    type: 'SaaS',
+    promoted: 'yes',
+    slogan: 'get you gpt',
+    date: "29/10/2023",
+    image:
+      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+  },
 ];
 
 
 export default function Home() {
+  const [session, setSession] = useState(null);
+
+  useEffect(() => {
+    const fetchSession = async () => {
+      try {
+        const result = await getServerSession(authOptions);
+        setSession(result);
+        
+      } catch (error) {
+        // Handle errors here
+        console.error('Error fetching session:', error);
+      }
+    };
+
+    fetchSession();
+  }, []);
+
   const { isOpen, onOpen, onClose } = useDisclosure();
 
+  const user = session?.user || {};
 
-  const [selectedKeys, setSelectedKeys] = React.useState(new Set(["text"]));
 
-  const selectedValue = React.useMemo(
-    () => Array.from(selectedKeys).join(", ").replaceAll("_", " "),
-    [selectedKeys]
-  );
 
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
@@ -186,6 +204,8 @@ export default function Home() {
       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       product.slogan.toLowerCase().includes(searchTerm.toLowerCase()) ||
       product.type.toLowerCase().includes(searchTerm.toLowerCase());
+      
+      
 
     return filterMatch && searchMatch;
   });
@@ -199,22 +219,39 @@ export default function Home() {
     // Add more options as needed
   ];
 
+ 
+const spots_left = 10 - sortedProducts.length;
 
+const [selectedKeys, setSelectedKeys] = React.useState(new Set([]));
 
-
+const selectedValue = React.useMemo(
+  () => Array.from(selectedKeys).join(", ").replaceAll("_", " "),
+  [selectedKeys]
+);
+  
   return (
     <>
+    
+   {session.user.name}
+
       <div>
 
         <div className="card-container">
-
+         
           <div className="product-card-wrapper card">
             <Alert>
               <RocketIcon className="w-4 h-4" />
               <AlertTitle>Heads up!</AlertTitle>
               <AlertDescription>
-                <span className="green-dot"></span>
-                <span className="styled-text">Only 700 Spots Remaining</span>
+                {spots_left > 0 ? <>
+                  <span className="green-dot"></span>
+                </> : <>
+                  <span className="red-dot"></span>
+                </>
+                }
+                
+
+                <span className="styled-text">Only {spots_left >= 0 ? spots_left : "0"} Spots Remaining</span>
                 <br />
                 Your Access to the Ultimate List of 700 Tools. <br />
                 Hand-Selected and Human-Maintained. <p />
@@ -226,7 +263,7 @@ export default function Home() {
             <Alert >
 
               <div className="space-x-2">
-                <Link href={`/tools/create`}>
+                <Link href={`/create`}>
                   <Button
                     radius="full"
                     style={{ backgroundColor: '#2589c5', color: 'white' }}
@@ -250,7 +287,7 @@ export default function Home() {
                   <EmailIcon boxSize={10} />Subscribe
                 </Button>
 
-              </div>
+                
 
               <Modal
                 backdrop="blur" isOpen={isOpen} onClose={onClose}
@@ -270,7 +307,7 @@ export default function Home() {
                 </ModalContent>
               </Modal>
 
-
+</div>
 
 
             </Alert>
@@ -282,9 +319,47 @@ export default function Home() {
 
 
         <div className="search-bar">
-          <input
+
+          <Input
             type="text"
             placeholder="Search..."
+            endContent={<>
+<Dropdown>
+      <DropdownTrigger>
+      <div
+              className="App image-drop-zone"
+             
+              style={{ width: '80px', height: '40px', border: '1.5px dashed #ccc',marginTop:'5px', position: 'relative' }}
+            >
+              <p className="capitalize" style={{position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} >
+              {selectedValue ? selectedKeys : "Filters"}</p>
+              </div>
+      </DropdownTrigger>
+      <DropdownMenu 
+        aria-label="Filters"
+        variant="flat"
+        disallowEmptySelection={false}
+        closeOnSelect={false}
+        selectionMode="single"
+        selectedKeys={selectedKeys}
+        onSelectionChange={setSelectedKeys}
+        
+      >
+
+
+<DropdownItem key="text">Text</DropdownItem>
+        <DropdownItem key="number">Number</DropdownItem>
+        <DropdownItem key="date">Date</DropdownItem>
+        <DropdownItem key="single_date">Single Date</DropdownItem>
+        <DropdownItem key="iteration">Iteration</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
+
+              
+             
+      
+      
+                    </>}
             value={searchTerm}
             onChange={handleSearch}
           />

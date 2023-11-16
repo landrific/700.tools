@@ -1,51 +1,56 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PrismaClient } from '@prisma/client';
 import { useRouter } from 'next/router'; 
 import { Input } from '@nextui-org/react';
+import Router from 'next/router';
 const prisma = new PrismaClient();
 
-function DisplayUsers() {
+
+async function DisplayUsers() {
   const [email, setEmail] = useState('');
-  const router = useRouter();
+  
+
 
   const handleBtn = async () => {
-    try {
-      // Update the state with the input value
-      setEmail(email);
+   
+      
 
       // Check if the user already exists
       const existingUser = await prisma.users.findUnique({
-        where: { toolName: email },
+        where: { id: 1 },
       });
 
       if (existingUser) {
         // If user exists, update the data
         await prisma.users.update({
-          where: { toolName: email },
-          data: { name: email, email: email, toolName: email },
+          where: { id: 1 },
+          data: { name: "email", email: "email", toolName: "email" },
         });
+        alert('done');
       } else {
         // If user doesn't exist, create a new user
         await prisma.users.create({
-          data: { name: email, email: email, toolName: email },
+          data: { name: "email", "email": "email", toolName: "email" },
         });
+        alert('no');
       }
-
-      // Optional: Redirect to another page after storing data
-      router.push('/success'); // Update the route accordingly
-    } catch (error) {
-      console.error('Error storing data:', error);
-      // Handle the error as needed
-    }
+alert('hee')
+      
+   
   };
+
+  
+  
 
   return (
     <>
+    
       <Input
         type='text'
         name='email'
+        
         
         value={email}
         onChange={(e) => setEmail(e.target.value)}
