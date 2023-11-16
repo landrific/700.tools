@@ -94,26 +94,11 @@ const products = [
 
 
 export default function Home() {
-  const [session, setSession] = useState(null);
-
-  useEffect(() => {
-    const fetchSession = async () => {
-      try {
-        const result = await getServerSession(authOptions);
-        setSession(result);
-        
-      } catch (error) {
-        // Handle errors here
-        console.error('Error fetching session:', error);
-      }
-    };
-
-    fetchSession();
-  }, []);
+  
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
-  const user = session?.user || {};
+  
 
 
 
@@ -232,7 +217,7 @@ const selectedValue = React.useMemo(
   return (
     <>
     
-   {session.user.name}
+  
 
       <div>
 

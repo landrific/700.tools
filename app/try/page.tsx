@@ -17,7 +17,7 @@ const prisma = new PrismaClient();
 
 
 
-export default async function Home() {
+export default async function ADMIN() {
   const session = await getServerSession(authOptions)
 
   
