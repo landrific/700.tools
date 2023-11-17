@@ -2,6 +2,7 @@ import React from "react";
 import {Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Button} from "@nextui-org/react";
 import {AcmeLogo} from "./AcmeLogo";
 import Image from "next/image";
+import { ThemeSwitcher } from "./theme-switcher"
 
 import { getServerSession } from 'next-auth'
 import { authOptions } from '../app/api/auth/[...nextauth]/route'
@@ -40,6 +41,7 @@ export async function Header() {
       </NavbarContent>
       <NavbarContent justify="end">
         
+        <ThemeSwitcher />
         {session ? (
             <>
             <Menu />
