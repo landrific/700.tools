@@ -8,6 +8,11 @@ datasource db {
     relationMode = "prisma"
 }
 
+enum UserRole {
+    USER
+    ADMIN
+}
+
 model Users {
     id        Int      @id @default(autoincrement())
     name      String?
@@ -22,6 +27,7 @@ model Users {
 
 model Tools {
     id          Int      @id @default(autoincrement())
+    Owner       String
     toolName    String?  @unique
     slogan      String?
     Description String?

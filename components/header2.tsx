@@ -10,13 +10,19 @@ import { Menu } from "./Account"
 import { LoginButton, SignupButton } from "@/app/auth";
 import { LogoutButton } from "@/app/auth";
 import { signIn, signOut } from 'next-auth/react'
-
+import { register } from "@/lib/register";
 
 export async function Header() {
     const session = await getServerSession(authOptions);
 
-  const user = session?.user;
+    const user = session?.user || {};
 
+ 
+
+  if (user) {
+    register(user.name, user.email, user.image);
+  }
+  
   return (
     <Navbar isBordered isBlurred={false}>
       <NavbarBrand>

@@ -33,7 +33,7 @@ import { SignUpFormReact } from "@/components/newsletter";
 
 import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem} from "@nextui-org/react";
 
-
+import { differenceInDays, parse } from 'date-fns';
 import { getServerSession } from 'next-auth'
 import { authOptions } from './api/auth/[...nextauth]/route'
 
@@ -93,14 +93,22 @@ const products = [
 ];
 
 
+// Function to shuffle an array
+function shuffleArray(array: any) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
 export default function Home() {
   
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   
-
-
+  
 
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
@@ -142,46 +150,36 @@ export default function Home() {
     }, 30000); // Replace this with your actual async operation
   };
 
-  const promotedProducts = products.filter((product) => product.promoted === 'yes');
-  const nonPromotedProducts = products.filter((product) => product.promoted !== 'yes');
+    // Separate promoted and non-promoted products
+    const promotedProducts = products.filter((product) => product.promoted === 'yes');
+    const nonPromotedProducts = products.filter((product) => product.promoted !== 'yes');
+  
+    // Sort promoted products by date
+    const sortedPromotedProducts = promotedProducts.sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+    // Filter non-promoted products with a date less than 3 days
+    const newNonPromotedProducts = nonPromotedProducts.filter(
+      (product) => differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3
+    );
+  
+    // Sort the new non-promoted products by date
+    const sortedNewNonPromotedProducts = newNonPromotedProducts.sort(
+      (a, b) => new Date(b.date) - new Date(a.date)
+    );
+  
+    // Shuffle older non-promoted products
+    const shuffledOldNonPromotedProducts = shuffleArray(
+      nonPromotedProducts.filter(
+        (product) => differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) >= 3
+      )
+    );
+  
+    // Concatenate promoted, new non-promoted, and shuffled old non-promoted products
+    const finalProducts = [...sortedPromotedProducts, ...sortedNewNonPromotedProducts, ...shuffledOldNonPromotedProducts];
+  
+ 
 
-
-
-  // Sort promotedProducts so that newer dates come first, and then sort them by date
-  promotedProducts.sort((a, b) => {
-    const dateA = new Date(a.date?.split('/').reverse().join('/'));
-    const dateB = new Date(b.date?.split('/').reverse().join('/'));
-
-    if (dateA > dateB) {
-      return -1; // Sort newer dates first
-    } else if (dateA < dateB) {
-      return 1;
-    } else {
-      return 0; // Dates are equal, no change in order
-    }
-  });
-
-
-
-
-  // Sort promotedProducts so that newer dates come first, and then sort them by date
-  nonPromotedProducts.sort((a, b) => {
-    const dateA = new Date(a.date?.split('/').reverse().join('/'));
-    const dateB = new Date(b.date?.split('/').reverse().join('/'));
-
-    if (dateA > dateB) {
-      return -1; // Sort newer dates first
-    } else if (dateA < dateB) {
-      return 1;
-    } else {
-      return 0; // Dates are equal, no change in order
-    }
-  });
-
-  // Combine promoted and non-promoted products
-  const sortedProducts = [...promotedProducts, ...nonPromotedProducts];
-
-  const filteredProducts = sortedProducts.filter((product) => {
+  const filteredProducts = finalProducts.filter((product) => {
     const filterMatch =
       selectedFilter === 'All' || product.type === selectedFilter;
 
@@ -205,7 +203,7 @@ export default function Home() {
   ];
 
  
-const spots_left = 10 - sortedProducts.length;
+const spots_left = 2 - finalProducts.length;
 
 const [selectedKeys, setSelectedKeys] = React.useState(new Set([]));
 
@@ -244,8 +242,8 @@ const selectedValue = React.useMemo(
             </Alert>
           </div>
 
-          <div className="product-card-wrapper card">
-            <Alert >
+          <div className="product-card-wrapper card" style={{padding: '10px'}}>
+           
 
               <div className="space-x-2">
                 <Link href={`/create`}>
@@ -295,7 +293,7 @@ const selectedValue = React.useMemo(
 </div>
 
 
-            </Alert>
+          
           </div>
 
         </div>
@@ -332,8 +330,8 @@ const selectedValue = React.useMemo(
       >
 
 
-<DropdownItem key="text">Text</DropdownItem>
-        <DropdownItem key="number">Number</DropdownItem>
+<DropdownItem key="text">SAAS</DropdownItem>
+        <DropdownItem key="number">APPS</DropdownItem>
         <DropdownItem key="date">Date</DropdownItem>
         <DropdownItem key="single_date">Single Date</DropdownItem>
         <DropdownItem key="iteration">Iteration</DropdownItem>
@@ -355,8 +353,8 @@ const selectedValue = React.useMemo(
         <div className="card-container">
 
 
-          {filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => (
+          {finalProducts.length > 0 ? (
+            finalProducts.map((product) => (
               <Link className="card" key={product.id} href={`/${product.id}`}>
                 <div className="product-card-wrapper">
 
@@ -366,16 +364,18 @@ const selectedValue = React.useMemo(
                     </div>
                   ) : (
                     <div className="promoted-badge">
-                      <Chip
-                        variant="shadow"
-                        classNames={{
-                          base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-                          content: "drop-shadow shadow-black text-white",
-                        }}
-                      >
-                        New
-                      </Chip>
-                    </div>
+                  {differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3 ? (
+                    <Chip
+                      variant="shadow"
+                      classNames={{
+                        base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+                        content: "drop-shadow shadow-black text-white",
+                      }}
+                    >
+                      New
+                    </Chip>
+                  ) : null}
+                </div>
                   )}
 
                   <div>

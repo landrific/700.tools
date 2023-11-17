@@ -5,7 +5,7 @@ import { authOptions } from '../app/api/auth/[...nextauth]/route'
 
 const prisma = new PrismaClient;
 
-export const register = async (fullname: any, email: any, image: any, role: any) => {
+export const register = async (fullname: any, email: any, image: any) => {
  
   
 
@@ -22,7 +22,7 @@ export const register = async (fullname: any, email: any, image: any, role: any)
       });
     } else {
       await prisma.users.create({
-        data: { name: fullname, email: email, image: image, role: role, password: ''  },
+        data: { name: fullname, email: email, image: image, role: "USER", password: ''  },
       });
     }
   
