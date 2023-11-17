@@ -1,0 +1,67 @@
+import React from "react";
+import {Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Button} from "@nextui-org/react";
+import {AcmeLogo} from "./AcmeLogo";
+import Image from "next/image";
+
+import { getServerSession } from 'next-auth'
+import { authOptions } from '../app/api/auth/[...nextauth]/route'
+import { Menu } from "./Account"
+import { LoginButton, SignupButton } from "@/app/auth";
+import { LogoutButton } from "@/app/auth";
+import { signIn, signOut } from 'next-auth/react'
+
+
+export async function Header() {
+    const session = await getServerSession(authOptions);
+
+  const user = session?.user;
+
+  return (
+    <Navbar isBordered isBlurred={false}>
+      <NavbarBrand>
+        <Image src="/logo.png" height={50} width={100} alt="700.tools" />
+      </NavbarBrand>
+      <NavbarContent className="hidden gap-4 sm:flex" justify="center">
+        <NavbarItem>
+          <Link color="foreground" href="#">
+            Features
+          </Link>
+        </NavbarItem>
+        <NavbarItem isActive>
+          <Link href="#" aria-current="page">
+            Customers
+          </Link>
+        </NavbarItem>
+        <NavbarItem>
+          <Link color="foreground" href="#">
+            Integrations
+          </Link>
+        </NavbarItem>
+      </NavbarContent>
+      <NavbarContent justify="end">
+        
+        {session ? (
+            <>
+            <Menu />
+            
+            <LogoutButton />
+            </>
+
+        ) : (
+          <>
+            <NavbarItem className="hidden lg:flex">
+          <LoginButton />
+        </NavbarItem>
+        <NavbarItem>
+        <SignupButton />
+            
+          
+          </NavbarItem>
+          </>
+        )} 
+          
+        
+      </NavbarContent>
+    </Navbar>
+  );
+}

@@ -1,107 +1,46 @@
-"use client"
 
-
-import Image from "next/image";
-import { useState, useEffect } from "react"
 import Link from "next/link"
 import { MenuIcon } from "lucide-react"
-import { Analytics } from '@vercel/analytics/react';
-import React from "react";
-import {Navbar, NavbarBrand, NavbarMenuToggle, NavbarMenuItem, NavbarMenu, NavbarContent, NavbarItem, Button} from "@nextui-org/react";
-
-import {AcmeLogo} from "./AcmeLogo";
-
+import Image from "next/image"
 import { ThemeSwitcher } from "./theme-switcher"
-import { Account } from "./Account";
 
-export function Header() {
+import { getServerSession } from 'next-auth'
+import { authOptions } from '../app/api/auth/[...nextauth]/route'
+import { Menu } from "./Account"
+
+export async function Header() {
+ 
+
   
-  
-
-  const [isMobileOpen, setIsMobileOpen] = useState(false)
-
-  const toggleMobileMenu = () => setIsMobileOpen(!isMobileOpen)
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-
-  const menuItems = [
-    "Home",
-    "Blog",
-    "About",
-    
-  ];
 
   return (
-    
-        <Navbar
-      isBordered
-      isMenuOpen={isMenuOpen}
-      onMenuOpenChange={setIsMenuOpen} style={{paddingTop: '10px', paddingBottom: '10px'}}
-    >
-      <NavbarContent className="sm:hidden" justify="start">
-        <NavbarMenuToggle aria-label={isMenuOpen ? "Close menu" : "Open menu"} />
-      </NavbarContent>
-
-      <NavbarContent className="pr-3 sm:hidden " justify="center">
-      <Link href="/" >
-        <NavbarBrand style={{padding: '8px'}}>
+    <nav className="mb-12">
+      <div className="mx-auto">
+        <div className="relative flex items-center justify-between h-16">
           
-          <Image alt="700.tools" src="/logo.png" height={50} width={100} />
+          <div className="flex items-center justify-center flex-1 sm:items-stretch ">
+          <div className="flex items-center shrink-0">
+              <Link href="/" className="text-3xl font-black">
+                <Image src={"/logo.png"} height={50} width={100} alt="700.tools" />
+              </Link>
+            </div>
+            <div className="sm:ml-12 sm:flex sm:items-center">
+              <div className="space-x-6 text-sm font-medium">
+              <Link href={process.env.NEXT_PUBLIC_SITE_URL + ""}>Home</Link>
+          <Link href={process.env.NEXT_PUBLIC_SITE_URL + ""}>Blogs</Link>
           
-        </NavbarBrand>
-        </Link>
-      </NavbarContent>
-
-      <NavbarContent className="justify-center hidden gap-4 sm:flex" >
-      <Link href="/" >
-        <NavbarBrand style={{padding: '8px'}}>
           
-          <Image alt="700.tools" src="/logo.png" height={50} width={130} />
+          <Link href={process.env.NEXT_PUBLIC_SITE_URL + "about"}>About</Link>
+              </div>
+            </div>
+          </div>
+          <ThemeSwitcher />
+          <div style={{marginLeft: '5px'}}> <Menu /></div>
           
-        </NavbarBrand>
-        </Link>
-        <NavbarItem>
-          <Link color="foreground" href="/">
-            Home
-          </Link>
-        </NavbarItem>
-        <NavbarItem>
-          <Link href="upload" aria-current="page">
-            UPLOAD
-          </Link>
-        </NavbarItem>
-        <NavbarItem>
-          <Link color="foreground" href="/about">
-            About
-          </Link>
-        </NavbarItem>
-      </NavbarContent>
+        </div>
+      </div>
 
-      <NavbarContent justify="end">
-      <ThemeSwitcher />
-        
-        
-
-      </NavbarContent>
-
-<Account />
-
-      <NavbarMenu>
-        {menuItems.map((item, index) => (
-          <NavbarMenuItem key={`${item}-${index}`}>
-            <Link
-              className="w-full"
-              color={
-                index === 2 ? "warning" : index === menuItems.length - 1 ? "danger" : "foreground"
-              }
-              href={item}
-             
-            >
-              {item}
-            </Link>
-          </NavbarMenuItem>
-        ))}
-      </NavbarMenu>
-      <Analytics />
-    </Navbar>
+     
+    </nav>
   )
 }
