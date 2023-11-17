@@ -9,9 +9,10 @@ export const LoginButton = () => {
 }
 
 export const SignupButton = () => {
-  return <Button onClick={() => signIn()}>Signup</Button>
+  return <Button onClick={() => signIn()} variant="flat">Signup</Button>
 }
 
+<span>Log out</span>
 export const LogoutButton = () => {
-  return <Button onClick={() => signOut()} variant="flat">Sign Out</Button>
+  return <span onClick={() => signOut()}>Log out</span>
 }

@@ -24,6 +24,7 @@ export default async function ADMIN() {
   
   const user = session?.user || {};
 
+  
   const adm = await isAdm();
   
   let isADMIN: boolean;

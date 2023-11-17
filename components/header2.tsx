@@ -44,7 +44,7 @@ export async function Header() {
             <>
             <Menu />
             
-            <LogoutButton />
+            
             </>
 
         ) : (

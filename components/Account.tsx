@@ -31,11 +31,27 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export function Menu() {
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar"
+import { getServerSession } from 'next-auth'
+import { authOptions } from '../app/api/auth/[...nextauth]/route'
+
+import { LogoutButton } from "@/app/auth"
+export async function Menu() {
+  const session = await getServerSession(authOptions);
+
+  const user = session?.user;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open</Button>
+      <Avatar style={{cursor: 'pointer'}}>
+      <AvatarImage src={user?.image} alt="@shadcn" />
+      <AvatarFallback>CN</AvatarFallback>
+    </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -113,7 +129,7 @@ export function Menu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <LogOut className="w-4 h-4 mr-2" />
-          <span>Log out</span>
+          <span><LogoutButton /> </span>
           <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>
