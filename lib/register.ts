@@ -3,6 +3,7 @@ import { PrismaClient } from "@prisma/client";
 import { getServerSession } from 'next-auth'
 import { authOptions } from '../app/api/auth/[...nextauth]/route'
 
+
 const prisma = new PrismaClient;
 
 export const register = async (fullname: any, email: any, image: any) => {
@@ -61,3 +62,31 @@ export const register = async (fullname: any, email: any, image: any) => {
 
  
  
+    export const create = async (plans: any) => {
+ 
+      const session = await getServerSession(authOptions);
+
+      const user = session?.user || {};
+
+      if (user.email) {
+        const users = await prisma.tools.findUnique({
+          where: { Owner: user.email   },
+        });
+      
+       
+      
+        if (users) {
+          await prisma.tools.update({
+            where: { Owner: user.email },
+            data: { plans: plans },
+          });
+        } else {
+          await prisma.tools.create({
+            data: { plans: plans },
+          });
+        }
+      }
+      
+    
+     
+    };

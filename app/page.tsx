@@ -74,7 +74,7 @@ const products = [
     type: 'SaaS',
     promoted: 'no',
     slogan: 'get you gpt',
-    date: "29/10/2023",
+    date: "14/11/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -86,6 +86,7 @@ const products = [
     type: 'SaaS',
     promoted: 'yes',
     slogan: 'get you gpt',
+    twitter: 'ismail',
     date: "29/10/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
@@ -124,6 +125,7 @@ export default function Home() {
 
   const handleFilterChange = (value: any) => {
     setSelectedFilter(value);
+    setSearchTerm(''); // Clear the search term when a filter is selected
     setShowFilters(false); // Close the dropdown when an option is selected
   };
 
@@ -179,19 +181,17 @@ export default function Home() {
   
  
 
-  const filteredProducts = finalProducts.filter((product) => {
-    const filterMatch =
-      selectedFilter === 'All' || product.type === selectedFilter;
+  
 
-    const searchMatch =
-      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.slogan.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.type.toLowerCase().includes(searchTerm.toLowerCase());
-      
-      
-
-    return filterMatch && searchMatch;
-  });
+ // Filter products based on type and/or search term
+ const filteredProducts = finalProducts.filter((product) => {
+  const typeMatch = selectedFilter === 'All' || product.type === selectedFilter;
+  const searchMatch =
+    product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    product.slogan.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    product.type.toLowerCase().includes(searchTerm.toLowerCase());
+  return typeMatch && searchMatch;
+});
 
   const filterOptions = [
     { value: 'All', label: 'All' },
@@ -203,7 +203,7 @@ export default function Home() {
   ];
 
  
-const spots_left = 2 - finalProducts.length;
+const spots_left = 700 - finalProducts.length;
 
 const [selectedKeys, setSelectedKeys] = React.useState(new Set([]));
 
@@ -302,59 +302,21 @@ const selectedValue = React.useMemo(
 
 
         <div className="search-bar">
-
-          <Input
-            type="text"
-            placeholder="Search..."
-            endContent={<>
-<Dropdown>
-      <DropdownTrigger>
-      <div
-              className="App image-drop-zone"
-             
-              style={{ width: '80px', height: '40px', border: '1.5px dashed #ccc',marginTop:'5px', position: 'relative' }}
-            >
-              <p className="capitalize" style={{position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} >
-              {selectedValue ? selectedKeys : "Filters"}</p>
-              </div>
-      </DropdownTrigger>
-      <DropdownMenu 
-        aria-label="Filters"
-        variant="flat"
-        disallowEmptySelection={false}
-        closeOnSelect={false}
-        selectionMode="single"
-        selectedKeys={selectedKeys}
-        onSelectionChange={setSelectedKeys}
-        
-      >
-
-
-<DropdownItem key="text">SAAS</DropdownItem>
-        <DropdownItem key="number">APPS</DropdownItem>
-        <DropdownItem key="date">Date</DropdownItem>
-        <DropdownItem key="single_date">Single Date</DropdownItem>
-        <DropdownItem key="iteration">Iteration</DropdownItem>
-      </DropdownMenu>
-    </Dropdown>
-
-              
-             
-      
-      
-                    </>}
-            value={searchTerm}
-            onChange={handleSearch}
-          />
-
-        </div>
+        <Input
+          type="text"
+          placeholder="Search..."
+         
+          value={searchTerm}
+          onChange={handleSearch}
+        />
+      </div>
 
 
         <div className="card-container">
 
 
-          {finalProducts.length > 0 ? (
-            finalProducts.map((product) => (
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product) => (
               <Link className="card" key={product.id} href={`/${product.id}`}>
                 <div className="product-card-wrapper">
 

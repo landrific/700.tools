@@ -27,7 +27,7 @@ model Users {
 
 model Tools {
     id          Int      @id @default(autoincrement())
-    Owner       String
+    Owner       String   @unique
     toolName    String?  @unique
     slogan      String?
     Description String?

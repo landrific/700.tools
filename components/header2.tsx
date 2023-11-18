@@ -11,6 +11,7 @@ import { LoginButton, SignupButton } from "@/app/auth";
 import { LogoutButton } from "@/app/auth";
 import { signIn, signOut } from 'next-auth/react'
 import { register } from "@/lib/register";
+import {Badge, Avatar} from "@nextui-org/react";
 
 export async function Header() {
     const session = await getServerSession(authOptions);
@@ -34,7 +35,7 @@ export async function Header() {
             Features
           </Link>
         </NavbarItem>
-        <NavbarItem isActive>
+        <NavbarItem>
           <Link href="#" aria-current="page">
             Customers
           </Link>
@@ -50,6 +51,8 @@ export async function Header() {
         <ThemeSwitcher />
         {session ? (
             <>
+            
+
             <Menu />
             
             

@@ -16,14 +16,15 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   const [isLoading, setIsLoading] = React.useState<boolean>(false)
+  const [isLoading2, setIsLoading2] = React.useState<boolean>(false)
 
   async function onSubmit(event: React.SyntheticEvent) {
     event.preventDefault()
-    setIsLoading(true)
+    setIsLoading2(true)
 
     
     setTimeout(() => {
-      setIsLoading(false)
+      setIsLoading2(false)
     }, 3000)
   }
 
@@ -51,7 +52,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
               labelPlacement="outside"
               label="Email"
               autoCorrect="off"
-              disabled={isLoading}
+              disabled={isLoading2}
             />
 
 <Label className="sr-only" htmlFor="email">
@@ -65,11 +66,15 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
               labelPlacement="outside"
               label="Password"
               autoCorrect="off"
-              disabled={isLoading}
+              disabled={isLoading2}
             />
           </div>
-          <Button >
-            
+          <Button disabled={isLoading2}>
+          {isLoading2 ? (
+          <Icons.spinner className="w-4 h-4 mr-2 animate-spin" />
+        ) : (
+          null
+        )}{" "}
             Sign In with Email
           </Button>
         </div>
@@ -79,16 +84,16 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground">
+          <span className="px-2 bg-background text-muted-foreground">
             Or continue with
           </span>
         </div>
       </div>
       <Button onClick={socials} variant="outline" type="button" disabled={isLoading}>
         {isLoading ? (
-          <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+          <Icons.spinner className="w-4 h-4 mr-2 animate-spin" />
         ) : (
-          <Icons.google className="mr-2 h-4 w-4" />
+          <Icons.google className="w-4 h-4 mr-2" />
         )}{" "}
         Sign In with Google
       </Button>

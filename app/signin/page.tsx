@@ -6,12 +6,20 @@ import { cn } from "@/lib/utils"
 import { button } from "@nextui-org/react" 
 import { UserAuthForm } from "./user-auth-form"
 
+import { getServerSession } from 'next-auth'
+import { authOptions } from '../api/auth/[...nextauth]/route'
+import { redirect } from "next/navigation"
 export const metadata: Metadata = {
   title: "Authentication",
   description: "Authentication forms built using the components.",
 }
 
-export default function AuthenticationPage() {
+export default async function AuthenticationPage() {
+  const session = await getServerSession(authOptions);
+
+  if (session) {
+redirect("/");
+  }
   return (
     <>
      
@@ -29,7 +37,7 @@ export default function AuthenticationPage() {
               </p>
             </div>
             <UserAuthForm />
-            <p className="px-8 text-center text-sm text-muted-foreground">
+            <p className="px-8 text-sm text-center text-muted-foreground">
               By clicking continue, you agree to our{" "}
               <Link
                 href="/terms"

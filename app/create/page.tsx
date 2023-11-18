@@ -8,6 +8,7 @@ import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/rea
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { Pointer } from "lucide-react";
+import { create } from "@/lib/register";
 
 interface Plan {
   name: string;
@@ -100,7 +101,12 @@ export default function App() {
       // Add other form data here
     };
 
-    alert(JSON.stringify(formData, null, 2));
+    const json = (JSON.stringify(formData, null, 2));
+    create(json);
+  };
+
+  const setCreate = () => {
+    
   };
 
 
@@ -220,11 +226,11 @@ export default function App() {
          
          <div className="max-w-[600px] w-full flex items-center gap-3">
          <div>
-           <Skeleton className="flex rounded-full w-12 h-12"/>
+           <Skeleton className="flex w-12 h-12 rounded-full"/>
          </div>  
-         <div className="w-full flex flex-col gap-2">
-           <Skeleton className="h-3 w-3/5 rounded-lg"/>
-           <Skeleton className="h-3 w-4/5 rounded-lg"/>
+         <div className="flex flex-col w-full gap-2">
+           <Skeleton className="w-3/5 h-3 rounded-lg"/>
+           <Skeleton className="w-4/5 h-3 rounded-lg"/>
          </div>
        </div>
           
@@ -246,11 +252,11 @@ export default function App() {
 
   <div className="max-w-[300px] w-full flex items-center gap-3">
       <div>
-        <Skeleton className="flex rounded-full w-12 h-12"/>
+        <Skeleton className="flex w-12 h-12 rounded-full"/>
       </div>  
-      <div className="w-full flex flex-col gap-2">
-        <Skeleton className="h-3 w-3/5 rounded-lg"/>
-        <Skeleton className="h-3 w-4/5 rounded-lg"/>
+      <div className="flex flex-col w-full gap-2">
+        <Skeleton className="w-3/5 h-3 rounded-lg"/>
+        <Skeleton className="w-4/5 h-3 rounded-lg"/>
       </div>
     </div>
     
@@ -262,10 +268,10 @@ export default function App() {
         </Button>
       {/* Section for adding plans */}
       {plans.map((plan, index) => (
-        <div key={index} className="flex flex-wrap  gap-2 mb-6 md:mb-0 md:flex-nowrap">
+        <div key={index} className="flex flex-wrap gap-2 mb-6 md:mb-0 md:flex-nowrap">
           <Input
             type="text"
-            label={`Plan Name ${index + 1}`}
+            label={`Plan ${index + 1}`}
             placeholder="Premium"
             value={plan.name}
             onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
@@ -301,7 +307,7 @@ export default function App() {
      
     </div>
 
-  <Button>Create</Button>
+  <Button onClick={handleSubmit}>Create</Button>
 </div>
 
 
