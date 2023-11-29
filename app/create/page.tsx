@@ -24,7 +24,7 @@ import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/rea
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { useRouter } from 'next/navigation'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '../api/auth/[...nextauth]/route'
+import { authOptions } from '@/lib/auth'; 
 
 
 interface Plan {

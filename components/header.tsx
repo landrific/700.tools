@@ -5,7 +5,7 @@ import Image from "next/image"
 import { ThemeSwitcher } from "./theme-switcher"
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from '../app/api/auth/[...nextauth]/route'
+import { authOptions } from '@/lib/auth'; 
 import { Menu } from "./Account"
 
 export async function Header() {

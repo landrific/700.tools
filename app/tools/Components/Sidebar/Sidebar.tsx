@@ -1,23 +1,25 @@
-"use client";
-import React from "react";
+
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useGlobalState } from "@/app/context/globalProvider";
 import Image from "next/image";
-
-import menu from "@/app/utils/menu";
-import Link from "next/link";
+import { signIn, signOut } from 'next-auth/react'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'; 
 import { usePathname, useRouter } from "next/navigation";
 import Button from "../Button/Button";
 import { arrowLeft, bars, logout } from "@/app/utils/Icons";
-
+import menu from "@/app/utils/menu";
+import Link from "next/link";
 
 function Sidebar() {
   const { theme, collapsed, collapseMenu } = useGlobalState();
   
-
-
   const router = useRouter();
   const pathname = usePathname();
+
+
+  
 
   const handleClick = (link: string) => {
     router.push(link);
@@ -28,7 +30,15 @@ function Sidebar() {
       <button className="toggle-nav" onClick={collapseMenu}>
         {collapsed ? bars : arrowLeft}
       </button>
-      
+      <div className="profile">
+        <div className="profile-overlay"></div>
+        <div className="image">
+          <Image width={70} height={70} src={userData.image} alt="profile" />
+        </div>
+        <h1 className="capitalize">
+          u{userData.name}
+        </h1>
+      </div>
       <ul className="nav-items">
         {menu.map((item) => {
           const link = item.link;
@@ -55,9 +65,7 @@ function Sidebar() {
           fw={"500"}
           fs={"1.2rem"}
           icon={logout}
-          click={() => {
-            signOut(() => router.push("/signin"));
-          }}
+          click={() => signOut()}
         />
       </div>
     </SidebarStyled>

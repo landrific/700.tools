@@ -32,7 +32,7 @@ function reload() {
   <button style={{marginRight:'5px'}} className="btn-rounded" onClick={allTasks}>
     {refresh}
   </button>
-  <Link href="/create"> <button className="btn-rounded" onClick={allTasks}>
+  <Link href="/tools/create"> <button className="btn-rounded" onClick={allTasks}>
         {plus}
       </button></Link>
  
@@ -53,7 +53,7 @@ function reload() {
             id={task.id}
           />
         ))}
-        <Link href="/create" ><button style={{width: '100%'}} className="create-task">
+        <Link href="/tools/create" ><button style={{width: '100%'}} className="create-task">
           {add}
           Add New Tool
         </button></Link>

@@ -11,6 +11,7 @@ import {
   AlertTitle,
 } from "@/components/ui/alert"
 
+
 import { Badge } from "@/components/ui/badge"
 
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
@@ -35,7 +36,7 @@ import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem} from "@nextui-org
 
 import { differenceInDays, parse } from 'date-fns';
 import { getServerSession } from 'next-auth'
-import { authOptions } from './api/auth/[...nextauth]/route'
+
 
 const products = [
   {
@@ -46,7 +47,7 @@ const products = [
     slogan: 'Sell digital products with 0% fee',
     image: '/logo.png',
     twitter: "isma",
-    date: "02/11/2023",
+    date: "28/11/2023",
   },
   {
     id: 2,
@@ -307,7 +308,7 @@ const selectedValue = React.useMemo(
 
 
         <div className="search-bar">
-        <Input
+        <input
           type="text"
           placeholder="Search..."
          
@@ -339,7 +340,7 @@ const selectedValue = React.useMemo(
                     </Chip>
                   ) : null} <Badge>ADS</Badge>
                     </div>
-                    
+
                   ): null}
 
                   <div>
