@@ -5,20 +5,23 @@ import { useGlobalState } from "@/app/context/globalProvider";
 import Image from "next/image";
 import { signIn, signOut } from 'next-auth/react'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'; 
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { usePathname, useRouter } from "next/navigation";
 import Button from "../Button/Button";
 import { arrowLeft, bars, logout } from "@/app/utils/Icons";
 import menu from "@/app/utils/menu";
 import Link from "next/link";
 
-function Sidebar() {
+
+async function Sidebar() {
   const { theme, collapsed, collapseMenu } = useGlobalState();
   
   const router = useRouter();
   const pathname = usePathname();
 
+  const session = await getServerSession(authOptions);
 
+    const user = session?.user;
   
 
   const handleClick = (link: string) => {
@@ -33,10 +36,10 @@ function Sidebar() {
       <div className="profile">
         <div className="profile-overlay"></div>
         <div className="image">
-          <Image width={70} height={70} src={userData.image} alt="profile" />
+          <Image width={70} height={70} src={user?.image} alt="profile" />
         </div>
         <h1 className="capitalize">
-          u{userData.name}
+          u{user?.name}
         </h1>
       </div>
       <ul className="nav-items">

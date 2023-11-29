@@ -7,7 +7,7 @@ import { button } from "@nextui-org/react"
 import { UserAuthForm } from "./user-auth-form"
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'; 
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { redirect } from "next/navigation"
 export const metadata: Metadata = {
   title: "Authentication",
