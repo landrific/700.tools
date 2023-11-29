@@ -1,11 +1,7 @@
-'use client'
+// providers.tsx
+"use client";
+import {SessionProvider} from "next-auth/react";
 
-import { SessionProvider } from 'next-auth/react'
-
-type Props = {
-  children?: React.ReactNode
-}
-
-export const Providers = ({ children }: Props) => {
-  return <SessionProvider>{children}</SessionProvider>
+export function Providers({children}: {children: React.ReactNode}) {
+  return <SessionProvider>{children}</SessionProvider>;
 }
