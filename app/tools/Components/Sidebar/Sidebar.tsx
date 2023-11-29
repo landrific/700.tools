@@ -1,38 +1,44 @@
-"use client"
-import React, { useEffect, useState } from "react";
+"use client";
+import React from "react";
 import styled from "styled-components";
 import { useGlobalState } from "@/app/context/globalProvider";
 import Image from "next/image";
 import { signIn, signOut } from 'next-auth/react'
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { Menu } from "@/components/Account";
+
+import menu from "@/app/utils/menu";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Button from "../Button/Button";
 import { arrowLeft, bars, logout } from "@/app/utils/Icons";
-import menu from "@/app/utils/menu";
-import Link from "next/link";
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'; 
 
+import { useEffect, useState } from "react";
 
-async function Sidebar() {
+function Sidebar() {
   const { theme, collapsed, collapseMenu } = useGlobalState();
-  
-  const router = useRouter();
+  const [userData, setUserData] = useState({ name: '', image: '' });
+
+   const router = useRouter();
   const pathname = usePathname();
+ useEffect(() => {
+    // Inside an asynchronous function
+    const fetchData = async () => {
+      
+        const session = await getServerSession(authOptions);
+        const user = session?.user;
 
-  const [userData, setUserData] = useState({ name: '', email: '', image: '' });
- 
-async function logged() {
-  const session = await getServerSession(authOptions);
-
-  const user = session?.user;
-
-  setUserData({
-    name: user?.name || '',
-    email: user?.email || '',
-    image: user?.image || '',
-  });
-  
-}
+        // Update state with user data or default values
+        setUserData({
+          name: user?.name || '',
+          image: user?.image || '',
+        });
+     
+    };
+     // Call the asynchronous function
+     fetchData();
+    }, []); 
 
  
 
@@ -46,13 +52,7 @@ async function logged() {
         {collapsed ? bars : arrowLeft}
       </button>
       <div className="profile">
-        <div className="profile-overlay"></div>
-        <div className="image">
-          <Image width={70} height={70} src={userData.image} alt="profile" />
-        </div>
-        <h1 className="capitalize">
-          u{userData.name}
-        </h1>
+       user {userData.name}
       </div>
       <ul className="nav-items">
         {menu.map((item) => {
@@ -81,6 +81,7 @@ async function logged() {
           fs={"1.2rem"}
           icon={logout}
           click={() => signOut()}
+          
         />
       </div>
     </SidebarStyled>
