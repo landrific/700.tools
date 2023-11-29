@@ -1,18 +1,9 @@
 
-import { compare } from 'bcrypt'
 
-import CredentialsProvider from 'next-auth/providers/credentials'
 
-import { use } from 'react';
 
-import prisma from "@/lib/prismadb";
-
-import { AuthOptions } from "next-auth";
-import NextAuth from "next-auth/next";
 import GoogleProvider from "next-auth/providers/google";
-import { register } from '@/lib/register';
-import { RedirectType, redirect } from 'next/navigation';
-
+import NextAuth, { AuthOptions } from "next-auth";
 
 
 export const authOptions: AuthOptions = {
