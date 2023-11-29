@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 import GlobalStyleProvider from "./providers/GlobalStyleProvider";
 import ContextProvider from "./providers/ContextProvider";
-
+import {NextUIProvider} from "@nextui-org/react";
 import { ThemeProvider } from "@/components/theme-provider"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header2"
@@ -67,6 +67,7 @@ export default function RootLayout({
           fontSans.variable
         )}
       >
+        
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="px-4 mx-auto max-w-2xl-c" >
             <Header />

@@ -40,22 +40,22 @@ import { getServerSession } from 'next-auth'
 
 const products = [
   {
-    id: 1,
+    id: 10,
     name: 'Landrific Ai',
     type: 'Shopify App',
     promoted: 'yes',
     slogan: 'Sell digital products with 0% fee',
     image: '/logo.png',
     twitter: "isma",
-    date: "28/11/2023",
+    date: "20/11/2023",
   },
   {
     id: 2,
     name: 'Landrific Ai',
     type: 'SaaS',
-    promoted: 'no',
+    promoted: 'yes',
     slogan: 'get you gpt',
-    date: "03/11/2023",
+    date: "27/11/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -88,7 +88,7 @@ const products = [
     promoted: 'yes',
     slogan: 'get you gpt',
     twitter: 'ismail',
-    date: "29/10/2023",
+    date: "29/11/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -326,10 +326,10 @@ const selectedValue = React.useMemo(
               <Link className="card" key={product.id} href={`/${product.id}`}>
                 <div className="product-card-wrapper">
 
-                  {product.promoted === 'yes' ? (
-                    <div className="promoted-badge">
-                      {differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3 ? (
+                <div className="promoted-badge">
+                {differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3 ? (
                     <Chip
+                    size="sm"
                       variant="shadow"
                       classNames={{
                         base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
@@ -338,13 +338,17 @@ const selectedValue = React.useMemo(
                     >
                       New
                     </Chip>
-                  ) : null} <Badge>ADS</Badge>
-                    </div>
+                  ) : null} 
+
+                  {product.promoted === 'yes' ? (
+                    
+                      <Chip size="sm" >ADS</Chip>
+                    
 
                   ): null}
 
                   <div>
-
+                  </div>
 
 
                   </div>
