@@ -1,14 +1,31 @@
 "use client"
+import { useGlobalState } from "@/app/context/globalProvider";
+import axios from "axios";
+import React, { useState, useEffect } from "react";
+import toast from "react-hot-toast";
+import styled from "styled-components";
+import Link from "next/link";
 
-import React from "react";
+
+
+
+import { add, plus } from "@/app/utils/Icons";
+
+import {Checkbox} from "@nextui-org/react";
+import {Switch} from "@nextui-org/react";
+
+
 import {Button, Input} from "@nextui-org/react";
-import { useState } from "react";
+import { SingleImageDropzone } from "@/components/single-image-dropzone";
+import { useEdgeStore } from "@/lib/edgestore";
 
 import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/react";
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
-import { Pointer } from "lucide-react";
-import { create } from "@/lib/register";
+import { useRouter } from 'next/navigation'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '../api/auth/[...nextauth]/route'
+
 
 interface Plan {
   name: string;
@@ -30,141 +47,224 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, onRemove }) => {
 };
 
 export default function App() {
-    const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [imageURL, setImageURL] = useState<string | undefined>(undefined);
+
+
+  const [file, setFile] = useState<File>();
+  const [progress, setProgress] = useState(0);
+ 
+  const { edgestore } = useEdgeStore();
 
   const [dragging, setDragging] = useState(false);
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+
+  const [toolName, setToolName] = useState("");
+  const [slogan, setSlogan] = useState("");
+  const [description, setDescription] = useState("");
+  const [website, setWebsite] = useState("");
+  const [twitter, setTwitter] = useState("");
+  const [Owner, setOwner] = useState("");
+  const [plan, setPlan] = useState("");
+  const [price, setPrice] = useState("");
+  const [imageURL, setimageURL] = useState("");
+  const [plans, setplans] = useState({});
   
-    const fileInput = e.target;
-    if (fileInput.files && fileInput.files.length > 0) {
-      const image = fileInput.files[0];
-      const imageUrl = URL.createObjectURL(image);
-      setImageSrc(imageUrl);
+  const [isLOAD, setisLoad] = useState(false);
+
+  async function handleImageupload() {
+    if (file) {
+      const res = await edgestore.myPublicImages.upload({
+        file,
+        input: { type: "post" },
+        onProgressChange: (progress) => {
+          setProgress(progress);
+        },
+      });
+      // save your data here
+      setimageURL(res.url);
+      toast.success("Task created successfully.");
+         
+         setisLoad(false);
+         //router.push('/mytools');
     }
+  }
+
+  const handleMerge = () => {
+    // Merge values into a JSON object
+    const mergedObject = {
+      plan,
+      price,
+    };
+
+    const deals = JSON.stringify(mergedObject, null, 2);
+    // Set the merged data in state
+    setplans(deals);
   };
+  useEffect(() => {
+    // Run handleMerge every second
+    const intervalId = setInterval(handleMerge, 100);
+
+    // Clear the interval on component unmount
+    return () => clearInterval(intervalId);
+  }, [plan, price]);
 
  
-
-  const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setDragging(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setDragging(false);
-  };
-
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setDragging(false);
-
-    const files = e.dataTransfer.files;
-    if (files.length > 0) {
-      const image = files[0];
-      const imageUrl = URL.createObjectURL(image);
-      setImageSrc(imageUrl);
-    }
-  };
-
-  const [plans, setPlans] = useState<Plan[]>([{ name: '', price: '' }]);
+  const [allplans, setAllPlans] = useState<Plan[]>([{ name: '', price: '' }]);
   const maxPlans = 4;
   const minPlans = 1;
 
-  const handleAddPlan = () => {
-    if (plans.length < maxPlans) {
-      setPlans([...plans, { name: '', price: '' }]);
-    }
-  };
+ 
 
   const handleRemovePlan = (index: number) => {
-    if (plans.length > minPlans) {
-      const updatedPlans = [...plans];
+    if (allplans.length > minPlans) {
+      const updatedPlans = [...allplans];
       updatedPlans.splice(index, 1);
-      setPlans(updatedPlans);
+      setAllPlans(updatedPlans);
     }
   };
 
   const handlePlanChange = (index: number, field: keyof Plan, value: string) => {
-    const updatedPlans = [...plans];
+    const updatedPlans = [...allplans];
     updatedPlans[index][field] = value;
-    setPlans(updatedPlans);
+    setAllPlans(updatedPlans);
   };
 
-  const handleSubmit = () => {
-    // Assuming you want to display the data in JSON format in the alert
-    const formData = {
-      plans: plans.map((plan) => ({ ...plan })),
-      // Add other form data here
-    };
+  const [planName, setPlanName] = useState('');
+  const [planPrice, setPlanPrice] = useState('');
+  
 
-    const json = (JSON.stringify(formData, null, 2));
-    create(json);
+  const handleAddPlan = () => {
+    if (planName && planPrice) {
+      setAllPlans([...allplans, { name: planName, price: planPrice }]);
+      setPlanName(''); // Clear the input after adding the plan
+      setPlanPrice('');
+    }
   };
 
-  const setCreate = () => {
+  const handleEditorChange = (value:any) => {
+    setDescription(value);
+  };
+
+  const handleChange = (name: string) => (e: any) => {
+    switch (name) {
+      case "toolName":
+        setToolName(e.target.value);
+        break;
+      case "slogan":
+        setSlogan(e.target.value);
+        break;
+        case "website":
+        setWebsite(e.target.value);
+        break;
+      case "description":
+        setDescription(e.target.value);
+        break;
+        case "twitter":
+        setTwitter(e.target.value);
+        break;
+        case "plan":
+        setPlan(e.target.value);
+        break;
+        case "price":
+          setPrice(e.target.value);
+          break;
+      default:
+        break;
+    }
+  };
+const deals = JSON.stringify(plans, null, 2);
+
+const router = useRouter()
+
+  const handleSubmit = async (e: any) => {
+    setisLoad(true);
+     e.preventDefault();
+   
+     
+     if (file) {
+      const res = await edgestore.myPublicImages.upload({
+        file,
+        input: { type: "post" },
+        onProgressChange: (progress) => {
+          setProgress(progress);
+        },
+      });
+
+
+      setimageURL(res.url);
+      
+    }
+
     
-  };
+ 
+     const task = {
+       toolName,
+       slogan,
+       imageURL,
+       description,
+       website,
+       Owner,
+       twitter,
+       plans,
+       
+     };
+ 
+     try {
+       const res = await axios.post("/api/tasks", task);
+ 
+       if (res.data.error) {
+         
+        toast.error(res.data.error);
+         setisLoad(false);
+       }
+ 
+       if (!res.data.error) {
+        toast.success("Task created successfully.");
+         
+         setisLoad(false);
+         //router.push('/mytools');
+        
+         
+         
+       }
+       
+     } catch (error) {
+      toast.error("Uh oh! Something went wrong.");
+       setisLoad(false);
+       console.log(error);
+     }
+   };
 
+
+   
+
+   
 
   return (
+    <form onSubmit={handleSubmit} >
     <div className="flex flex-col gap-4">
   <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 md:flex-nowrap" style={{ justifyContent: 'center', alignItems: 'center', marginTop: '10px', marginBottom: '10px'}}>
+   
+   
     <div  >
-      Logo:
+      
       
     
-      <div
-        className={`image-drop-zone ${dragging ? 'dragging' : ''}`}
-        onDragEnter={handleDragEnter}
-        onDragOver={handleDragEnter}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        style={{ width: '200px', height: '180px', border: '2px dashed #ccc',marginTop:'5px', position: 'relative' }}
-      >
-        {imageSrc && <>
-      <div
-        style={{
-          position: 'absolute',
-          top: '0px',
-          right: '0px',
-          cursor: 'pointer',
-          background: 'black',
-          padding: '5px',
-          borderRadius: '0px 0px 0px 20px',
-          boxShadow: '0 0 3px rgba(0, 0, 0, 0.3)',
-        }}
-        onClick={() => setImageSrc(null)}
-      >
-        X
-      </div>
-    </>}
-    <div className="App" onClick={() => document.getElementById('file-input')?.click()}>
-{!imageSrc && <>
-        <p style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%, -50%)' }}>Drag & Drop Image Here</p>
+      <div className="flex flex-col items-center gap-2">
+      Logo:
+      <SingleImageDropzone
+        width={200}
+        height={200}
+        value={file}
         
-        <label style={{ position: 'absolute', bottom: '30px', left: '50%', transform: 'translateX(-50%)' }}>
-          <p>Or click to select a file</p>
-        </label>
-        </>
-}
-        {imageSrc && <><img src={imageSrc} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius:'10px' }} alt="Dropped Image" />
-       
-       
-      </>
-        }
-        <input
-          type="file"
-          id="file-input"
-          accept="image/*"
-          onChange={handleFileChange}
-          style={{ display: 'none' }}
-          hidden
-        />
-      </div>
+        dropzoneOptions={{
+          maxSize: 1024 * 1024 * 1, // 1MB
+        }}
+        onChange={(file) => {
+          setFile(file);
+        }}
+      />
+      
     </div>
     </div>
 
@@ -173,21 +273,32 @@ export default function App() {
     <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 ">
       <Input
         type="text"
+        id="toolName"
         label="Tool Name"
         isRequired
+        disabled={isLOAD}
         placeholder="700 Tools"
+        name="toolName"
+            onChange={handleChange("toolName")}
+           
       />
       <Input
         type="text"
-        label="Short Description"
-        isRequired
+        label="Slogan"
+        disabled={isLOAD}
         placeholder="700 Tools: Founder tool showcase."
+        name="slogan"
+            onChange={handleChange("slogan")}
       />
+     
       <Input
-      type="url"
+      type="text"
       label="Website"
       placeholder="700.tools"
       isRequired
+      disabled={isLOAD}
+      name="website"
+            onChange={handleChange("website")}
       startContent={
         <div className="flex items-center pointer-events-none">
           <span className="text-default-400 text-small">https://</span>
@@ -197,8 +308,13 @@ export default function App() {
     <Input
   type="text"
   label="twitter"
+  id="twitter"
+  
+  disabled={isLOAD}
+  name="twitter"
+  onChange={handleChange("twitter")}
   endContent={
-    <span style={{cursor: 'pointer', zIndex:'99'}}> 
+    <span style={{cursor: 'pointer'}}> 
       
       <Popover 
       showArrow
@@ -222,19 +338,7 @@ export default function App() {
       <QuestionIcon boxSize={14} />
       </PopoverTrigger>
       <PopoverContent>
-        {(titleProps) => (
-         
-         <div className="max-w-[600px] w-full flex items-center gap-3">
-         <div>
-           <Skeleton className="flex w-12 h-12 rounded-full"/>
-         </div>  
-         <div className="flex flex-col w-full gap-2">
-           <Skeleton className="w-3/5 h-3 rounded-lg"/>
-           <Skeleton className="w-4/5 h-3 rounded-lg"/>
-         </div>
-       </div>
-          
-        )}
+       twss
       </PopoverContent>
     </Popover>
     </span>
@@ -250,66 +354,225 @@ export default function App() {
     </div>
   </div>
 
-  <div className="max-w-[300px] w-full flex items-center gap-3">
-      <div>
-        <Skeleton className="flex w-12 h-12 rounded-full"/>
-      </div>  
-      <div className="flex flex-col w-full gap-2">
-        <Skeleton className="w-3/5 h-3 rounded-lg"/>
-        <Skeleton className="w-4/5 h-3 rounded-lg"/>
-      </div>
-    </div>
+ 
     
   <div>
       {/* Existing code for image drop zone and other inputs */}
 
-      <Button className="mb-1" style={{ width: 'auto' }} onClick={handleAddPlan}>
-          + ADD PLAN
-        </Button>
+      <Button onClick={handleAddPlan}>+ ADD PLAN</Button>
+      
       {/* Section for adding plans */}
-      {plans.map((plan, index) => (
+      {allplans.map((plan, index) => (
         <div key={index} className="flex flex-wrap gap-2 mb-6 md:mb-0 md:flex-nowrap">
           <Input
-            type="text"
-            label={`Plan ${index + 1}`}
-            placeholder="Premium"
-            value={plan.name}
-            onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
-            isRequired
-          />
+        type="text"
+        label="Plan Name"
+        placeholder="Premium"
+        
+        disabled={isLOAD}
+        onChange={(e) => setPlan(e.target.value)}
+        
+        isRequired
+      />
 
-          <Input
-            type="number"
-            label={`Price`}
-            placeholder="0.00"
-            value={plan.price}
-            onChange={(e) => handlePlanChange(index, 'price', e.target.value)}
-            description="Minimum Price per Month, or 0 for Freemium"
-            isRequired
-            startContent={
-              <div className="flex items-center pointer-events-none">
-                <span className="text-default-400 text-small">$</span>
-              </div>
-            }
-          />
+<Input
+        type="number"
+        label="Plan Price"
+        placeholder="0.00"
+        disabled={isLOAD}
+        
+        onChange={(e) => setPrice(e.target.value)}
+        isRequired
+      />
 
-{plans.length > minPlans && (
+
+      
+{allplans.length > minPlans && (
             <Button onClick={() => handleRemovePlan(index)}>Remove</Button>
           )}
         </div>
       ))}
-  {/* Button to add a new plan */}
  
-  <Button style={{ width: 'auto' }} onClick={handleSubmit}>
-          Submit
-        </Button>
-      
+
+ 
      
     </div>
 
-  <Button onClick={handleSubmit}>Create</Button>
+    
+
+  <Button  type="submit" isLoading={isLOAD}
+          value="Add Tool">Create</Button>
 </div>
+</form>
 
 
   );
 }
+
+
+const CreateContentStyled = styled.form`
+  > h1 {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    font-weight: 600;
+  }
+
+  color: ${(props) => props.theme.colorGrey1};
+
+  .input-control {
+    position: relative;
+    margin: 1.6rem 0;
+    font-weight: 500;
+
+    @media screen and (max-width: 450px) {
+      margin: 1rem 0;
+    }
+
+    label {
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      font-size: clamp(0.9rem, 5vw, 1.2rem);
+
+      span {
+        color: ${(props) => props.theme.colorGrey3};
+      }
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 1rem;
+
+      resize: none;
+      background-color: ${(props) => props.theme.colorGreyDark};
+      color: ${(props) => props.theme.colorGrey2};
+      border-radius: 0.5rem;
+    }
+  }
+
+  .submit-btn button {
+    transition: all 0.35s ease-in-out;
+
+    @media screen and (max-width: 500px) {
+      font-size: 0.9rem !rejected;
+      padding: 0.6rem 1rem !rejected;
+
+      i {
+        font-size: 1.2rem !rejected;
+        margin-right: 0.5rem !rejected;
+      }
+    }
+
+    i {
+      color: ${(props) => props.theme.colorGrey0};
+    }
+
+    &:hover {
+      background: ${(props) => props.theme.colorPrimaryGreen} !rejected;
+      color: ${(props) => props.theme.colorWhite} !rejected;
+    }
+  }
+
+  .toggler {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    cursor: pointer;
+
+    label {
+      flex: 1;
+    }
+
+    input {
+      width: initial;
+    }
+  }
+`;
+
+
+
+const TaskStyled = styled.main`
+  position: relative;
+  padding: 2rem;
+  width: 100%;
+  background-color: ${(props) => props.theme.colorBg2};
+  border: 2px solid ${(props) => props.theme.borderColor2};
+  border-radius: 1rem;
+  height: 100%;
+
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  .btn-rounded {
+    position: fixed;
+    top: 4.9rem;
+    right: 5.1rem;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+
+    background-color: ${(props) => props.theme.colorBg};
+    border: 2px solid ${(props) => props.theme.borderColor2};
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+    color: ${(props) => props.theme.colorGrey2};
+    font-size: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media screen and (max-width: 768px) {
+      top: 3rem;
+      right: 3.5rem;
+    }
+  }
+
+  .tasks {
+    margin: 2rem 0;
+  }
+
+  > h1 {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 800;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 3rem;
+      height: 0.2rem;
+      background-color: ${(props) => props.theme.colorPrimaryGreen};
+      border-radius: 0.5rem;
+    }
+  }
+
+  .create-task {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    height: 16rem;
+    color: ${(props) => props.theme.colorGrey2};
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 1rem;
+    border: 3px dashed ${(props) => props.theme.colorGrey5};
+    transition: all 0.3s ease;
+
+    i {
+      font-size: 1.5rem;
+      margin-right: 0.2rem;
+    }
+
+    &:hover {
+      background-color: ${(props) => props.theme.colorGrey5};
+      color: ${(props) => props.theme.colorGrey0};
+    }
+  }
+`;

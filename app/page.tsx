@@ -74,7 +74,7 @@ const products = [
     type: 'SaaS',
     promoted: 'no',
     slogan: 'get you gpt',
-    date: "14/11/2023",
+    date: "16/11/2023",
     image:
       'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
   },
@@ -217,7 +217,7 @@ const selectedValue = React.useMemo(
     
   
 
-      <div>
+      <div style={{width:'100%'}}>
 
         <div className="card-container">
          
@@ -240,11 +240,15 @@ const selectedValue = React.useMemo(
                 Hand-Selected and Human-Maintained. <p />
               </AlertDescription>
             </Alert>
+
+
           </div>
 
-          <div className="product-card-wrapper card" style={{padding: '10px'}}>
-           
 
+          
+<div className="product-card-wrapper card">
+           
+<Alert style={{paddingTop:'50px'}}>
               <div className="space-x-2">
                 <Link href={`/create`}>
                   <Button
@@ -293,8 +297,9 @@ const selectedValue = React.useMemo(
 </div>
 
 
-          
+</Alert>
           </div>
+
 
         </div>
 

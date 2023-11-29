@@ -27,7 +27,7 @@ const Alert = React.forwardRef<
     ref={ref}
     role="alert"
     className={cn(alertVariants({ variant }), className)}
-    {...props} style={{maxWidth: '400'  , width: '100%'}}
+    {...props} style={{maxWidth: '420px'  , width: '100%'}}
   />
 ))
 Alert.displayName = "Alert"
@@ -51,7 +51,7 @@ const AlertDescription = React.forwardRef<
   <div
     ref={ref}
     className={cn("text-sm [&_p]:leading-relaxed", className)}
-    {...props} style={{maxWidth: '400'}}
+    {...props} style={{maxWidth: '420', width:'100%'}}
   />
 ))
 AlertDescription.displayName = "AlertDescription"

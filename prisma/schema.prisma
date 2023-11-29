@@ -1,11 +1,10 @@
-generator client {
-    provider = "prisma-client-js"
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
 }
 
-datasource db {
-    provider     = "mysql"
-    url          = env("DATABASE_URL")
-    relationMode = "prisma"
+generator client {
+    provider = "prisma-client-js"
 }
 
 enum UserRole {
@@ -26,16 +25,19 @@ model Users {
 }
 
 model Tools {
-    id          Int      @id @default(autoincrement())
-    Owner       String   @unique
-    toolName    String?  @unique
+    id          String   @id @default(cuid()) @map("_id")
+    Owner       String?  @unique
+    toolName    String   @unique
     slogan      String?
-    Description String?
+    imageURL    String?
+    description String?
     twitter     String?
-    plans       Json?
+    plans       String?
     website     String?
-    active      Boolean?
-    promoted    Boolean?
-    createdAt   DateTime @default(now())
+    isActive    Boolean  @default(false)
+    isPromoted  Boolean  @default(false)
+    isAccepted  Boolean  @default(false)
+    isRejected  Boolean  @default(false)
+    createdAt   DateTime @default(now()) @map("created_at")
     updatedAt   DateTime @updatedAt
 }

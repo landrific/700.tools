@@ -2,6 +2,10 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { cn } from "@/lib/utils"
+
+import GlobalStyleProvider from "./providers/GlobalStyleProvider";
+import ContextProvider from "./providers/ContextProvider";
+
 import { ThemeProvider } from "@/components/theme-provider"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header2"
@@ -11,6 +15,9 @@ import { Inter as FontSans } from "next/font/google"
 import { Providers } from './providers'
 
 import "./style.css"
+
+import { EdgeStoreProvider } from '@/lib/edgestore'
+
 
 export const fontSans = FontSans({
   subsets: ["latin"],
@@ -63,7 +70,15 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="px-4 mx-auto max-w-2xl-c" >
             <Header />
-            <main className="mb-12" style={{paddingTop: '10px'}}><Providers>{children}</Providers></main>
+            <main className="mb-12" style={{paddingTop: '10px'}}>
+              
+            <ContextProvider>
+            <GlobalStyleProvider>
+            <EdgeStoreProvider>{children}</EdgeStoreProvider>
+            </GlobalStyleProvider>
+          </ContextProvider>
+
+              </main>
             <Footer />
             <Analytics />
           </div>

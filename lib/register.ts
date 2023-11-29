@@ -62,7 +62,7 @@ export const register = async (fullname: any, email: any, image: any) => {
 
  
  
-    export const create = async (plans: any) => {
+    export const create = async () => {
  
       const session = await getServerSession(authOptions);
 
@@ -82,7 +82,7 @@ export const register = async (fullname: any, email: any, image: any) => {
           });
         } else {
           await prisma.tools.create({
-            data: { plans: plans },
+            data: { toolName: 'test' , Owner:'test', plans: 'test', twitter:'isma',slogan:'ios', Description:'uii' },
           });
         }
       }
