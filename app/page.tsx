@@ -327,11 +327,7 @@ const selectedValue = React.useMemo(
 
                   {product.promoted === 'yes' ? (
                     <div className="promoted-badge">
-                      <Badge>Promoted</Badge>
-                    </div>
-                  ) : (
-                    <div className="promoted-badge">
-                  {differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3 ? (
+                      {differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3 ? (
                     <Chip
                       variant="shadow"
                       classNames={{
@@ -341,9 +337,10 @@ const selectedValue = React.useMemo(
                     >
                       New
                     </Chip>
-                  ) : null}
-                </div>
-                  )}
+                  ) : null} <Badge>ADS</Badge>
+                    </div>
+                    
+                  ): null}
 
                   <div>
 

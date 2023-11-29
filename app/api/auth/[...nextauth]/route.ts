@@ -5,8 +5,8 @@
 import GoogleProvider from "next-auth/providers/google";
 import NextAuth, { AuthOptions } from "next-auth";
 
-
-export const authOptions: AuthOptions = {
+import type { NextAuthOptions } from "next-auth";
+export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
   },
