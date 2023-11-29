@@ -1,4 +1,4 @@
-
+"use client"
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useGlobalState } from "@/app/context/globalProvider";
@@ -19,10 +19,22 @@ async function Sidebar() {
   const router = useRouter();
   const pathname = usePathname();
 
+  const [userData, setUserData] = useState({ name: '', email: '', image: '' });
+ 
+async function logged() {
   const session = await getServerSession(authOptions);
 
-    const user = session?.user;
+  const user = session?.user;
+
+  setUserData({
+    name: user?.name || '',
+    email: user?.email || '',
+    image: user?.image || '',
+  });
   
+}
+
+ 
 
   const handleClick = (link: string) => {
     router.push(link);
@@ -36,10 +48,10 @@ async function Sidebar() {
       <div className="profile">
         <div className="profile-overlay"></div>
         <div className="image">
-          <Image width={70} height={70} src={user?.image} alt="profile" />
+          <Image width={70} height={70} src={userData.image} alt="profile" />
         </div>
         <h1 className="capitalize">
-          u{user?.name}
+          u{userData.name}
         </h1>
       </div>
       <ul className="nav-items">

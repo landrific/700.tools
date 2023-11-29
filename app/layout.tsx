@@ -74,7 +74,9 @@ export default function RootLayout({
               
             <ContextProvider>
             <GlobalStyleProvider>
-            <EdgeStoreProvider>{children}</EdgeStoreProvider>
+            <EdgeStoreProvider>
+            <Providers>{children}</Providers>
+            </EdgeStoreProvider>
             </GlobalStyleProvider>
           </ContextProvider>
 
