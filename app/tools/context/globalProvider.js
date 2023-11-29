@@ -85,8 +85,8 @@ export const GlobalProvider = ({ children }) => {
   const incompleteTasks = tasks.filter((task) => task.isAccepted === false && task.isRejected === false);
 
   React.useEffect(() => {
-    if (user) allTasks();
-  }, [user]);
+    allTasks();
+  });
 
   return (
     <GlobalContext.Provider
