@@ -1,23 +1,29 @@
-import NextAuth, { NextAuthOptions } from "next-auth";
-import GithubProvider from "next-auth/providers/github";
+
+import { AuthOptions } from "next-auth";
+import NextAuth from "next-auth/next";
 import GoogleProvider from "next-auth/providers/google";
 
-const authOptions: NextAuthOptions = {
-  // Configure one or more authentication providers
+export const authOptions: AuthOptions = {
+  session: {
+    strategy: "jwt",
+  },
+  
   providers: [
-   
     GoogleProvider({
       clientId:"129091646595-20bk81aqb145a97nvq62tf5evsk2dg4i.apps.googleusercontent.com",
       clientSecret:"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",
+      
     }),
   ],
-  secret: process.env.NEXTAUTH_SECRET as string,
-  pages: {
-    signIn: "/signin",
-    },
-};
 
+  callbacks: {
+    async jwt({ token, user }) {
+      return { ...token, ...user };
+    },
+    
+  },
+};
 
 const handler = NextAuth(authOptions);
 
-export { handler as GET, handler as POST, authOptions };
+export { handler as GET, handler as POST };
