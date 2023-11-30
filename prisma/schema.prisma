@@ -17,7 +17,7 @@ model Users {
     name      String?
     toolName  String?  @unique
     email     String   @unique
-    password  String
+    password  String?
     role      String?
     image     String?
     createdAt DateTime @default(now())
