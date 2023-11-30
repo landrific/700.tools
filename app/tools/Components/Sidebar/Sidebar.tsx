@@ -43,7 +43,7 @@ function Sidebar() {
  
 
   const handleClick = (link: string) => {
-    router.push(link);
+    router.push("/tools"+link);
   };
 
   return (
@@ -66,12 +66,12 @@ function Sidebar() {
               }}
             >
               {item.icon}
-              <Link href={link}>{item.title}</Link>
+              <Link href={"/tools"+link}>{item.title}</Link>
             </li>
           );
         })}
       </ul>
-      <div className="sign-out relative m-6">
+      <div className="relative m-6 sign-out">
         <Button
           name={"Sign Out"}
           type={"submit"}

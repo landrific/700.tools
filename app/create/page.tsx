@@ -7,6 +7,8 @@ import toast from "react-hot-toast";
 import styled from "styled-components";
 import Link from "next/link";
 
+import { PlusCircle, XCircle } from "lucide-react";
+
 import 'froala-editor/css/froala_style.min.css';
 
 import 'froala-editor/css/froala_editor.pkgd.min.css';
@@ -60,24 +62,14 @@ const modules = {
   },
 }
 
+
 interface Plan {
-  name: string;
-  price: string;
-}
-interface PlanCardProps {
-  plan: Plan;
-  onRemove: () => void;
+  name: string | null;
+  price: string | null;
 }
 
-const PlanCard: React.FC<PlanCardProps> = ({ plan, onRemove }) => {
-  return (
-    <div className="card">
-      <p>Plan Name: {plan.name}</p>
-      <p>Price: {plan.price}</p>
-      <Button onClick={onRemove}>Remove</Button>
-    </div>
-  );
-};
+
+
 
 export default function App() {
 
@@ -100,80 +92,54 @@ export default function App() {
   const [plan, setPlan] = useState("");
   const [price, setPrice] = useState("");
   const [imageURL, setimageURL] = useState("");
-  const [plans, setplans] = useState({});
+ 
   
   const [isLOAD, setisLoad] = useState(false);
 
-  async function handleImageupload() {
-    if (file) {
-      const res = await edgestore.myPublicImages.upload({
-        file,
-        input: { type: "post" },
-        onProgressChange: (progress) => {
-          setProgress(progress);
-        },
-      });
-      // save your data here
-      setimageURL(res.url);
-      toast.success("Task created successfully.");
-         
-         setisLoad(false);
-         //router.push('/mytools');
-    }
-  }
+ 
 
-  const handleMerge = () => {
-    // Merge values into a JSON object
-    const mergedObject = {
-      plan,
-      price,
-    };
-
-    const deals = JSON.stringify(mergedObject, null, 2);
-    // Set the merged data in state
-    setplans(deals);
-  };
-  useEffect(() => {
-    // Run handleMerge every second
-    const intervalId = setInterval(handleMerge, 100);
-
-    // Clear the interval on component unmount
-    return () => clearInterval(intervalId);
-  }, [plan, price]);
+  
 
  
-  const [allplans, setAllPlans] = useState<Plan[]>([{ name: '', price: '' }]);
+  const [plans, setPlans] = useState("");
   const maxPlans = 4;
   const minPlans = 1;
-
  
+  const [allplans, setAllPlans] = useState<Plan[]>([{ name: '', price: '' }]);
 
-  const handleRemovePlan = (index: number) => {
-    if (allplans.length > minPlans) {
+  const handleRemovePlan = (index: number): void => {
+    if (plans && plans.length > minPlans) {
       const updatedPlans = [...allplans];
       updatedPlans.splice(index, 1);
       setAllPlans(updatedPlans);
+      const plansString = JSON.stringify(allplans, null, 2);
+      setPlans(plansString);
     }
   };
 
-  const handlePlanChange = (index: number, field: keyof Plan, value: string) => {
-    const updatedPlans = [...allplans];
-    updatedPlans[index][field] = value;
-    setAllPlans(updatedPlans);
+  const handlePlanChange = (index: number, field: keyof Plan, value: string): void => {
+    if (allplans) {
+      const updatedPlans = [...allplans];
+      updatedPlans[index][field] = value;
+      const plansString = JSON.stringify(allplans, null, 2);
+      setPlans(plansString);
+    }
   };
 
-  const [planName, setPlanName] = useState('');
-  const [planPrice, setPlanPrice] = useState('');
+  const handleAddPlan = (): void => {
+    // Check if all inputs are empty
+    const allInputsEmpty = allplans?.every((plan) => plan.name === '' && plan.price === '');
+
+    if (allplans && allplans.length < maxPlans ) {
+      setAllPlans([...allplans, { name: '', price: '' }]);
+    } else {
+      
+      const plansString = JSON.stringify(allplans, null, 2);
+      alert(plansString);
+    }
+  };
   
-
-  const handleAddPlan = () => {
-    if (planName && planPrice) {
-      setAllPlans([...allplans, { name: planName, price: planPrice }]);
-      setPlanName(''); // Clear the input after adding the plan
-      setPlanPrice('');
-    }
-  };
-
+  
   const handleEditorChange = (value:any) => {
     setDescription(value);
   };
@@ -388,53 +354,41 @@ const router = useRouter()
  
     
   <div>
-      {/* Existing code for image drop zone and other inputs */}
-
-      <Button onClick={handleAddPlan}>+ ADD PLAN</Button>
-      
-      {/* Section for adding plans */}
+    {/* Display JSON content */}
+    <pre>{JSON.stringify(allplans, null, 2)}</pre>
+    
+      <Button radius="full" onClick={handleAddPlan}><PlusCircle /> Add Plan</Button>
       {allplans.map((plan, index) => (
         <div key={index} className="flex flex-wrap gap-2 mb-6 md:mb-0 md:flex-nowrap">
-          <Input
-        type="text"
-        label="Plan Name"
-        placeholder="Premium"
-        
-        disabled={isLOAD}
-        onChange={(e) => setPlan(e.target.value)}
-        
-        isRequired
-      />
+         <Input
+      type="text"
+      label="Plan Name"
+      placeholder="Premium"
+      value={plan.name}
+      disabled={isLOAD}
+            onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
+            isRequired
+          />
 
 <Input
-        type="number"
-        label="Plan Price"
-        placeholder="0.00"
-        disabled={isLOAD}
-        
-        onChange={(e) => setPrice(e.target.value)}
-        isRequired
-      />
+      type="number"
+      label="Plan Price"
+      placeholder="0.00"
+      value={plan.price}
+      disabled={isLOAD}
+            onChange={(e) => handlePlanChange(index, 'price', e.target.value)}
+            isRequired
+          />
 
-
-      
-{allplans.length > minPlans && (
-            <Button onClick={() => handleRemovePlan(index)}>Remove</Button>
+          {plans.length > minPlans && (
+            <button onClick={() => handleRemovePlan(index)}><XCircle /></button>
           )}
         </div>
       ))}
- 
-
- 
-     
     </div>
 
     <RichTextEditor value={description} onChange={handleEditorChange} />
-      <div>
-        <h2>Preview:</h2>
-        <div dangerouslySetInnerHTML={{ __html: description }} />
-        {description}
-      </div>
+      
 
    
 

@@ -113,16 +113,17 @@ export async function GET(req: Request) {
 export async function PUT(req: Request) {
   try {
    
-    const { isAccepted, id } = await req.json();
+    const { isAccepted,isRejected, toolName, id } = await req.json();
 
     
 
     const task = await prismadb.tools.update({
       where: {
-        toolName: id,
+        toolName: toolName,
       },
       data: {
         isAccepted,
+        isRejected,
       },
     });
 

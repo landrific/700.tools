@@ -40,19 +40,22 @@ function reload() {
 
 
 
-      <div className="tasks grid">
+      <div className="grid tasks">
         {tasks.map((task) => (
+          
           <TaskItem
             key={task.id}
             toolName={task.toolName}
             slogan={task.slogan}
-            description={task.description}
+            
             createdAt={task.createdAt}
             isAccepted={task.isAccepted}
             isRejected={task.isRejected}
             id={task.id}
           />
+          
         ))}
+
         <Link href="/tools/create" ><button style={{width: '100%'}} className="create-task">
           {add}
           Add New Tool

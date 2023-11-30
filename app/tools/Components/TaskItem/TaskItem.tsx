@@ -1,22 +1,29 @@
 "use client";
-import { useGlobalState } from "@/app/context/globalProvider";
+import { useGlobalState } from "@/app/tools/context/globalProvider";
 import { edit, trash, view } from "@/app/utils/Icons";
 import React from "react";
 import styled from "styled-components";
 import formatDate from "@/app/utils/formatDate";
+import { View, XCircle, CheckCircle } from "lucide-react";
+import Link from "next/link";
+
+import { usePathname, useRouter } from "next/navigation";
+
 
 interface Props {
   toolName: string;
   slogan: string;
-  description: string;
+  
   createdAt: Date;
   isAccepted: boolean;
   isRejected: boolean;
   id: string;
 }
 
-function TaskItem({ toolName, slogan, description, createdAt, isAccepted, isRejected, id }: Props) {
+function TaskItem({ toolName, slogan, createdAt, isAccepted, isRejected, id }: Props) {
   const { theme, deleteTask, updateTask } = useGlobalState();
+  const router = useRouter();
+
 
   let status = ''
   if (isAccepted && !isRejected) {
@@ -27,13 +34,17 @@ status = 'Accepted';
     status = "Pending";
   }
 
- 
+  const handleClick = (link: string) => {
+    router.push("/review/"+link);
+  };
+
   return (
     <TaskItemStyled theme={theme}>
       
       <h1>{toolName}</h1>
+      
       <p>{slogan}</p>
-      <p>{description}</p>
+      
       <p className="date">{formatDate(createdAt)}</p>
       <div className="task-footer">
         
@@ -44,14 +55,42 @@ status = 'Accepted';
             {status}
           </button>
        
-        <button className="view">{view}</button>
+          
+             <button onClick={() => {
+                handleClick(toolName);
+              }} ><View /></button>
+             
         <button
-          className="delete"
+          className="reject"
           onClick={() => {
-            deleteTask(toolName);
+            const task = {
+              id,
+              toolName,
+              isAccepted: false,
+              isRejected: true,
+            };
+
+            updateTask(task);
           }}
         >
-          {trash}
+          <XCircle />
+        </button>
+        <button
+          className="accept"
+          onClick={() => {
+            const task = {
+              id,
+              toolName,
+              isAccepted: true,
+              isRejected: false,
+              
+            };
+
+            updateTask(task);
+          }}
+        >
+         
+          <CheckCircle />
         </button>
       </div>
     </TaskItemStyled>
