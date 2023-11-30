@@ -329,7 +329,7 @@ const router = useRouter()
       type="text"
       label="Plan Name"
       placeholder="Premium"
-value={""+plan.name}
+
       defaultValue={""+plan.name}
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
@@ -341,7 +341,7 @@ value={""+plan.name}
       label="Plan Price"
       placeholder="0.00"
       defaultValue={""+plan.price}
-      value={""+plan.price}
+     
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'price', e.target.value)}
             isRequired
