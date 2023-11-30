@@ -8,13 +8,9 @@ const prisma = new PrismaClient;
 
 export const register = async (fullname: any, email: any, image: any) => {
  
-  
-
     const users = await prisma.users.findUnique({
       where: { email: email  },
     });
-  
-   
   
     if (users) {
       await prisma.users.update({
@@ -52,12 +48,6 @@ export const register = async (fullname: any, email: any, image: any) => {
 
     }
       
-    
-     
-    
-      
-    
-     
     };
 
  
