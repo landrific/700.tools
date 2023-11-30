@@ -1,6 +1,8 @@
 import prisma from "@/app/utils/connect";
 
 import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 export async function DELETE(
   req: Request,
@@ -9,7 +11,10 @@ export async function DELETE(
   try {
    
     const { id } = params;
+    const session = await getServerSession(authOptions);
 
+    const user = session?.user || {};
+    
     if (!user) {
       return new NextResponse("Unauthorized", { status: 401 });
     }
