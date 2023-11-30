@@ -16,6 +16,8 @@ import {
   Star,
   Megaphone,
   BadgeCheck,
+  Trophy,
+
 
 } from "lucide-react"
 
@@ -105,6 +107,11 @@ export async function Menu() {
         <DropdownMenuItem disabled>
         <BadgeCheck className="w-4 h-4 mr-2" />
           <span>Verified Badge</span>
+        </DropdownMenuItem>
+        
+        <DropdownMenuItem disabled>
+        <Trophy className="w-4 h-4 mr-2" />
+          <span>Product of the Week</span>
         </DropdownMenuItem>
 
           <DropdownMenuItem disabled>

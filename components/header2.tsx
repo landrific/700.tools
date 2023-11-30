@@ -28,9 +28,9 @@ export async function Header() {
   
   return (
     <Navbar isBordered isBlurred={false}>
-      <NavbarBrand style={{cursor:'pointer'}}>
+      <Link href="/"><NavbarBrand style={{cursor:'pointer'}}>
         <Image style={{cursor:'pointer'}} src="/logo.png" height={50} width={100} alt="700.tools" />
-      </NavbarBrand>
+      </NavbarBrand></Link>
       <NavbarContent className="hidden gap-4 sm:flex" justify="center">
         <NavbarItem>
           <Link color="foreground" href="#">
