@@ -158,17 +158,49 @@ export default function Home() {
     const nonPromotedProducts = products.filter((product) => product.promoted !== 'yes');
   
     // Sort promoted products by date
-    const sortedPromotedProducts = promotedProducts.sort((a, b) => new Date(b.date) - new Date(a.date));
-  
+const sortedPromotedProducts = promotedProducts
+.map((product, index) => ({ ...product, index })) // Add index for stable sort
+.sort((a, b) => {
+  const dateA = new Date(a.date);
+  const dateB = new Date(b.date);
+
+
+  // Sort by date in descending order
+  if (dateA > dateB) return -1;
+  if (dateA < dateB) return 1;
+
+  // If dates are equal, use the product index for stability
+  return a.index - b.index;
+})
+.map(({ index, ...rest }) => rest); // Remove the index property from the result
+
+// Now sortedPromotedProducts contains items sorted by date in descending order
+
     // Filter non-promoted products with a date less than 3 days
     const newNonPromotedProducts = nonPromotedProducts.filter(
       (product) => differenceInDays(new Date(), parse(product.date, 'dd/MM/yyyy', new Date())) < 3
     );
   
-    // Sort the new non-promoted products by date
-    const sortedNewNonPromotedProducts = newNonPromotedProducts.sort(
-      (a, b) => new Date(b.date) - new Date(a.date)
-    );
+   // Sort the new non-promoted products by date
+const sortedNewNonPromotedProducts = newNonPromotedProducts
+.map((product, index) => ({ ...product, index })) // Add index for stable sort
+.sort((a, b) => {
+  const dateA = new Date(a.date);
+  const dateB = new Date(b.date);
+
+  
+
+  // Sort by date in descending order
+  if (dateA > dateB) return -1;
+  if (dateA < dateB) return 1;
+
+  // If dates are equal, use the product index for stability
+  return a.index - b.index;
+})
+.map(({ index, ...rest }) => rest); // Remove the index property from the result
+
+// Now sortedNewNonPromotedProducts contains items sorted by date in descending order
+
   
     // Shuffle older non-promoted products
     const shuffledOldNonPromotedProducts = shuffleArray(
