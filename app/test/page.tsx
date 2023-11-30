@@ -18,7 +18,7 @@ export default function Page() {
         height={200}
         value={file}
         dropzoneOptions={{
-          maxSize: 1024 * 1024 * 1, // 1MB
+          maxSize: 1024 * 1024 * 2, // 1MB
         }}
         onChange={(file) => {
           setFile(file);

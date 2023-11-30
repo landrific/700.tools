@@ -28,8 +28,8 @@ export async function Header() {
   
   return (
     <Navbar isBordered isBlurred={false}>
-      <NavbarBrand>
-        <Image src="/logo.png" height={50} width={100} alt="700.tools" />
+      <NavbarBrand style={{cursor:'pointer'}}>
+        <Image style={{cursor:'pointer'}} src="/logo.png" height={50} width={100} alt="700.tools" />
       </NavbarBrand>
       <NavbarContent className="hidden gap-4 sm:flex" justify="center">
         <NavbarItem>

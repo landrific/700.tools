@@ -6,14 +6,22 @@ import {
   LifeBuoy,
   LogOut,
   Mail,
-  MessageSquare,
+  MessagesSquare,
   Plus,
   PlusCircle,
   Settings,
   User,
   UserPlus,
   Users,
+  Star,
+  Megaphone,
+  BadgeCheck,
+
 } from "lucide-react"
+
+import Link from "next/link"
+
+import { PhoneIcon, AddIcon, WarningIcon, ChatIcon } from '@chakra-ui/icons'
 
 import { Button } from "@/components/ui/button"
 import {
@@ -59,83 +67,71 @@ export async function Menu() {
       
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuLabel>My Account </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <User className="w-4 h-4 mr-2" />
             <span>Profile</span>
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+            
           </DropdownMenuItem>
           <DropdownMenuItem>
             <CreditCard className="w-4 h-4 mr-2" />
             <span>Billing</span>
-            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
+            
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Settings className="w-4 h-4 mr-2" />
             <span>Settings</span>
-            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+            
           </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Keyboard className="w-4 h-4 mr-2" />
-            <span>Keyboard shortcuts</span>
-            <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
-          </DropdownMenuItem>
+          
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>
-            <Users className="w-4 h-4 mr-2" />
-            <span>Team</span>
-          </DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <UserPlus className="w-4 h-4 mr-2" />
-              <span>Invite users</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem>
-                  <Mail className="w-4 h-4 mr-2" />
-                  <span>Email</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <MessageSquare className="w-4 h-4 mr-2" />
-                  <span>Message</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <PlusCircle className="w-4 h-4 mr-2" />
-                  <span>More...</span>
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-          </DropdownMenuSub>
-          <DropdownMenuItem>
+          
+          <Link href="/create" ><DropdownMenuItem>
             <Plus className="w-4 h-4 mr-2" />
-            <span>New Team</span>
-            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <Github className="w-4 h-4 mr-2" />
-          <span>GitHub</span>
+            <span>New Tool</span>
+            
+           
+          </DropdownMenuItem></Link>
+          
+          <DropdownMenuItem disabled>
+            <Star  className="w-4 h-4 mr-2" />
+          <span>Reviews</span>
         </DropdownMenuItem>
+        
+        <DropdownMenuItem disabled>
+        <BadgeCheck color="#001ef0"  className="w-4 h-4 mr-2" />
+          <span>Verified Badge</span>
+        </DropdownMenuItem>
+
+          <DropdownMenuItem disabled>
+          <MessagesSquare className="w-4 h-4 mr-2" />
+          <span>ChatFolks</span>
+        </DropdownMenuItem>
+        
+        <DropdownMenuItem disabled>
+        <Megaphone  className="w-4 h-4 mr-2" />
+          <span>Promoted</span>
+        </DropdownMenuItem>
+
+        
+        </DropdownMenuGroup>
+
+        <DropdownMenuSeparator />
+        
         <DropdownMenuItem>
           <LifeBuoy className="w-4 h-4 mr-2" />
           <span>Support</span>
         </DropdownMenuItem>
-        <DropdownMenuItem disabled>
-          <Cloud className="w-4 h-4 mr-2" />
-          <span>API</span>
-        </DropdownMenuItem>
+        
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <LogOut className="w-4 h-4 mr-2" />
           <span><LogoutButton /> </span>
-          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+          
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

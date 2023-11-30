@@ -1,4 +1,5 @@
 "use client"
+
 import { useGlobalState } from "@/app/context/globalProvider";
 import axios from "axios";
 import React, { useState, useEffect } from "react";
@@ -6,8 +7,13 @@ import toast from "react-hot-toast";
 import styled from "styled-components";
 import Link from "next/link";
 
+import 'froala-editor/css/froala_style.min.css';
 
+import 'froala-editor/css/froala_editor.pkgd.min.css';
 
+import FroalaEditorComponent from 'react-froala-wysiwyg';
+
+import RichTextEditor from '@/components/RichTextEditor';
 
 import { add, plus } from "@/app/utils/Icons";
 
@@ -26,6 +32,33 @@ import { useRouter } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
+
+import dynamic from 'next/dynamic';
+
+const QuillNoSSRWrapper = dynamic(import('react-quill'), {
+  ssr: false,
+  loading: () => <p>Loading ...</p>,
+})
+
+const modules = {
+  toolbar: [
+    [{ header: '1' }, { header: '2' }, { header: '3' }, { font: [] }],
+    [{ size: [] }],
+    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+    [
+      { list: 'ordered' },
+      { list: 'bullet' },
+      { indent: '-1' },
+      { indent: '+1' },
+    ],
+    ['link', 'image', 'video'],
+    ['clean'],
+  ],
+  clipboard: {
+    // toggle to add extra line breaks when pasting HTML:
+    matchVisual: false,
+  },
+}
 
 interface Plan {
   name: string;
@@ -236,9 +269,7 @@ const router = useRouter()
    };
 
 
-   
-
-   
+  
 
   return (
     <form onSubmit={handleSubmit} >
@@ -258,7 +289,7 @@ const router = useRouter()
         value={file}
         
         dropzoneOptions={{
-          maxSize: 1024 * 1024 * 1, // 1MB
+          maxSize: 1024 * 1024 * 2, // 1MB
         }}
         onChange={(file) => {
           setFile(file);
@@ -398,7 +429,16 @@ const router = useRouter()
      
     </div>
 
-    
+    <RichTextEditor value={description} onChange={handleEditorChange} />
+      <div>
+        <h2>Preview:</h2>
+        <div dangerouslySetInnerHTML={{ __html: description }} />
+        {description}
+      </div>
+
+   
+
+
 
   <Button  type="submit" isLoading={isLOAD}
           value="Add Tool">Create</Button>

@@ -26,6 +26,18 @@ export async function POST(req: Request) {
         status: 400,
       });
     }
+    if (!description) {
+      return NextResponse.json({
+        error: "Missing Description fields",
+        status: 400,
+      });
+    }
+    if (!imageURL) {
+      return NextResponse.json({
+        error: "Missing Logo",
+        status: 400,
+      });
+    }
 
     if (toolName.length < 3) {
       return NextResponse.json({
