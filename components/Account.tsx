@@ -103,7 +103,7 @@ export async function Menu() {
         </DropdownMenuItem>
         
         <DropdownMenuItem disabled>
-        <BadgeCheck color="#001ef0"  className="w-4 h-4 mr-2" />
+        <BadgeCheck className="w-4 h-4 mr-2" />
           <span>Verified Badge</span>
         </DropdownMenuItem>
 

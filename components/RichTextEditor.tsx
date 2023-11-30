@@ -11,6 +11,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
   return (
     <ReactQuill
       theme="snow"
+      style={{backgroundColor:'white', color:'black'}}
       value={value}
       onChange={(content, delta, source, editor) => {
         onChange(content);
