@@ -9,12 +9,6 @@ import Link from "next/link";
 
 import { PlusCircle, XCircle } from "lucide-react";
 
-import 'froala-editor/css/froala_style.min.css';
-
-import 'froala-editor/css/froala_editor.pkgd.min.css';
-
-import FroalaEditorComponent from 'react-froala-wysiwyg';
-
 import RichTextEditor from '@/components/RichTextEditor';
 
 import { add, plus } from "@/app/utils/Icons";
