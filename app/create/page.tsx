@@ -34,34 +34,6 @@ import { useRouter } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth";
 
-import dynamic from 'next/dynamic';
-
-const QuillNoSSRWrapper = dynamic(import('react-quill'), {
-  ssr: false,
-  loading: () => <p>Loading ...</p>,
-})
-
-const modules = {
-  toolbar: [
-    [{ header: '1' }, { header: '2' }, { header: '3' }, { font: [] }],
-    [{ size: [] }],
-    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-    [
-      { list: 'ordered' },
-      { list: 'bullet' },
-      { indent: '-1' },
-      { indent: '+1' },
-    ],
-    ['link', 'image', 'video'],
-    ['clean'],
-  ],
-  clipboard: {
-    // toggle to add extra line breaks when pasting HTML:
-    matchVisual: false,
-  },
-}
-
-
 interface Plan {
   name: string | null;
   price: string | null;
@@ -363,7 +335,8 @@ const router = useRouter()
       type="text"
       label="Plan Name"
       placeholder="Premium"
-      value={plan.name}
+value={""+plan.name}
+      defaultValue={""+plan.name}
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
             isRequired
@@ -373,7 +346,8 @@ const router = useRouter()
       type="number"
       label="Plan Price"
       placeholder="0.00"
-      value={plan.price}
+      defaultValue={""+plan.price}
+      value={""+plan.price}
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'price', e.target.value)}
             isRequired
