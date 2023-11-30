@@ -36,7 +36,7 @@ interface Plan {
 
 
 
-export default function App() {
+const App = () => {
 
 
   const [file, setFile] = useState<File>();
@@ -537,3 +537,5 @@ const TaskStyled = styled.main`
     }
   }
 `;
+
+export default App;
