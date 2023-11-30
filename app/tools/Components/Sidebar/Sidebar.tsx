@@ -12,8 +12,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Button from "../Button/Button";
 import { arrowLeft, bars, logout } from "@/app/utils/Icons";
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'; 
-
+import { authOptions } from "@/lib/auth";
 import { useEffect, useState } from "react";
 
 function Sidebar() {

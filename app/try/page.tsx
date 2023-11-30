@@ -1,5 +1,5 @@
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { LoginButton, LogoutButton } from '../../app/auth'
 import { User } from '../../app/user'
 import { register } from '@/lib/register'
@@ -60,7 +60,7 @@ export default async function ADMIN() {
   }
   
 
-  register(user.name, user.email, user.image, itsADMINS);
+  register(user.name, user.email, user.image);
   
   
 

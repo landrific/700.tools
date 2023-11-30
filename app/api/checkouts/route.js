@@ -1,13 +1,13 @@
 /* /app/api/checkouts/route.js */
 
 import { NextResponse } from 'next/server'
-import { getSession } from '@/lib/auth'
+import { authOptions } from "@/lib/auth";
 import LemonSqueezy from '@lemonsqueezy/lemonsqueezy.js'
 
 const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)
 
 export async function POST(request) {
-  const session = await getSession()
+  const session = await authOptions()
 
   if (!session) {
     return NextResponse.json({ error: true, message: 'Not logged in.' }, { status: 401 })
