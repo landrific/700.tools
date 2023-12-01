@@ -18,7 +18,6 @@ import {Switch} from "@nextui-org/react";
 
 
 import {Button, Input} from "@nextui-org/react";
-import { SingleImageDropzone } from "@/components/single-image-dropzone";
 import { useEdgeStore } from "@/lib/edgestore";
 
 import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/react";
@@ -214,18 +213,7 @@ const router = useRouter()
     
       <div className="flex flex-col items-center gap-2">
       Logo:
-      <SingleImageDropzone
-        width={200}
-        height={200}
-        value={file}
-        
-        dropzoneOptions={{
-          maxSize: 1024 * 1024 * 2, // 1MB
-        }}
-        onChange={(file) => {
-          setFile(file);
-        }}
-      />
+     
       
     </div>
     </div>
