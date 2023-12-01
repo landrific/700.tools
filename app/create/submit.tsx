@@ -116,6 +116,7 @@ export const Submit = () => {
 
   const handleChange = (name: string) => (e: any) => {
     
+    const { value } = e.target;
 
     switch (name) {
       case "toolName":
@@ -125,19 +126,18 @@ export const Submit = () => {
         setSlogan(e.target.value);
         break;
         case "website":
-        setWebsite(e.target.value);
-        break;
+      // Remove "http://" and "https://" from the input value
+      const webst = value.replace(/https?:\/\//g, '');
+      setWebsite(webst);
+      break;
       case "description":
         setDescription(e.target.value);
         break;
         case "twitter":
-        
-        const { value } = e.target.value;
-
-    const sanitizedValue = value.replace('@', '');
-
-    setTwitter(sanitizedValue);
-        break;
+      // Remove "@" character from the input value
+      const twtr = value.replace('@', '');
+      setTwitter(twtr);
+      break;
         case "plan":
         setPlan(e.target.value);
         break;
@@ -292,6 +292,7 @@ let currentProgress = 0;
       <Input
       type="text"
       label="Website"
+      value={website}
       placeholder="700.tools"
       isRequired
       disabled={isLOAD}
@@ -303,12 +304,12 @@ let currentProgress = 0;
         </div>
       }
     />
-   m {twitter}
+  
     <Input
   type="text"
   label="twitter"
   id="twitter"
-  
+  value={twitter}
   disabled={isLOAD}
   name="twitter"
   onChange={handleChange("twitter")}
@@ -371,23 +372,30 @@ let currentProgress = 0;
             isRequired
           />
 
+<div style={{width:'85%'}}>
 <Input
       type="number"
       label="Plan Price"
       placeholder="0.00"
       
-     
+               endContent={
+            <div className="flex items-center pointer-events-none">
+              <span className="text-default-400 text-small">$</span>
+            </div>
+          }
+          
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'price', e.target.value)}
             isRequired
           />
-
-          {plans.length > minPlans && (
+</div>
+          
             <button onClick={() => handleRemovePlan(index)}><XCircle /></button>
-          )}
+          
         </div>
       ))}
-    </div>
+      </div>
+    
 
     <RichTextEditor value={description} onChange={handleEditorChange} />
    
