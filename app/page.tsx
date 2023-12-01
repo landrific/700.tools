@@ -57,7 +57,7 @@ const products = [
     slogan: 'get you gpt',
     date: "27/11/2023",
     image:
-      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+      'https://cdn.1000.tools/logos/jhVhRIqFlla9K3fkZ00jt3Utov8EM6rLlpEDakjw.png?width=128',
   },
   {
     id: 5,
@@ -67,7 +67,7 @@ const products = [
     slogan: 'get you gpt',
     date: "25/09/2023", // A newer date
     image:
-      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+      'https://cdn.1000.tools/logos/3trUPnL62KdH2rQb3eQhF1ngnFdpH1LBxxzGfO5Q.png?width=128',
   },
   {
     id: 3,
@@ -90,7 +90,7 @@ const products = [
     twitter: 'ismail',
     date: "29/11/2023",
     image:
-      'https://cdn.1000.tools/storage/logos/2dtmhfN4NJbHCX7QYcKhMg796CErAVFpzUULH9Uh.png?width=256',
+      'https://cdn.1000.tools/logos/4jISM3FqecfKFkEQZEWHQwojt9dl2XUz2K6tWnrd.png?width=128',
   },
 ];
 
@@ -374,7 +374,7 @@ const selectedValue = React.useMemo(
 
                   {product.promoted === 'yes' ? (
                     
-                      <Chip size="sm" >ADS</Chip>
+                      <Chip size="sm" >Ad</Chip>
                     
 
                   ): null}

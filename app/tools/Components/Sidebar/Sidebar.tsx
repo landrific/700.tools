@@ -4,8 +4,8 @@ import styled from "styled-components";
 import { useGlobalState } from "@/app/context/globalProvider";
 import Image from "next/image";
 import { signIn, signOut } from 'next-auth/react'
-import { Menu } from "@/components/Account";
 
+import { useSession } from 'next-auth/react'; // Import useSession
 import menu from "@/app/utils/menu";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -15,48 +15,52 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth";
 import { useEffect, useState } from "react";
 
+import { Menu } from "@/components/Account";
+
 function Sidebar() {
   const { theme, collapsed, collapseMenu } = useGlobalState();
   const [userData, setUserData] = useState({ name: '', image: '' });
 
-   const router = useRouter();
-  const pathname = usePathname();
- useEffect(() => {
-    // Inside an asynchronous function
+ 
+  const { data: session } = useSession();
+  useEffect(() => {
     const fetchData = async () => {
-      
-        const session = await getServerSession(authOptions);
-        const user = session?.user;
+      const user = session?.user;
 
-        // Update state with user data or default values
-        setUserData({
-          name: user?.name || '',
-          image: user?.image || '',
-        });
-     
+      setUserData({
+        name: user?.name || '',
+        image: user?.image || '',
+      });
     };
-     // Call the asynchronous function
-     fetchData();
-    }, []); 
+
+    fetchData();
+  }, [session]); // Trigger the effect when the session changes
 
  
-
+    const router = useRouter();
+    const pathname = usePathname();
+    
   const handleClick = (link: string) => {
-    router.push("/tools"+link);
+    router.push(link);
   };
 
+  
   return (
     <SidebarStyled theme={theme} collapsed={collapsed}>
       <button className="toggle-nav" onClick={collapseMenu}>
         {collapsed ? bars : arrowLeft}
       </button>
       <div className="profile">
-       user {userData.name}
+        <div className="image">
+          <Image src={userData.image} alt={userData.name} width={70} height={70} />
+        </div>
+        <h1>{userData.name}</h1>
       </div>
       <ul className="nav-items">
         {menu.map((item) => {
           const link = item.link;
           return (
+           
             <li
               key={item.id}
               className={`nav-item ${pathname === link ? "active" : ""}`}
@@ -65,7 +69,8 @@ function Sidebar() {
               }}
             >
               {item.icon}
-              <Link href={"/tools"+link}>{item.title}</Link>
+              <Link href={link}>{item.title}</Link>
+              
             </li>
           );
         })}

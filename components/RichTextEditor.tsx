@@ -1,11 +1,16 @@
-// components/RichTextEditor.tsx
-import ReactQuill from 'react-quill';
+"use client"
+
+import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css'; // Import the styles
 
 interface RichTextEditorProps {
   value: string;
   onChange: (value: string) => void;
 }
+
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+
 
 const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
   return (

@@ -24,6 +24,7 @@ function Sidebar() {
     router.push(link);
   };
 
+  
   return (
     <SidebarStyled theme={theme} collapsed={collapsed}>
       <button className="toggle-nav" onClick={collapseMenu}>

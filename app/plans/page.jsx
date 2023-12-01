@@ -8,8 +8,12 @@ import Link from 'next/link';
 import {Button} from "@nextui-org/react";
 import {Chip} from "@nextui-org/react";
 
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 const HomePage = () => {
+ 
+
   const [selectedCard, setSelectedCard] = useState("Monthly");
  
 
@@ -43,6 +47,8 @@ if (selectedCard === "Monthly") {
   plan_link = "mnth";
 } else if (selectedCard === "Annual") {
   plan_link = "year";
+} else if (selectedCard === "One Time Payment") {
+  plan_link = "one-time";
 }
 
 const terms = {
@@ -80,6 +86,25 @@ const cancel = {
           onCardClick={() => handleCardClick('Annual')}
           showSaveBadge={"SAVE 18%"}
         />
+        <div className="relative" style={{marginBottom:'10px'}}>
+        <div className="absolute inset-0 flex items-center">
+          <span className="w-full border-t" />
+        </div>
+        <div className="relative flex justify-center text-xs uppercase">
+          <span className="px-2 bg-background text-muted-foreground">
+            Or
+          </span>
+        </div>
+      </div>
+      <Card
+          title="One Time Payment"
+          content="Get exclusive Lifetime Access for only $149.99!"
+          price="$149"
+          was=""
+          isSelected={selectedCard === 'One Time Payment'}
+          onCardClick={() => handleCardClick('One Time Payment')}
+          
+        />
         
           <Link href={"/" + plan_link}>
           <Button  style={{width:'100%'}} radius="full" >
@@ -89,10 +114,24 @@ const cancel = {
 
           <center style={{fontSize:'10px'}}>Cancel Anytime</center>
 
-          <span style={terms}>
-            By submitting, you agree to our <Link href={"#"} style={{color:'blue'}}>Terms of Purchase</Link>. Please review our <Link href={"#"} style={{color:'blue'}}>Privacy Policy</Link> for information on how we handle your data.
-            </span>
-          
+         
+            <p className="px-8 text-sm text-center text-muted-foreground">
+            By submitting, you agree to our{" "}
+              <Link
+                href="/terms"
+                className="underline underline-offset-4 hover:text-primary"
+              >
+                Terms & Conditions
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                className="underline underline-offset-4 hover:text-primary"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </p>
          
       </div>
     </div>

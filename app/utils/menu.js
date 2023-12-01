@@ -5,26 +5,26 @@ const menu = [
     id: 1,
     title: "All Tools",
     icon: home,
-    link: "/",
+    link: "/tools",
   },
   
   {
     id: 3,
     title: "Accepted",
     icon: check,
-    link: "/accepted",
+    link: "/tools/accepted",
   },
   {
     id: 4,
     title: "Pending",
     icon: sandTimerIcon,
-    link: "/pending",
+    link: "/tools/pending",
   },
   {
     id: 2,
     title: "Rejected",
     icon: trash,
-    link: "/rejected",
+    link: "/tools/rejected",
   },
 ];
 

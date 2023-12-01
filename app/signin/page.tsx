@@ -7,10 +7,11 @@ import { button } from "@nextui-org/react"
 import { UserAuthForm } from "./user-auth-form"
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth";import { redirect } from "next/navigation"
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation"
 export const metadata: Metadata = {
-  title: "Authentication",
-  description: "Authentication forms built using the components.",
+  title: "Login",
+  description: "Login - 700.tools",
 }
 
 export default async function AuthenticationPage() {
@@ -22,7 +23,7 @@ redirect("/");
   return (
     <>
      
-      <div className="">
+      <div className="w-full">
        
         
         <div className="lg:p-8">
@@ -42,7 +43,7 @@ redirect("/");
                 href="/terms"
                 className="underline underline-offset-4 hover:text-primary"
               >
-                Terms of Service
+                Terms & Conditions
               </Link>{" "}
               and{" "}
               <Link

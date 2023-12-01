@@ -36,7 +36,28 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
     }, 30000)
   }
   return (
-    <div className={"grid gap-6"} {...props}>
+    <div className={"grid gap-2"} {...props}>
+     
+      <Button onClick={socials} variant="outline" type="button" disabled={isLoading}>
+        {isLoading ? (
+          <Icons.spinner className="w-4 h-4 mr-2 animate-spin" />
+        ) : (
+          <Icons.google className="w-4 h-4 mr-2" />
+        )}{" "}
+        Sign In with Google
+      </Button>
+      
+      <div className="relative">
+        <div className="absolute inset-0 flex items-center">
+          <span className="w-full border-t" />
+        </div>
+        <div className="relative flex justify-center text-xs uppercase">
+          <span className="px-2 bg-background text-muted-foreground">
+            Or continue with
+          </span>
+        </div>
+      </div>
+      
       <form onSubmit={onSubmit}>
         <div className="grid gap-2">
           <div className="grid gap-1">
@@ -79,24 +100,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           </Button>
         </div>
       </form>
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="px-2 bg-background text-muted-foreground">
-            Or continue with
-          </span>
-        </div>
-      </div>
-      <Button onClick={socials} variant="outline" type="button" disabled={isLoading}>
-        {isLoading ? (
-          <Icons.spinner className="w-4 h-4 mr-2 animate-spin" />
-        ) : (
-          <Icons.google className="w-4 h-4 mr-2" />
-        )}{" "}
-        Sign In with Google
-      </Button>
+      
     </div>
   )
 }

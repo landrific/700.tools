@@ -15,8 +15,8 @@ export const authOptions: NextAuthOptions = {
   },
   providers: [
     GoogleProvider({
-      clientId:"129091646595-20bk81aqb145a97nvq62tf5evsk2dg4i.apps.googleusercontent.com",
-      clientSecret:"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",
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
     
    

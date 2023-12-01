@@ -19,12 +19,27 @@ export async function POST(req: Request) {
 
     const { toolName, slogan, imageURL, description, twitter, website, plans, } = await req.json();
 
-    if (!toolName ||  !website || !plans ) {
+    if (!toolName) {
       return NextResponse.json({
-        error: "Missing required fields",
+        error: "Missing ToolName fields",
         status: 400,
       });
     }
+
+    if (!plans ) {
+      return NextResponse.json({
+        error: "Missing Plans fields",
+        status: 400,
+      });
+    }
+
+    if (!website) {
+      return NextResponse.json({
+        error: "Missing Website fields",
+        status: 400,
+      });
+    }
+
     if (!description) {
       return NextResponse.json({
         error: "Missing Description fields",
@@ -46,14 +61,15 @@ export async function POST(req: Request) {
     }
 
     
-
-    const tasks = await prismadb.tools.findUnique({
-      where: { toolName: toolName },
-    });
+if (user.email) {
+  const tasks = await prismadb.tools.findUnique({
+    where: { Owner: user?.email},
+  });
+ 
   
     if (tasks) {
       await prismadb.tools.update({
-        where: { toolName: toolName },
+        where: { Owner: user?.email },
         data: {
           toolName,
           slogan,
@@ -83,13 +99,15 @@ export async function POST(req: Request) {
       });
       
     }
-    
+  
 
     return NextResponse.json(tasks);
+  }
   } catch (error) {
     console.log("ERROR CREATING TASK: ", error);
     return NextResponse.json({ error: "Error creating task", status: 500 });
   }
+
 }
 
 export async function GET(req: Request) {
