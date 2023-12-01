@@ -11,6 +11,14 @@ import { PlusCircle, XCircle } from "lucide-react";
 
 import RichTextEditor from '@/components/RichTextEditor';
 
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css'; // Import the styles
+
+interface RichTextEditorProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
 import { add, plus } from "@/app/utils/Icons";
 
 import {Checkbox} from "@nextui-org/react";
@@ -34,9 +42,11 @@ interface Plan {
 }
 
 
+interface MyComponentProps {
+  // Add any other props you might have
+}
 
-
-const App = () => {
+const MyComponent: React.FC<MyComponentProps> = () => {
 
 
   const [file, setFile] = useState<File>();
@@ -50,7 +60,7 @@ const App = () => {
 
   const [toolName, setToolName] = useState("");
   const [slogan, setSlogan] = useState("");
-  const [description, setDescription] = useState("");
+  const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState("");
   const [twitter, setTwitter] = useState("");
   const [Owner, setOwner] = useState("");
@@ -354,9 +364,7 @@ const router = useRouter()
       ))}
     </div>
 
-    <RichTextEditor value={""+description} onChange={handleEditorChange} />
-      
-
+   
    
 
 
@@ -371,4 +379,4 @@ const router = useRouter()
 }
 
 
-export default App;
+export default MyComponent;
