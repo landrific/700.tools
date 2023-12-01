@@ -354,7 +354,7 @@ const router = useRouter()
       ))}
     </div>
 
-    <RichTextEditor value={description} onChange={handleEditorChange} />
+    <RichTextEditor value={""+description} onChange={handleEditorChange} />
       
 
    
