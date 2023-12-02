@@ -489,6 +489,7 @@ let currentProgress = 0;
       </div>
     
 
+Description:
     <RichTextEditor value={description} onChange={handleEditorChange} />
    
 
