@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link"
 
+
 import { Label } from "@/components/ui/label"
 import React, { useState, useEffect } from 'react';
 import {
@@ -283,7 +284,7 @@ const selectedValue = React.useMemo(
            
 <Alert style={{paddingTop:'50px'}}>
               <div className="space-x-2">
-                <Link href={`/create`}>
+                <Link href="/create">
                   <Button
                     radius="full"
                     style={{ backgroundColor: '#2589c5', color: 'white' }}
