@@ -52,7 +52,7 @@ function Sidebar() {
       </button>
       <div className="profile">
         <div className="image">
-          <Image src={userData.image} alt={userData.name} width={70} height={70} />
+          <img src={userData.image} alt={userData.name} width={70} height={70} />
         </div>
         <h1>{userData.name}</h1>
       </div>
