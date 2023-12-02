@@ -236,7 +236,8 @@ let currentProgress = 0;
       
     
       <div className="flex flex-col items-center gap-2">
-      Logo:
+      Logo: 
+      {progress}%
       <div className="container">
       <SingleImageDropzone
         width={200}
@@ -275,6 +276,36 @@ let currentProgress = 0;
         isRequired
         disabled={isLOAD}
         placeholder="700 Tools"
+         endContent={
+    <span style={{cursor: 'pointer'}}> 
+      
+      <Popover 
+      showArrow
+      backdrop="opaque"
+      placement="right"
+      
+      classNames={{
+        base: [  
+          // arrow color
+          "before:bg-default-200"
+        ],
+        content: [
+          "py-3 px-4 border border-default-200",
+          "bg-gradient-to-br from-white to-default-300",
+          "dark:from-default-100 dark:to-default-50",
+        ],
+      }}
+    >
+      
+      <PopoverTrigger>
+      <QuestionIcon boxSize={14} />
+      </PopoverTrigger>
+      <PopoverContent>
+       {"The official name or title of the tool."}
+      </PopoverContent>
+    </Popover>
+    </span>
+  }
         name="toolName"
             onChange={handleChange("toolName")}
            
@@ -283,6 +314,36 @@ let currentProgress = 0;
       <Input
         type="text"
         label="Slogan"
+         endContent={
+    <span style={{cursor: 'pointer'}}> 
+      
+      <Popover 
+      showArrow
+      backdrop="opaque"
+      placement="right"
+      
+      classNames={{
+        base: [  
+          // arrow color
+          "before:bg-default-200"
+        ],
+        content: [
+          "py-3 px-4 border border-default-200",
+          "bg-gradient-to-br from-white to-default-300",
+          "dark:from-default-100 dark:to-default-50",
+        ],
+      }}
+    >
+      
+      <PopoverTrigger>
+      <QuestionIcon boxSize={14} />
+      </PopoverTrigger>
+      <PopoverContent>
+       {"A catchy tagline summarizing the tool's unique value."}
+      </PopoverContent>
+    </Popover>
+    </span>
+  }
         disabled={isLOAD}
         placeholder="700 Tools: Founder tool showcase."
         name="slogan"
@@ -298,6 +359,37 @@ let currentProgress = 0;
       disabled={isLOAD}
       name="website"
             onChange={handleChange("website")}
+
+             endContent={
+    <span style={{cursor: 'pointer'}}> 
+      
+      <Popover 
+      showArrow
+      backdrop="opaque"
+      placement="right"
+      
+      classNames={{
+        base: [  
+          // arrow color
+          "before:bg-default-200"
+        ],
+        content: [
+          "py-3 px-4 border border-default-200",
+          "bg-gradient-to-br from-white to-default-300",
+          "dark:from-default-100 dark:to-default-50",
+        ],
+      }}
+    >
+      
+      <PopoverTrigger>
+      <QuestionIcon boxSize={14} />
+      </PopoverTrigger>
+      <PopoverContent>
+       {"URL for users to get more information or sign up for the tool."}
+      </PopoverContent>
+    </Popover>
+    </span>
+  }
       startContent={
         <div className="flex items-center pointer-events-none">
           <span className="text-default-400 text-small">https://</span>
@@ -338,7 +430,7 @@ let currentProgress = 0;
       <QuestionIcon boxSize={14} />
       </PopoverTrigger>
       <PopoverContent>
-       twss
+       {"Twitter username for tool/founder for updates and engagement."}
       </PopoverContent>
     </Popover>
     </span>
