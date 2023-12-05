@@ -19,7 +19,6 @@ import { Badge } from "@/components/ui/badge"
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
 
 import {Card, CardBody} from "@nextui-org/react";
-import { PhoneIcon, AddIcon, WarningIcon, EmailIcon } from '@chakra-ui/icons'
 
 import { Chip } from "@nextui-org/react";
 
@@ -98,7 +97,7 @@ const BlogsPage1 = async () => {
            
 
           >
-            <AddIcon boxSize={10} />Submit Tool
+            Submit Tool
           </Button>
         </Link>
 
@@ -111,7 +110,7 @@ const BlogsPage1 = async () => {
           
 
         >
-          <EmailIcon boxSize={10} />Subscribe
+         Subscribe
         </Button>
 
         
