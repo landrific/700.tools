@@ -207,9 +207,9 @@ let currentProgress = 0;
  
        if (!res.data.error) {
         toast.success("Task created successfully.");
-         
+        
          setisLoad(false);
-         //router.push('/mytools');
+         //router.push('/'+toolName);
         
          
          

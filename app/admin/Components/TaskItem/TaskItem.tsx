@@ -79,7 +79,7 @@ status = 'Accepted';
       <div className="flex gap-1">
       <button onClick={() => {
                 handleClick(toolName);
-              }} ><Eye color="#030028" /></button>
+              }} ><Eye color="#fff" /></button>
        
        <button
           className="reject"

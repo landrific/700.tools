@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link"
 import prismadb from '@/lib/prismadb';
 
-import { Label } from "@/components/ui/label"
-
 import {
   Alert,
   AlertDescription,
@@ -14,33 +12,24 @@ import {
 } from "@/components/ui/alert"
 
 
-import { Badge } from "@/components/ui/badge"
-
-import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
-
-import {Card, CardBody} from "@nextui-org/react";
-
-import { Chip } from "@nextui-org/react";
 
 import { RocketIcon } from "@radix-ui/react-icons"
 import "../style.css"
 import '../ProductCard.css';
 import { Inter as FontSans } from "next/font/google"
 
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, Checkbox, Input } from "@nextui-org/react";
-import {Select, SelectItem} from "@nextui-org/react";
+import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure} from "@nextui-org/react";
+
 
 
 import { SignUpFormReact } from "@/components/newsletter";
+import Newslett from "./subscribe";
+import { PlusCircle } from "lucide-react";
 
-import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem} from "@nextui-org/react";
-
-import { differenceInDays, parse } from 'date-fns';
-import { getServerSession } from 'next-auth'
 
 
 const BlogsPage1 = async () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+ 
 
 
   const counts = await prismadb.tools.count({
@@ -50,7 +39,7 @@ const BlogsPage1 = async () => {
     
   });
 
-  const spots_left = 700 - counts;
+  const spots_left = 3 - counts;
 
  
 
@@ -87,51 +76,23 @@ const BlogsPage1 = async () => {
   
 <div className="product-card-wrapper card">
    
-<Alert style={{paddingTop:'50px'}}>
+<Alert style={{paddingTop:'50px', paddingRight:'5px'}}>
       <div className="space-x-2">
         <Link href="/create">
           <Button
             radius="full"
             style={{ backgroundColor: '#2589c5', color: 'white' }}
 
-           
-
           >
-            Submit Tool
+            <PlusCircle /> Submit Tool
           </Button>
-        </Link>
-
-
-        <Button onPress={onOpen}
-          radius="full"
-
-          style={{ backgroundColor: '#2589c5', color: 'white' }}
 
           
+        </Link>
 
-        >
-         Subscribe
-        </Button>
+        <Newslett />
 
-        
-
-      <Modal
-        backdrop="blur" isOpen={isOpen} onClose={onClose}
-        placement="top-center"
-      >
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader>Discover More, Subscribe Now</ModalHeader>
-              <ModalBody style={{ marginBottom: '10px' }}>
-
-                <SignUpFormReact />
-              </ModalBody>
-
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+       
 
 </div>
 

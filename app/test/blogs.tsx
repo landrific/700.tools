@@ -10,6 +10,7 @@ import formatDate from './formatDate';
 import "../style.css"
 import '../ProductCard.css';
 import HorizontalProductCard from './HorizontalProductCard';
+import { AppSub } from "./modal";
 
 
 import {
@@ -61,6 +62,8 @@ const XTWT = (
   return (
     <>
     <div className='w-full'>
+    <AppSub />
+
     <div className="card-container">
     
   {sortedPosts.length > 0 ? (
@@ -119,7 +122,7 @@ const XTWT = (
 
               ) : null
               }
-              <p className="product-slogan">{product.slogan}</p>
+              <p className="product-slogan">{product.slogan ? product.slogan : product.description}</p>
 
             </div>
           </div>

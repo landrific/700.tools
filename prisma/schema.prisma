@@ -30,7 +30,7 @@ model Tools {
     toolName    String    @unique
     slogan      String?
     imageURL    String?
-    description String?
+    description String?   @db.Text
     twitter     String?
     plans       String?
     website     String?
