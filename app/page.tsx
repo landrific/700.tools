@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link"
-
+import prismadb from '@/lib/prismadb';
 
 import { Label } from "@/components/ui/label"
 import React, { useState, useEffect } from 'react';
@@ -110,8 +110,7 @@ export default function Home() {
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
-  
-  
+ 
 
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);

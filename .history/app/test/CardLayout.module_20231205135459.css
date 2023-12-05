@@ -1,0 +1,60 @@
+/* CardLayout.module.css */
+.cardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+
+.card {
+  width: 49%; /* Adjust as needed */
+  border: 1px solid #ddd; /* Add border */
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 10px;
+  transition: transform 0.2s ease-in-out; /* Add transition effect */
+}
+
+/* Responsive styles for mobile layout */
+.mobileLayout {
+  .card {
+    width: 100%;
+  }
+}
+
+/* Responsive styles for desktop layout */
+.desktopLayout {
+  .card {
+    width: 48%; /* Adjust the width as needed */
+  }
+}
+
+
+
+.cardContent {
+  display: flex;
+  align-items: center;
+}
+
+.cardImage {
+  width: 100px; /* Set the desired width */
+  height: 100px; /* Set the desired height */
+  border-radius: 15%; /* Make it circular */
+  margin-right: 15px; /* Adjust spacing between image and text */
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.textContainer h2,
+.textContainer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+  }
+}

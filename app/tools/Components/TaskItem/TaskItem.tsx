@@ -1,27 +1,32 @@
 "use client";
-import { useGlobalState } from "@/app/tools/context/globalProvider";
+import { useGlobalState } from "@/app/context/globalProvider";
 import { edit, trash, view } from "@/app/utils/Icons";
 import React from "react";
 import styled from "styled-components";
 import formatDate from "@/app/utils/formatDate";
-import { View, XCircle, CheckCircle } from "lucide-react";
+import {Card, CardHeader, CardBody, CardFooter, Avatar, Button} from "@nextui-org/react";
+import './style.css'
 import Link from "next/link";
-
+import data from "@/app/newsletter/data/data";
 import { usePathname, useRouter } from "next/navigation";
+import { Eye, XCircle, CheckCircle } from "lucide-react";
 
 
 interface Props {
   toolName: string;
   slogan: string;
-  
-  createdAt: Date;
+  imageURL: string;
+  description: string;
+  twitter: string;
+  createdAt: any;
   isAccepted: boolean;
   isRejected: boolean;
   id: string;
 }
 
-function TaskItem({ toolName, slogan, createdAt, isAccepted, isRejected, id }: Props) {
+function TaskItem({ toolName, slogan, imageURL, twitter, description, createdAt, isAccepted, isRejected, id }: Props) {
   const { theme, deleteTask, updateTask } = useGlobalState();
+  const [isFollowed, setIsFollowed] = React.useState(false);
   const router = useRouter();
 
 
@@ -38,29 +43,51 @@ status = 'Accepted';
     router.push("/review/"+link);
   };
 
+  const dateObject = new Date(createdAt);
+
+  // Extracting day, month, and year
+  const day = dateObject.getDate().toString().padStart(2, '0');
+  const month = (dateObject.getMonth() + 1).toString().padStart(2, '0'); // Months are zero-based
+  const year = dateObject.getFullYear();
+
+  const formattedDateString = `${day}/${month}/${year}`;
+
   return (
-    <TaskItemStyled theme={theme}>
+    
+    <Card className="max-w-[340px]" style={{backgroundColor:'#2b2b2b', border:'1px dashed blue'}}>
+    <CardHeader className="justify-between">
+      <div className="flex gap-5">
+        <Avatar isBordered radius="full" size="md" src={imageURL} />
+        <div className="flex flex-col items-start justify-center gap-1">
+          <h1 className="leading-none" style={{color: 'white'}}>{toolName}</h1>
+          <Link href={"https://x.com/" + twitter} ><h5 className="tracking-tight text-small text-default-400">@{twitter}</h5></Link>
+        </div>
+      </div>
       
-      <h1>{toolName}</h1>
-      
-      <p>{slogan}</p>
-      
-      <p className="date">{formatDate(createdAt)}</p>
-      <div className="task-footer">
-        
-          <button
+      <div
             className={status}
             
           >
             {status}
-          </button>
-       
-          
-             <button onClick={() => {
+          </div>
+    </CardHeader>
+    <CardBody className="px-3 py-0 text-small text-default-400">
+      <p>
+        {slogan ? slogan : 'No Slogan'}
+      </p>
+      
+    </CardBody>
+    <CardFooter className="gap-3">
+      <div className="flex gap-1">
+        <p className="font-semibold text-default-400 text-small">{formattedDateString}</p>
+        
+      </div>
+      <div className="flex gap-1">
+      <button onClick={() => {
                 handleClick(toolName);
-              }} ><View /></button>
-             
-        <button
+              }} ><Eye color="#030028" /></button>
+       
+       <button
           className="reject"
           onClick={() => {
             const task = {
@@ -73,8 +100,9 @@ status = 'Accepted';
             updateTask(task);
           }}
         >
-          <XCircle />
+          <XCircle color="#ff0606" />
         </button>
+
         <button
           className="accept"
           onClick={() => {
@@ -90,10 +118,13 @@ status = 'Accepted';
           }}
         >
          
-          <CheckCircle />
+          <CheckCircle color="#67b551" />
         </button>
+        
       </div>
-    </TaskItemStyled>
+    </CardFooter>
+  </Card>
+ 
   );
 }
 

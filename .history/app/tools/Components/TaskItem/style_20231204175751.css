@@ -1,0 +1,18 @@
+.Accepted,
+    .Pending {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: ${(props) => props.theme.colorPending};
+      border-radius: 30px;
+    }
+
+    .Rejected {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: ${(props) => props.theme.colorDanger};
+      border-radius: 30px;
+    }
+
+    .Accepted {
+      background: ${(props) => props.theme.colorGreenDark} !important;
+    }

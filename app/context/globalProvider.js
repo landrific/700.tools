@@ -6,11 +6,14 @@ import toast from "react-hot-toast";
 
 import { redirect } from "next/navigation";
 
+import { useRouter } from "next/navigation";
+
 export const GlobalContext = createContext();
 export const GlobalUpdateContext = createContext();
 
 export const GlobalProvider = ({ children }) => {
-  
+  const router = useRouter();
+
 
  
   const [selectedTheme, setSelectedTheme] = useState(0);
@@ -48,11 +51,13 @@ export const GlobalProvider = ({ children }) => {
 
       setTasks(sorted);
 
+
       
       setIsLoading(false);
     } catch (error) {
       console.log(error);
     }
+    router.refresh();
   };
 
   const deleteTask = async (id) => {
@@ -72,7 +77,7 @@ export const GlobalProvider = ({ children }) => {
       const res = await axios.put(`/api/tasks`, task);
 
       toast.success("Task updated");
-
+router.refresh();
       allTasks();
     } catch (error) {
       console.log(error);

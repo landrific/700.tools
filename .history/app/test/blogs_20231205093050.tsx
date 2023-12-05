@@ -1,0 +1,223 @@
+
+import prismadb from '@/lib/prismadb';
+import Link from 'next/link';
+import { differenceInDays, parse } from 'date-fns';
+
+import "../style.css"
+import '../ProductCard.css';
+
+import { Chip } from "@nextui-org/react";
+import formatDate from './formatDate';
+
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+
+const BlogsPage = async () => {
+  
+  
+  const posts = await prismadb.tools.findMany({
+    orderBy: {
+      createdAt: 'desc',
+    },
+    
+  });
+
+  
+
+  return (
+    <>
+    
+  
+
+      <div style={{width:'100%'}}>
+
+        <div className="card-container">
+         
+          <div className="product-card-wrapper card">
+            <Alert>
+              <RocketIcon className="w-4 h-4" />
+              <AlertTitle>Heads up!</AlertTitle>
+              <AlertDescription>
+                {spots_left > 0 ? <>
+                  <span className="green-dot"></span>
+                </> : <>
+                  <span className="red-dot"></span>
+                </>
+                }
+                
+
+                <span className="styled-text">Only {spots_left >= 0 ? spots_left : "0"} Spots Remaining</span>
+                <br />
+                Your Access to the Ultimate List of 700 Tools. <br />
+                Hand-Selected and Human-Maintained. <p />
+              </AlertDescription>
+            </Alert>
+
+
+          </div>
+
+
+          
+<div className="product-card-wrapper card">
+           
+<Alert style={{paddingTop:'50px'}}>
+              <div className="space-x-2">
+                <Link href="/create">
+                  <Button
+                    radius="full"
+                    style={{ backgroundColor: '#2589c5', color: 'white' }}
+
+                    onClick={handleClick}
+
+                  >
+                    <AddIcon boxSize={10} />Submit Tool
+                  </Button>
+                </Link>
+
+
+                <Button onPress={onOpen}
+                  radius="full"
+
+                  style={{ backgroundColor: '#2589c5', color: 'white' }}
+
+                  onClick={handleClick2}
+
+                >
+                  <EmailIcon boxSize={10} />Subscribe
+                </Button>
+
+                
+
+              <Modal
+                backdrop="blur" isOpen={isOpen} onClose={onClose}
+                placement="top-center"
+              >
+                <ModalContent>
+                  {(onClose) => (
+                    <>
+                      <ModalHeader>Discover More, Subscribe Now</ModalHeader>
+                      <ModalBody style={{ marginBottom: '10px' }}>
+
+                        <SignUpFormReact />
+                      </ModalBody>
+
+                    </>
+                  )}
+                </ModalContent>
+              </Modal>
+
+</div>
+
+
+</Alert>
+          </div>
+
+
+        </div>
+
+
+
+
+        <div className="search-bar">
+        <input
+          type="text"
+          placeholder="Search..."
+         
+          
+        />
+      </div>
+
+
+        <div className="card-container">
+
+
+        {posts.length > 0 ? (
+  posts.map((product) => (
+    <div className="card-container" >
+      <Link className="card" key={product.id} href={`/${product.toolName}`}>
+        <div className="product-card-wrapper">
+
+        <div className="promoted-badge">
+        {differenceInDays(new Date(), formatDate(product.createdAt) ) < 3 ? (
+            <Chip
+            size="sm"
+              variant="shadow"
+              classNames={{
+                base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+                content: "drop-shadow shadow-black text-white",
+              }}
+            >
+              New
+            </Chip>
+          ) : null} 
+
+          {product.isPromoted ? (
+            
+              <Chip size="sm" >Ad</Chip>
+            
+
+          ): null}
+
+          <div>
+          </div>
+
+
+          </div>
+
+
+
+          <div className="products">
+            <img
+              src={product.imageURL+""}
+              alt={product.toolName}
+              height={80}
+              width={80}
+            />
+            <div className="card-content">
+              <h2 className="product-title">{product.toolName}</h2>
+              {product.twitter ? (
+                <div className="flex gap-4">
+                  <Chip
+                    variant="flat"
+
+                    size="sm"
+                  >
+
+                    <Link href={"https://x.com/" + product.twitter} target="_blank" > @{product.twitter} </Link>
+                  </Chip>
+
+                </div>
+
+              ) : null
+              }
+              <p className="product-slogan">{product.slogan}</p>
+
+            </div>
+          </div>
+        </div>
+      </Link>
+     </div>
+    ))
+  ) : (
+    <div className="no-items-found">
+
+      <img src="/nop.png" height={320} width={320} />
+    </div>
+  )}
+
+        </div>
+
+
+
+
+
+      </div>
+
+    </>
+  );
+};
+
+export default BlogsPage;

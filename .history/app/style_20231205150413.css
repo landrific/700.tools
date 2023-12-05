@@ -1,0 +1,261 @@
+.body {
+
+  min-height: 100vh;
+}
+
+
+
+#footer {
+  margin-top: auto;
+}
+
+
+/* Define your styles in an external CSS file */
+.text-container {
+    display: inline-block;
+    
+    border: 2px solid transparent; /* Initial border style */
+
+   
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  
+  border: 2px solid transparent; /* Initial border style */
+  
+  overflow: hidden; /* Hide content that exceeds the max width */
+  }
+  
+  @keyframes pulse-border {
+    0% {
+      border-color: green;
+      transform: scale(1);
+    }
+    50% {
+      border-color: green;
+      transform: scale(1.1);
+    }
+    100% {
+      border-color: green;
+      transform: scale(1);
+    }
+  }
+  
+  .pulsing-border {
+    animation: pulse-border 2s infinite; /* Apply pulsing animation to the border */
+  }
+  
+  .styled-text {
+    font-size: 14px;
+    font-weight: normal;
+    color: inherit;
+    padding-left: 5px;
+  }
+  
+  .red-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: rgb(201, 30, 30);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite; /* Apply pulsing animation to the dot */
+    
+  }
+
+  .green-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: green;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite; /* Apply pulsing animation to the dot */
+    
+  }
+  
+  @keyframes pulse-dot {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .button-container {
+    
+    align-items: center;
+  }
+  
+ 
+  
+  .create {
+    background-color: #007BFF;
+    color: #fff;
+  }
+
+  
+  
+  .icon {
+    display: inline-block; /* Ensure the SVG is displayed inline */
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  
+  .text {
+    display: inline-block; /* Ensure the text is displayed inline */
+  }
+  
+  .subscribe-button {
+   
+    background-color: #38943d; /* Change the color to your preference */
+    color: #000000;
+       
+  }
+  
+  .subscribe-button:hover {
+    background-color: #29a329; /* Change the background color on hover */
+  }
+  
+
+/* Add this CSS in your style.css or equivalent stylesheet */
+
+.product-card-wrapper {
+  position: relative;
+  
+}
+
+.a {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.promoted-badge {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+}
+
+
+/* Styles for larger screens */
+.button-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: "10px";
+}
+
+.button-container a {
+  text-decoration: none;
+}
+
+.buttons {
+  flex-direction: column;
+   
+}
+/* Styles for smaller screens */
+@media screen and (max-width: 768px) {
+  .button-container {
+    flex-direction: column;
+    margin-bottom: "10px";
+    
+  }
+
+  
+  
+}
+
+.max-w-2xl-c {
+  max-width: 54rem;
+}
+
+@media screen and (max-width: 768px) { /* Adjust the breakpoint as needed */
+  .product-card-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    
+  }
+  .product-card-wrapper a {
+    flex-basis: 50%; /* Display two items in a row */
+  }
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* Distribute space evenly between cards */
+  padding-bottom: 10px;
+}
+
+.card {
+  width: 49%; /* Adjust the width as per your design */  
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  background-color: transparent;
+  
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%; /* On mobile, display 1 card in a row */
+  }
+}
+
+
+.centered-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.App {
+  cursor: pointer;
+}
+
+.image-drop-zone {
+  border: 2px dashed #ccc;
+  padding: 1px;
+  text-align: center;
+  transition: border-color 0.3s;
+  border-radius: 10px;
+z-index: 10;
+}
+
+.image-drop-zone.dragging {
+  border-color: #007bff;
+}
+
+.image-drop-zone p {
+  margin: 0;
+}
+
+.image-drop-zone img {
+  max-width: 100%;
+}
+
+.p{
+  cursor: pointer;
+}
+
+.newsletter {
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+ 
+  justify-content: center;
+  align-items: center;
+}

@@ -130,9 +130,11 @@ export async function GET(req: Request) {
 export async function PUT(req: Request) {
   try {
    
-    const { isAccepted,isRejected, toolName, id } = await req.json();
+    const { isAccepted, isRejected, toolName, id } = await req.json();
 
-    
+    const session = await getServerSession(authOptions);
+
+    const user = session?.user || {};
 
     const task = await prismadb.tools.update({
       where: {
@@ -140,7 +142,10 @@ export async function PUT(req: Request) {
       },
       data: {
         isAccepted,
+        
         isRejected,
+        acceptedBy: user.name,
+        
       },
     });
 

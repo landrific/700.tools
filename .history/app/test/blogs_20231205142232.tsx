@@ -1,0 +1,54 @@
+
+import prismadb from '@/lib/prismadb';
+import Link from 'next/link';
+import { differenceInDays, parse } from 'date-fns';
+
+import styles from './CardLayout.module.css';
+
+import { Chip } from "@nextui-org/react";
+import formatDate from './formatDate';
+
+import HorizontalProductCard from './HorizontalProductCard';
+
+
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+
+const BlogsPage = async () => {
+  
+  
+  const posts = await prismadb.tools.findMany({
+    orderBy: {
+      createdAt: 'desc',
+    },
+    
+  });
+
+  
+
+  return (
+    <>
+    <div className='w-full'>
+      
+      <HorizontalProductCard
+        imageUrl="https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/3f8d7e9b-83d5-43c7-b24d-e7873c2df4c3.gif"
+        productName="Example Product"
+        price={19.99}
+      />
+
+<HorizontalProductCard
+        imageUrl="https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/3f8d7e9b-83d5-43c7-b24d-e7873c2df4c3.gif"
+        productName="Example Product"
+        price={19.99}
+      />
+
+    </div>
+
+    </>
+  );
+};
+
+export default BlogsPage;

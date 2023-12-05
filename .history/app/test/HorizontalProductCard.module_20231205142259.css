@@ -1,0 +1,34 @@
+/* HorizontalProductCard.module.css */
+
+.horizontalProductCard {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  width: 48%;
+  max-width: 48%; /* Adjust as needed */
+}
+
+.productImage {
+  width: 100px; /* Adjust as needed */
+  height: 100px; /* Adjust as needed */
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+
+.productDetails {
+  flex-grow: 1;
+}
+
+.productName {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.productPrice {
+  font-size: 1rem;
+  color: #555;
+}

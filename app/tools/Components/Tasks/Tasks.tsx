@@ -32,7 +32,7 @@ function reload() {
   <button style={{marginRight:'5px'}} className="btn-rounded" onClick={allTasks}>
     {refresh}
   </button>
-  <Link href="/tools/create"> <button className="btn-rounded" onClick={allTasks}>
+  <Link href="/create"> <button className="btn-rounded" onClick={allTasks}>
         {plus}
       </button></Link>
  
@@ -42,21 +42,20 @@ function reload() {
 
       <div className="grid tasks">
         {tasks.map((task) => (
-          
           <TaskItem
             key={task.id}
             toolName={task.toolName}
             slogan={task.slogan}
-            
+            imageURL={task.imageURL}
+            twitter={task.twitter}
+            description={task.description}
             createdAt={task.createdAt}
             isAccepted={task.isAccepted}
             isRejected={task.isRejected}
             id={task.id}
           />
-          
         ))}
-
-        <Link href="/tools/create" ><button style={{width: '100%'}} className="create-task">
+        <Link href="/create" ><button style={{width: '100%'}} className="create-task">
           {add}
           Add New Tool
         </button></Link>

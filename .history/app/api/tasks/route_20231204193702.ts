@@ -1,0 +1,154 @@
+
+
+import { NextResponse } from "next/server";
+import prismadb from "@/lib/prismadb";
+import { getServerSession } from 'next-auth'
+import { authOptions } from "@/lib/auth";
+export async function POST(req: Request) {
+  
+  
+  try {
+    
+    const session = await getServerSession(authOptions);
+
+    const user = session?.user || {};
+
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized", status: 401 });
+    }
+
+    const { toolName, slogan, imageURL, description, twitter, website, plans, } = await req.json();
+
+    if (!toolName) {
+      return NextResponse.json({
+        error: "Missing ToolName fields",
+        status: 400,
+      });
+    }
+
+    if (!plans ) {
+      return NextResponse.json({
+        error: "Missing Plans fields",
+        status: 400,
+      });
+    }
+
+    if (!website) {
+      return NextResponse.json({
+        error: "Missing Website fields",
+        status: 400,
+      });
+    }
+
+    if (!description) {
+      return NextResponse.json({
+        error: "Missing Description fields",
+        status: 400,
+      });
+    }
+    if (!imageURL) {
+      return NextResponse.json({
+        error: "Missing Logo",
+        status: 400,
+      });
+    }
+
+    if (toolName.length < 3) {
+      return NextResponse.json({
+        error: "Title must be at least 3 characters long",
+        status: 400,
+      });
+    }
+
+    
+if (user.email) {
+  const tasks = await prismadb.tools.findUnique({
+    where: { Owner: user?.email},
+  });
+ 
+  
+    if (tasks) {
+      await prismadb.tools.update({
+        where: { Owner: user?.email },
+        data: {
+          toolName,
+          slogan,
+          description,
+          imageURL,
+          Owner: user.email,
+          twitter,
+          plans,
+          website,
+          
+        
+        },
+      });
+      
+      
+    } else {
+      await prismadb.tools.create({
+        data: { toolName,
+          slogan,
+          description,
+          Owner: user.email,
+          twitter,
+          plans,
+          website,
+
+           },
+      });
+      
+    }
+  
+
+    return NextResponse.json(tasks);
+  }
+  } catch (error) {
+    console.log("ERROR CREATING TASK: ", error);
+    return NextResponse.json({ error: "Error creating task", status: 500 });
+  }
+
+}
+
+export async function GET(req: Request) {
+  try {
+    
+
+    const tasks = await prismadb.tools.findMany({
+      where: {
+        
+      },
+    });
+
+    return NextResponse.json(tasks);
+  } catch (error) {
+    console.log("ERROR GETTING TASKS: ", error);
+    return NextResponse.json({ error: "Error updating task", status: 500 });
+  }
+}
+
+export async function PUT(req: Request) {
+  try {
+   
+    const { isAccepted,isRejected, toolName, id } = await req.json();
+
+    
+
+    const task = await prismadb.tools.update({
+      where: {
+        toolName: toolName,
+      },
+      data: {
+        isAccepted,
+        isRejected,
+        acceptedBy: user.email,
+        
+      },
+    });
+
+    return NextResponse.json(task);
+  } catch (error) {
+    console.log("ERROR UPDATING TASK: ", error);
+    return NextResponse.json({ error: "Error deleting task", status: 500 });
+  }
+}

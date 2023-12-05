@@ -1,0 +1,45 @@
+
+import prismadb from '@/lib/prismadb';
+import Link from 'next/link';
+import { differenceInDays, parse } from 'date-fns';
+
+import styles from './CardLayout.module.css';
+
+import { Chip } from "@nextui-org/react";
+import formatDate from './formatDate';
+
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+
+const BlogsPage = async () => {
+  
+  
+  const posts = await prismadb.tools.findMany({
+    orderBy: {
+      createdAt: 'desc',
+    },
+    
+  });
+
+  
+
+  return (
+    <>
+    <div>
+      <h1>Your Page</h1>
+      <HorizontalProductCard
+        imageUrl="https://example.com/product-image.jpg"
+        productName="Example Product"
+        price={19.99}
+      />
+      {/* Add more product cards as needed */}
+    </div>
+
+    </>
+  );
+};
+
+export default BlogsPage;
