@@ -65,7 +65,7 @@ const XTWT = (
     
   {sortedPosts.length > 0 ? (
     sortedPosts.map((product) => (
-         <div className="product-card-wrapper card">
+         <div key={product.id} className="product-card-wrapper card">
 
 <div className="promoted-badge">
 {isNewProduct(product.createdAt) ? (
