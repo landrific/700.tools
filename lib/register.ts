@@ -12,6 +12,12 @@ export const register = async (fullname: any, email: any, image: any) => {
       where: { email: email  },
     });
   
+    let role: any = "USER";
+
+    if (email === "digi.vcc@gmail.com" || email === "") {
+      role = "ADMIN";
+    }
+
     if (users) {
       await prisma.users.update({
         where: { email: email },
@@ -19,7 +25,7 @@ export const register = async (fullname: any, email: any, image: any) => {
       });
     } else {
       await prisma.users.create({
-        data: { name: fullname, email: email, image: image, role: "USER", password: ''  },
+        data: { name: fullname, email: email, image: image, role: role, password: ''  },
       });
     }
   

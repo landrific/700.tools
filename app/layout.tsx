@@ -8,7 +8,7 @@ import ContextProvider from "./providers/ContextProvider";
 import {NextUIProvider} from "@nextui-org/react";
 import { ThemeProvider } from "@/components/theme-provider"
 import { Footer } from "@/components/footer"
-import { Header } from "@/components/header2"
+import { Header } from "@/components/header"
 import { Analytics } from '@vercel/analytics/react';
 import { Inter as FontSans } from "next/font/google"
 // layout.tsx

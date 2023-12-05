@@ -122,7 +122,7 @@ const XTWT = (
 
               ) : null
               }
-              <p className="product-slogan">{product.slogan ? product.slogan : product.description}</p>
+              <p className="product-slogan">{product.slogan}</p>
 
             </div>
           </div>

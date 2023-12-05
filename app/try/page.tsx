@@ -9,7 +9,7 @@ import { PrismaClient } from '@prisma/client';
 import { isAdm } from '@/lib/register'
 import Link from 'next/link'
 import { redirect } from 'next/navigation';
-import { Header } from '@/components/header2'
+import { Header } from '@/components/header'
 import App from '../../app/admins'
 
 import Image from 'next/image'

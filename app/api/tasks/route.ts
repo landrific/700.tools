@@ -91,6 +91,7 @@ if (user.email) {
           slogan,
           description,
           Owner: user.email,
+          imageURL,
           twitter,
           plans,
           website,

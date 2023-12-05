@@ -41,7 +41,9 @@ const BlogsPage1 = async () => {
 
   const spots_left = 3 - counts;
 
- 
+ if (spots_left <= 0) {
+
+ }
 
   return (
     <>
@@ -62,7 +64,9 @@ const BlogsPage1 = async () => {
         }
         
 
-        <span className="styled-text">Only {spots_left >= 0 ? spots_left : "0"} Spots Remaining</span>
+        <span className="styled-text">
+        {spots_left > 0 ? "Only "+spots_left+" Spots Remaining" : "0 Spots Remaining"}
+          </span>
         <br />
         Your Access to the Ultimate List of 700 Tools. <br />
         Hand-Selected and Human-Maintained. <p />
@@ -77,7 +81,11 @@ const BlogsPage1 = async () => {
 <div className="product-card-wrapper card">
    
 <Alert style={{paddingTop:'50px', paddingRight:'5px'}}>
-      <div className="space-x-2">
+
+<div className="space-x-2">
+  {spots_left > 0 ?  (
+  
+     
         <Link href="/create">
           <Button
             radius="full"
@@ -90,13 +98,12 @@ const BlogsPage1 = async () => {
           
         </Link>
 
-        <Newslett />
-
        
+  ) : ""} 
+
+  <Newslett />
 
 </div>
-
-
 </Alert>
   </div>
 
