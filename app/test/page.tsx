@@ -39,7 +39,7 @@ const BlogsPage1 = async () => {
     
   });
 
-  const spots_left = 3 - counts;
+  const spots_left = 700 - counts;
 
  if (spots_left <= 0) {
 
@@ -80,16 +80,16 @@ const BlogsPage1 = async () => {
   
 <div className="product-card-wrapper card">
    
-<Alert style={{paddingTop:'50px', paddingRight:'5px'}}>
+<Alert style={{paddingTop:'50px'}}>
 
-<div className="space-x-2">
+<div className="">
   {spots_left > 0 ?  (
   
      
-        <Link href="/create">
+        <Link key="create" href={'/create'}>
           <Button
             radius="full"
-            style={{ backgroundColor: '#2589c5', color: 'white' }}
+            style={{ width:'100%', backgroundColor: '#2589c5', color: 'white' }}
 
           >
             <PlusCircle /> Submit Tool

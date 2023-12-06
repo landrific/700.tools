@@ -68,7 +68,8 @@ const XTWT = (
     
   {sortedPosts.length > 0 ? (
     sortedPosts.map((product) => (
-         <div key={product.id} className="product-card-wrapper card">
+      <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolName}`}>
+         <div key={product.id} >
 
 <div className="promoted-badge">
 {isNewProduct(product.createdAt) ? (
@@ -129,6 +130,7 @@ const XTWT = (
 
 
          </div>
+         </Link>
          ))
          ) : (
   <div className="no-items-found">

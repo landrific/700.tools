@@ -92,12 +92,7 @@ export async function Menu() {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           
-          <Link href="/create" ><DropdownMenuItem>
-            <Plus className="w-4 h-4 mr-2" />
-            <span>New Tool</span>
-            
-           
-          </DropdownMenuItem></Link>
+         
           
           <DropdownMenuItem disabled>
             <Star  className="w-4 h-4 mr-2" />

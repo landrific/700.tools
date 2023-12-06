@@ -12,10 +12,7 @@ export default function Newslett() {
     <>
       <Button onPress={onOpen}
                   radius="full"
-
-                  
-                 
-
+                  style={{width:'100%'}}
                 >
                   <Mails />Subscribe
                 </Button>

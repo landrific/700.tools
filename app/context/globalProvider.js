@@ -5,12 +5,13 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 import { redirect } from "next/navigation";
-
+import { useRouter } from "next/navigation";
 export const GlobalContext = createContext();
 export const GlobalUpdateContext = createContext();
 
 export const GlobalProvider = ({ children }) => {
  
+const router = useRouter();
 
  
   const [selectedTheme, setSelectedTheme] = useState(0);
@@ -53,6 +54,7 @@ export const GlobalProvider = ({ children }) => {
     } catch (error) {
       console.log(error);
     }
+    router.refresh();
   };
 
   const deleteTask = async (id) => {
