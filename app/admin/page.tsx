@@ -6,5 +6,6 @@ export default function Home() {
   const { tasks } = useGlobalState();
   const { theme, allTasks, closeModal } = useGlobalState();
   
+  allTasks();
   return <Tasks title="All Tools" tasks={tasks} />;
 }
