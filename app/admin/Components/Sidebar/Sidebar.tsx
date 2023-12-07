@@ -52,7 +52,7 @@ function Sidebar({ all, accepted, pending, rejected }: Props) {
 
   useEffect(() => {
     fetchData();
-  }, [session]); // Trigger the effect when the session changes
+  }); // Trigger the effect when the session changes
 
  
     const router = useRouter();
