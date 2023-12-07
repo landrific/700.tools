@@ -4,7 +4,10 @@ import { LoginButton, LogoutButton } from '../../app/auth'
 import { User } from '../../app/user'
 import { register } from '@/lib/register'
 
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '@prisma/client'
+import { withAccelerate } from '@prisma/extension-accelerate'
+
+const prisma = new PrismaClient();
 
 import { isAdm } from '@/lib/register'
 import Link from 'next/link'
@@ -14,7 +17,7 @@ import App from '../../app/admins'
 
 import Image from 'next/image'
 import Home from '../page'
-const prisma = new PrismaClient();
+
 
 
 

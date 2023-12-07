@@ -4,10 +4,13 @@ import { authOptions } from "@/lib/auth";
 
 import { isAdm } from '@/lib/register';
 
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '@prisma/client'
+import { withAccelerate } from '@prisma/extension-accelerate'
+
+const prisma = new PrismaClient();
 
 import { redirect } from 'next/navigation';
-const prisma = new PrismaClient();
+
 
 
 export default async function App() {

@@ -1,16 +1,23 @@
 
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from '@prisma/client'
+import { withAccelerate } from '@prisma/extension-accelerate'
+
+const prisma = new PrismaClient();
+
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth";
 
 
-const prisma = new PrismaClient;
+
 
 export const register = async (fullname: any, email: any, image: any) => {
  
     const users = await prisma.users.findUnique({
-      where: { email: email  },
-    });
+      where: { 
+    email: email,
+  },
+    
+});
   
     let role: any = "USER";
 
@@ -20,7 +27,10 @@ export const register = async (fullname: any, email: any, image: any) => {
 
     if (users) {
       await prisma.users.update({
-        where: { email: email },
+        
+          where: { email: email },
+        
+       
         data: { name: fullname, email: email, image: image },
       });
     } else {
@@ -42,6 +52,7 @@ export const register = async (fullname: any, email: any, image: any) => {
     if (user.email) {
       const users = await prisma.users.findUnique({
         where: { email: user.email  },
+        
       });
 
       if (users) {

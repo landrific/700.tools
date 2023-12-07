@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link"
-import prismadb from '@/lib/prismadb';
+import { PrismaClient } from '@prisma/client'
+import { withAccelerate } from '@prisma/extension-accelerate'
+
+const prisma = new PrismaClient();
 
 import { Label } from "@/components/ui/label"
 import React, { useState, useEffect } from 'react';
