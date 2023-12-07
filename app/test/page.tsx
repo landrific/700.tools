@@ -46,9 +46,8 @@ const BlogsPage1 = async () => {
  }
 
   return (
-    <>
-    
-   <div style={{width:'100%'}}>
+
+   <div className="w-full">
 
 <div className="card-container">
  
@@ -83,7 +82,7 @@ const BlogsPage1 = async () => {
    
 <Alert style={{paddingTop:'50px'}}>
 
-<div className="">
+
   {spots_left > 0 ?  (
   
      
@@ -104,7 +103,7 @@ const BlogsPage1 = async () => {
 
   <Newslett />
 
-</div>
+
 </Alert>
   </div>
 
@@ -114,8 +113,7 @@ const BlogsPage1 = async () => {
     <BlogsPage />
 
     </div>
-    
-    </>
+   
     
   );
 };

@@ -81,6 +81,7 @@
     "react-quill": "^2.0.0",
     "react-slick": "^0.29.0",
     "readline-sync": "^1.4.10",
+    "sharp": "^0.33.0",
     "slick-carousel": "^1.8.1",
     "styled-components": "^6.1.1",
     "suneditor": "^2.45.1",
