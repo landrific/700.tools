@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import BlogsPage from "./blogs";
 
 import Image from "next/image";
@@ -47,6 +47,7 @@ const BlogsPage1 = async () => {
 
   return (
     <>
+    <Suspense>
    <div style={{width:'100%'}}>
 
 <div className="card-container">
@@ -113,6 +114,7 @@ const BlogsPage1 = async () => {
     <BlogsPage />
 
     </div>
+    </Suspense>
     </>
     
   );
