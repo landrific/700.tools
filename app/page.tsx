@@ -391,7 +391,7 @@ const selectedValue = React.useMemo(
 
 
                   <div className="products">
-                    <img
+                    <Image
                       src={product.image}
                       alt={product.name}
                       height={80}
@@ -428,7 +428,7 @@ const selectedValue = React.useMemo(
           ) : (
             <div className="no-items-found">
 
-              <img src="/nop.png" height={320} width={320} />
+              <Image src="/nop.png" alt="no-product" height={320} width={320} />
             </div>
           )}
 

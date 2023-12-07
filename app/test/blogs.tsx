@@ -9,7 +9,7 @@ import { Chip } from "@nextui-org/react";
 import formatDate from './formatDate';
 import "../style.css"
 import '../ProductCard.css';
-import HorizontalProductCard from './HorizontalProductCard';
+
 import { AppSub } from "./modal";
 
 
@@ -62,7 +62,7 @@ const XTWT = (
   return (
     <>
     <div className='w-full'>
-    <AppSub />
+    
 
     <div className="card-container">
     
@@ -134,7 +134,7 @@ const XTWT = (
          ) : (
   <div className="no-items-found">
 
-    <img src="/nop.png" height={320} width={320} />
+    <Image src="/nop.png" alt='no-product' height={320} width={320} />
   </div>
 )}
 

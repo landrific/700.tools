@@ -51,12 +51,12 @@ model Subscription {
     lemonSqueezyId Int       @unique
     orderId        Int       @unique
     name           String?
-    email          String?
-    status         String?
-    renewsAt       DateTime?
-    endsAt         DateTime?
-    trialEndsAt    DateTime?
-    resumesAt      DateTime?
+    email          String    @unique
     price          Int?
     plan           String?
+    status         String?
+    renewsAt       DateTime? @map("renewsAt")
+    resumesAt      DateTime?
+    createdAt      DateTime  @default(now()) @map("created_at")
+    updatedAt      DateTime  @updatedAt
 }
