@@ -7,7 +7,7 @@ import formatDate from "@/app/utils/formatDate";
 import {Card, CardHeader, CardBody, CardFooter, Avatar, Button} from "@nextui-org/react";
 import './style.css'
 import Link from "next/link";
-import data from "@/app/newsletter/data/data";
+
 import { usePathname, useRouter } from "next/navigation";
 import { Eye, XCircle, CheckCircle } from "lucide-react";
 
