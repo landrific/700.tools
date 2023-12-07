@@ -5,6 +5,8 @@ import Head
  from 'next/head'
 const inter = Inter({ subsets: ['latin'] })
 import { Analytics } from '@vercel/analytics/react';
+import Script from 'next/script';
+import { Suspense } from 'react';
 
 
 export const metadata = {
@@ -20,10 +22,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
+    <Suspense>
     <html lang="en">
       <head>
-      <script async src="https://analytics.eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></script>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap"></link>
+       
+      <Script async src="https://analytics.eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5" />
+      
       <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
 
       <title>{metadata.title}</title>
@@ -47,5 +51,6 @@ export default function RootLayout({
 
       
     </html>
+    </Suspense>
   )
 }
