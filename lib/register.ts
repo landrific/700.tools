@@ -1,6 +1,5 @@
 
 import { PrismaClient } from '@prisma/client'
-import { withAccelerate } from '@prisma/extension-accelerate'
 
 const prisma = new PrismaClient();
 
@@ -10,32 +9,34 @@ import { authOptions } from "@/lib/auth";
 
 
 
-export const register = async (fullname: any, email: any, image: any) => {
- 
+export const register = async () => {
+  const session = await getServerSession(authOptions);
+
+    const user = session?.user || {};
+
     const users = await prisma.users.findUnique({
       where: { 
-    email: email,
-  },
-    
-});
+    email: user.email+'',
+      },
+    });
   
     let role: any = "USER";
 
-    if (email === "digi.vcc@gmail.com" || email === "") {
+    if (user.email === "digi.vcc@gmail.com" || user.email === "") {
       role = "ADMIN";
     }
 
     if (users) {
       await prisma.users.update({
         
-          where: { email: email },
+          where: { email: user.email+'' },
         
        
-        data: { name: fullname, email: email, image: image },
+        data: { name: user.name, email: user.email+'', image: user.image },
       });
     } else {
       await prisma.users.create({
-        data: { name: fullname, email: email, image: image, role: role, password: ''  },
+        data: { name: user.name, email: user.email+'', image: user.image, role: role, password: ''  },
       });
     }
   

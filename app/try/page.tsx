@@ -63,7 +63,7 @@ export default async function ADMIN() {
   }
   
 
-  register(user.name, user.email, user.image);
+  register();
   
   
 

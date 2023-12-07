@@ -23,7 +23,7 @@ export async function Header() {
  
 
   if (user) {
-    register(user.name, user.email, user.image);
+    register();
   }
   
   return (
