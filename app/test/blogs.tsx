@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { differenceInDays, parse } from 'date-fns';
 
 import styles from './CardLayout.module.css';
-
+import Image from 'next/image';
 import { Chip } from "@nextui-org/react";
 import formatDate from './formatDate';
 import "../style.css"
@@ -99,7 +99,7 @@ const XTWT = (
                   </div>
 
             <div className="products">
-            <img
+            <Image
               src={product.imageURL+""}
               alt={product.toolName}
               height={80}
