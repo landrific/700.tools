@@ -47,7 +47,7 @@ const BlogsPage1 = async () => {
 
   return (
     <>
-    <Suspense>
+    
    <div style={{width:'100%'}}>
 
 <div className="card-container">
@@ -90,7 +90,7 @@ const BlogsPage1 = async () => {
         <Link key="create" href={'/create'}>
           <Button
             radius="full"
-            style={{ width:'100%', backgroundColor: '#2589c5', color: 'white' }}
+            style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}
 
           >
             <PlusCircle /> Submit Tool
@@ -114,7 +114,7 @@ const BlogsPage1 = async () => {
     <BlogsPage />
 
     </div>
-    </Suspense>
+    
     </>
     
   );
