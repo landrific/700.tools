@@ -35,7 +35,7 @@ const HomePage = () => {
 
   const buttonStyle = {
     marginTop: '20px',
-    padding: '10px',
+    padding: '30px',
     backgroundColor: 'blue',
     color: 'white',
     borderRadius: '5px',
