@@ -110,7 +110,7 @@ const cancel = {
           
         />
         
-          <Link href={"/" + plan_link}>
+          <Link href={plan_link}>
           <Button  style={{width:'100%'}} radius="full" >
         Subscribe & Pay
       </Button>
