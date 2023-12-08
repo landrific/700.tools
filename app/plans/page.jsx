@@ -29,13 +29,15 @@ const HomePage = () => {
     
     justifyContent: 'center',
     alignItems: 'center',
-    width:'100%'
+    width:'100%',
+    padding:'30px'
+
     
   };
 
   const buttonStyle = {
     marginTop: '20px',
-    padding: '30px',
+    padding: '10px',
     backgroundColor: 'blue',
     color: 'white',
     borderRadius: '5px',
