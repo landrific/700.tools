@@ -17,6 +17,7 @@ import { Providers } from './providers'
 import "./style.css"
 
 import { EdgeStoreProvider } from '@/lib/edgestore'
+import { Suspense } from 'react';
 
 
 export const fontSans = FontSans({
@@ -45,6 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
+    <Suspense>
     <html lang="en">
       <head>
       <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
@@ -90,5 +92,6 @@ export default function RootLayout({
         </ThemeProvider>
       </body>
     </html>
+    </Suspense>
   )
 }
