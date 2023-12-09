@@ -76,10 +76,10 @@ async function processEvent(event) {
               email: email,
             },
             data: {
-              email: email,
-              lemonSqueezyId: orderId,
-              renewsAt: renewsAt,
-              endsAt: endsAt,
+              email,
+                orderId,
+                renewsAt,
+                lemonSqueezyId,
             },
 
           })
@@ -144,7 +144,7 @@ export async function POST(request) {
 
   const event = await prisma.webhookEvent.create({
     data: {
-      eventName: data['attributes']['user_email'],
+      eventName: data['meta']['event_name'],
       body: data
     },
   })
