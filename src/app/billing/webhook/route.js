@@ -27,11 +27,11 @@ export async function POST(request) {
 
   const obj = request.body['data'];
 
-  const data1 = obj['attributes']
+  const data1 = obj['attributes'];
 
   const event = await prisma.webhookEvent.create({
     data: {
-      eventName: data['attributes']['user_email'],
+      eventName: data1['user_email'],
       body: data
     },
   })
@@ -41,6 +41,7 @@ export async function POST(request) {
 
   // TODO
   // processEvent(event)
+  processEvent(event);
   
   return new Response('Done')
 }
