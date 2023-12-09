@@ -44,7 +44,7 @@ async function processEvent(event) {
         createData.price = plan.price
 
         try {
-          // Create/update subscription
+          
           await prisma.subscription.upsert({
             where: {
               email: email,

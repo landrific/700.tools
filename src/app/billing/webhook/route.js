@@ -1,8 +1,9 @@
-/* /app/billing/webhook/route.js */
+import { PrismaClient } from '@prisma/client';
 
-import prisma from '@/src/lib/prisma'
 import LemonSqueezy from '@lemonsqueezy/lemonsqueezy.js'
 const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)
+
+const prisma = new PrismaClient();
 
 export async function POST(request) {
 
@@ -53,95 +54,36 @@ async function processEvent(event) {
     
       const obj = event.body['data']
   
-      if ( event.eventName.startsWith('subscription_payment_') ) {
-        // Save subscription invoices; obj is a "Subscription invoice"
-  
-        /* Not implemented */
-  
-      } else if ( event.eventName.startsWith('subscription_') ) {
-        // Save subscriptions; obj is a "Subscription"
-  
-        const data = obj['attributes']
-  
-        
-  
-       
-  
-          // Update the subscription
-  
-          const lemonSqueezyId = parseInt(obj['id'])
-  
-          // Get subscription's Price object
-          // We save the Price value to the subscription so we can display it in the UI
-          let priceData = await ls.getPrice({ id: data['first_subscription_item']['price_id'] })
-  
-          const updateData = {
-            orderId: data['order_id'],
-            name: data['user_name'],
-            email: data['user_email'],
-            status: data['status'],
-            renewsAt: data['renews_at'],
-            endsAt: data['ends_at'],
-            trialEndsAt: data['trial_ends_at'],
-            planId: plan['id'],
-            userId: customData['user_id'],
-            price: priceData['data']['attributes']['unit_price'],
-            subscriptionItemId: data['first_subscription_item']['id'],
-            // Save this for usage-based billing reporting; no need to if you use quantity-based billing
-            isUsageBased: data['first_subscription_item']['is_usage_based'],
-          }
-  
-          const createData = updateData
-          createData.lemonSqueezyId = lemonSqueezyId
-          createData.price = plan.price
-  
-          try {
-            // Create/update subscription
-            await prisma.subscription.upsert({
-              where: {
-                email: email
-              },
-              data: {
-                email,
-                orderId,
-                renewsAt,
-                lemonSqueezyId,
+     const user = await prisma.subscription.findUnique({
+      where: {
+        email: obj['attributes']['user_email'],
+      }
+     });
 
-              }
-            })
-          } catch (error) {
-            processingError = error
-            console.log(error)
-          }
-  
-        
-  
-      } else if ( event.eventName.startsWith('order_') ) {
-        // Save orders; obj is a "Order"
-  
-        /* Not implemented */
-  
-      } else if ( event.eventName.startsWith('license_') ) {
-        // Save license keys; obj is a "License key"
-  
-        /* Not implemented */
-  
-      }
-  
-      try {
-        // Mark event as processed
-        await prisma.webhookEvent.update({
-          where: {
-            id: event.id
-          },
-          data: {
-            processed: true,
-            processingError
-          }
-        })
-      } catch (error) {
-        console.log(error)
-      }
+     if (user) {
+      await prisma.subscription.update({
+        where: {
+          email: obj['attributes']['user_email'],
+        },
+
+        data:{
+          email: 'updt',
+
+        }
+      })
+     } else {
+
+      await prisma.subscription.create({
+       
+        data:{
+          email: 'test',
+          lemonSqueezyId: 'id',
+          orderId: 'ord',
+
+
+        }
+      })
+     }
   
     }
   
