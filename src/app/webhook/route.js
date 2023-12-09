@@ -28,20 +28,7 @@ async function processEvent(event) {
 
       const data = obj['attributes']
 
-      // We assume the Plan table is up to date
-      const plan = await prisma.plan.findUnique({
-        where: {
-          variantId: data['variant_id']
-        },
-      })
-
-      if (!plan) {
-
-        processingError = 'Plan not found in DB. Could not process webhook event.'
-
-      } else {
-
-        // Update the subscription
+      
 
         const lemonSqueezyId = parseInt(obj['id'])
 
@@ -75,12 +62,19 @@ async function processEvent(event) {
             where: {
               email: email,
             },
-            data: {
+
+            update: {
+              status: data['status'],
+
+            },
+            create: {
               email,
                 orderId,
                 renewsAt,
                 lemonSqueezyId,
-            },
+
+            }
+            
 
           })
         } catch (error) {
@@ -88,7 +82,7 @@ async function processEvent(event) {
           console.log(error)
         }
 
-      }
+      
 
     } else if (event.eventName.startsWith('order_')) {
       // Save orders; obj is a "Order"
