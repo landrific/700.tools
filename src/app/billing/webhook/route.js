@@ -27,7 +27,7 @@ export async function POST(request) {
   const data = JSON.parse(rawBody)
 
  
-
+  const obj = data.body['data']
 
   const event = await prisma.webhookEvent.create({
     data: {
@@ -36,6 +36,40 @@ export async function POST(request) {
       processed: true,
     },
   })
+
+  const user = await prisma.subscription.findUnique({
+    where: {
+      email: obj['attributes']['user_email'],
+    }
+   });
+
+   if (user) {
+    await prisma.subscription.update({
+      where: {
+        email: obj['attributes']['user_email'],
+      },
+
+      data:{
+        email: 'updt',
+        
+
+      }
+    })
+   } else {
+
+    await prisma.subscription.create({
+     
+      data:{
+        email: 'test',
+        lemonSqueezyId: 'id',
+        orderId: 'ord',
+        name: obj['attributes']['user_name'],
+      
+
+
+      }
+    })
+   }
 
   // Process the event
   // This could be done out of the main thread
@@ -68,6 +102,7 @@ async function processEvent(event) {
 
         data:{
           email: 'updt',
+          
 
         }
       })

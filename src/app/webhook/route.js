@@ -1,8 +1,9 @@
-import prisma from '@/src/lib/prisma'
+import { PrismaClient } from '@prisma/client'
 import LemonSqueezy from '@lemonsqueezy/lemonsqueezy.js'
 
 const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)
 
+const prisma = new PrismaClient();
 
 async function processEvent(event) {
 
