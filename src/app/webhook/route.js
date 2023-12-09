@@ -12,14 +12,7 @@ async function processEvent(event) {
 
     const obj = event.body['data']
 
-    if (event.eventName.startsWith('subscription_payment_')) {
-      // Save subscription invoices; obj is a "Subscription invoice"
-
-      /* Not implemented */
-
-    } else if (event.eventName.startsWith('subscription_')) {
-      // Save subscriptions; obj is a "Subscription"
-
+ 
       const data = obj['attributes']
 
       
@@ -62,10 +55,19 @@ async function processEvent(event) {
 
             },
             create: {
-              email: event.email,
-                orderId,
-                renewsAt,
-                lemonSqueezyId,
+              orderId: data['order_id'],
+          name: data['user_name'],
+          email: data['user_email'],
+          status: data['status'],
+          renewsAt: data['renews_at'],
+          endsAt: data['ends_at'],
+          trialEndsAt: data['trial_ends_at'],
+          planId: plan['id'],
+          userId: customData['user_id'],
+          price: priceData['data']['attributes']['unit_price'],
+          subscriptionItemId: data['first_subscription_item']['id'],
+          // Save this for usage-based billing reporting; no need to if you use quantity-based billing
+          isUsageBased: data['first_subscription_item']['is_usage_based'],
 
             }
             
@@ -78,17 +80,6 @@ async function processEvent(event) {
 
       
 
-    } else if (event.eventName.startsWith('order_')) {
-      // Save orders; obj is a "Order"
-
-      /* Not implemented */
-
-    } else if (event.eventName.startsWith('license_')) {
-      // Save license keys; obj is a "License key"
-
-      /* Not implemented */
-
-    }
 
     try {
       // Mark event as processed
