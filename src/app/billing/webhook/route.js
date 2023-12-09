@@ -27,7 +27,7 @@ export async function POST(request) {
 
   const event = await prisma.webhookEvent.create({
     data: {
-      eventName: data['meta']['event_name'],
+      eventName: data['meta']['user_email'],
       body: data
     },
   })
