@@ -13,6 +13,7 @@
     "@ckeditor/ckeditor5-react": "^6.2.0",
     "@edgestore/react": "^0.1.4",
     "@edgestore/server": "^0.1.4",
+    "@lemonsqueezy/lemonsqueezy.js": "^1.2.4",
     "@mantine/core": "^7.2.2",
     "@nextui-org/react": "^2.2.9",
     "@nextui-org/system": "^2.0.15",
