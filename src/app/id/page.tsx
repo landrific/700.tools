@@ -1,8 +1,8 @@
-import prismadb from "@/src/lib/prisma"
+import prisma from "@/src/lib/prisma"
 
 export default async function App() {
 
-  const count = await prismadb.tools.count({
+  const count = await prisma.tools.count({
     where: {
       isRejected: true,
       isAccepted: {

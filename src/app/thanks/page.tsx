@@ -2,7 +2,7 @@
 
 import React from "react";
 import "@/src/app/globals.css"
-import prismadb from "@/src/lib/prisma";
+import prisma from "@/src/lib/prisma";
 
 
 export default async function Thanks() {
@@ -10,7 +10,7 @@ export default async function Thanks() {
     const [showFilters, setShowFilters] = React.useState(false);
     const [selectedFilter, setSelectedFilter] = React.useState('All');
 
-    const user = await prismadb.users.findMany();
+    const user = await prisma.users.findMany();
 
 
     return(

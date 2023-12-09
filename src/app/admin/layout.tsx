@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 
-import prismadb from "@/src/lib/prisma";
+import prisma from "@/src/lib/prisma";
 import "./globals.css";
 import Sidebar from "./Components/Sidebar/Sidebar";
 import GlobalStyleProvider from "./providers/GlobalStyleProvider";
@@ -57,8 +57,8 @@ export default async function RootLayout({
 }
 
 
-const Allcounts = await prismadb.tools.count();
-const accep = await prismadb.tools.count({
+const Allcounts = await prisma.tools.count();
+const accep = await prisma.tools.count({
   where: {
     isAccepted: true,
     isRejected: {
@@ -67,14 +67,14 @@ const accep = await prismadb.tools.count({
   },
 });
 
-const pend = await prismadb.tools.count({
+const pend = await prisma.tools.count({
   where: {
     isAccepted: false,
     isRejected: false,
   },
 });
 
-const rejec = await prismadb.tools.count({
+const rejec = await prisma.tools.count({
   where: {
     isRejected: true,
     isAccepted: {

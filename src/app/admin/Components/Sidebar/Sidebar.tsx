@@ -17,7 +17,7 @@ import { authOptions } from "@/src/lib/auth";
 import { useEffect, useState } from "react";
 
 import { Menu } from "@/src/components/Account";
-import prismadb from "@/src/lib/prisma";
+import prisma from "@/src/lib/prisma";
 
 
 interface Props {

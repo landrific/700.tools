@@ -3,7 +3,7 @@ import BlogsPage from "./blogs";
 
 import Image from "next/image";
 import Link from "next/link"
-import prismadb from '@/src/lib/prisma';
+import prisma from '@/src/lib/prisma';
 
 import {
   Alert,
@@ -32,7 +32,7 @@ const BlogsPage1 = async () => {
  
 
 
-  const counts = await prismadb.tools.count({
+  const counts = await prisma.tools.count({
     where: {
       isAccepted: true,
     }

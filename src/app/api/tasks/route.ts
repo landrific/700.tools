@@ -1,7 +1,7 @@
 
 
 import { NextResponse } from "next/server";
-import prismadb from "@/src/lib/prisma";
+import prisma from "@/src/lib/prisma";
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 export async function POST(req: Request) {
@@ -62,13 +62,13 @@ export async function POST(req: Request) {
 
     
 if (user.email) {
-  const tasks = await prismadb.tools.findUnique({
+  const tasks = await prisma.tools.findUnique({
     where: { Owner: user?.email},
   });
  
   
     if (tasks) {
-      await prismadb.tools.update({
+      await prisma.tools.update({
         where: { Owner: user?.email },
         data: {
           toolName,
@@ -86,7 +86,7 @@ if (user.email) {
       
       
     } else {
-      await prismadb.tools.create({
+      await prisma.tools.create({
         data: { toolName,
           slogan,
           description,
@@ -115,7 +115,7 @@ export async function GET(req: Request) {
   try {
     
 
-    const tasks = await prismadb.tools.findMany({
+    const tasks = await prisma.tools.findMany({
       where: {
         
       },
@@ -137,7 +137,7 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    const task = await prismadb.tools.update({
+    const task = await prisma.tools.update({
       where: {
         toolName: toolName,
       },

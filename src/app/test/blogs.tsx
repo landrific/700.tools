@@ -1,5 +1,5 @@
 
-import prismadb from '@/src/lib/prisma';
+import prisma from '@/src/lib/prisma';
 import Link from 'next/link';
 import { differenceInDays, parse } from 'date-fns';
 
@@ -22,7 +22,7 @@ import {
 const BlogsPage = async () => {
   
   
-  const posts = await prismadb.tools.findMany({
+  const posts = await prisma.tools.findMany({
     where: {
       isAccepted: true,
     }
