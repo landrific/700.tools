@@ -25,13 +25,9 @@ export async function POST(request) {
 
   const data = JSON.parse(rawBody)
 
-  const obj = request.body['data'];
-
-  const data1 = obj['attributes'];
-
   const event = await prisma.webhookEvent.create({
     data: {
-      eventName: data['data']['attributes']['user_email'],
+      eventName: data['meta']['event_name'],
       body: data
     },
   })
@@ -40,9 +36,8 @@ export async function POST(request) {
   // This could be done out of the main thread
 
   // TODO
-  // processEvent(event)
-  processEvent(event);
-
+  processEvent(event)
+  
   return new Response('Done')
 }
 

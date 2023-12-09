@@ -73,10 +73,15 @@ async function processEvent(event) {
           // Create/update subscription
           await prisma.subscription.upsert({
             where: {
-              lemonSqueezyId: lemonSqueezyId
+              email: email,
             },
-            update: updateData,
-            create: createData,
+            data: {
+              email: email,
+              lemonSqueezyId: orderId,
+              renewsAt: renewsAt,
+              endsAt: endsAt,
+            },
+
           })
         } catch (error) {
           processingError = error
