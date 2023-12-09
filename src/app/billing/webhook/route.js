@@ -25,14 +25,14 @@ export async function POST(request) {
 
   const data = JSON.parse(rawBody)
 
-  const obj = request.body['data'];
-  const data1 = obj['attributes'];
+ 
 
 
   const event = await prisma.webhookEvent.create({
     data: {
-      eventName: data1['user_email'],
-      body: data
+      eventName: data['meta']['event_name'],
+      body: data,
+      processed: true,
     },
   })
 
@@ -50,14 +50,7 @@ async function processEvent(event) {
 
     let processingError = ''
   
-    const customData = event.body['meta']['custom_data'] || null
-  
-    if (!customData || !customData['user_id']) {
-  
-      processingError = 'No user ID, can\'t process'
-  
-    } else {
-  
+    
       const obj = event.body['data']
   
       if ( event.eventName.startsWith('subscription_payment_') ) {
@@ -160,4 +153,4 @@ async function processEvent(event) {
       }
   
     }
-  }
+  
