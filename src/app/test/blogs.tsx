@@ -99,8 +99,8 @@ const XTWT = (
                   </div>
 
             <div className="products">
-            <Image
-              src={product.imageURL+""}
+            <img
+              src={product.imageURL}
               alt={product.toolName}
               height={80}
               width={80}
