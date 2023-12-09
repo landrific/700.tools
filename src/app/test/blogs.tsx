@@ -1,5 +1,5 @@
 
-import prismadb from '@/lib/prisma';
+import prismadb from '@/src/lib/prisma';
 import Link from 'next/link';
 import { differenceInDays, parse } from 'date-fns';
 
@@ -17,7 +17,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/components/ui/alert"
+} from "@/src/components/ui/alert"
 
 const BlogsPage = async () => {
   

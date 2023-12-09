@@ -1,7 +1,7 @@
 /* /app/api/checkouts/route.js */
 
 import { NextResponse } from 'next/server'
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 import LemonSqueezy from '@lemonsqueezy/lemonsqueezy.js'
 
 const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)

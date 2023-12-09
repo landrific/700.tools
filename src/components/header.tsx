@@ -5,12 +5,12 @@ import Image from "next/image";
 import { ThemeSwitcher } from "./theme-switcher"
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 import { Menu } from "./Account"
 import { LoginButton, SignupButton } from "@/src/app/auth";
 import { LogoutButton } from "@/src/app/auth";
 import { signIn, signOut } from 'next-auth/react'
-import { register } from "@/lib/register";
+import { register } from "@/src/lib/register";
 import {Badge, Avatar} from "@nextui-org/react";
 
 import {Card, CardBody} from "@nextui-org/react";

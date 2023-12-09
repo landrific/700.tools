@@ -25,7 +25,7 @@ import Link from "next/link"
 
 import { PhoneIcon, AddIcon, WarningIcon, ChatIcon } from '@chakra-ui/icons'
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/src/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,15 +39,15 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/src/components/ui/dropdown-menu"
 
 import {
   
   AvatarFallback,
   AvatarImage,
-} from "@/components/ui/avatar"
+} from "@/src/components/ui/avatar"
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 import {Badge, Avatar} from "@nextui-org/react";
 import { LogoutButton } from "@/src/app/auth"
 

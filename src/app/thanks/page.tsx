@@ -2,7 +2,7 @@
 
 import React from "react";
 import "@/src/app/globals.css"
-import prismadb from "@/lib/prisma";
+import prismadb from "@/src/lib/prisma";
 
 
 export default async function Thanks() {

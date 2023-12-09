@@ -6,16 +6,16 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient();
 
-import { Label } from "@/components/ui/label"
+import { Label } from "@/src/components/ui/label"
 import React, { useState, useEffect } from 'react';
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/components/ui/alert"
+} from "@/src/components/ui/alert"
 
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/src/components/ui/badge"
 
 import { EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
 
@@ -33,7 +33,7 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDi
 import {Select, SelectItem} from "@nextui-org/react";
 
 
-import { SignUpFormReact } from "@/components/newsletter";
+import { SignUpFormReact } from "@/src/components/newsletter";
 
 import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem} from "@nextui-org/react";
 

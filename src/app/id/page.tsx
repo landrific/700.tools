@@ -1,4 +1,4 @@
-import prismadb from "@/lib/prisma"
+import prismadb from "@/src/lib/prisma"
 
 export default async function App() {
 

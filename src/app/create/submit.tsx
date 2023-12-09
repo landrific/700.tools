@@ -9,7 +9,7 @@ import Link from "next/link";
 
 import { PlusCircle, XCircle } from "lucide-react";
 
-import RichTextEditor from '@/components/RichTextEditor';
+import RichTextEditor from '@/src/components/RichTextEditor';
 
 
 import './styles.css'
@@ -23,15 +23,15 @@ import {Switch} from "@nextui-org/react";
 
 
 import {Button, Input} from "@nextui-org/react";
-import { SingleImageDropzone } from "@/components/single-image-dropzone";
-import { useEdgeStore } from "@/lib/edgestore";
+import { SingleImageDropzone } from "@/src/components/single-image-dropzone";
+import { useEdgeStore } from "@/src/lib/edgestore";
 
 import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/react";
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { useRouter } from 'next/navigation'
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 import {CircularProgress} from "@nextui-org/react";
 
 interface Plan {

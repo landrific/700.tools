@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react'
-import PlanButton from '@/components/plan-button'
+import PlanButton from '@/src/components/plan-button'
 
 function createMarkup(html) {
   return {__html: html}

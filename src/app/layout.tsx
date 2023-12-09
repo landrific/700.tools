@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { cn } from "@/lib/utils"
+import { cn } from "@/src/lib/utils"
 
 import GlobalStyleProvider from "./providers/GlobalStyleProvider";
 import ContextProvider from "./providers/ContextProvider";
 import {NextUIProvider} from "@nextui-org/react";
-import { ThemeProvider } from "@/components/theme-provider"
-import { Footer } from "@/components/footer"
-import { Header } from "@/components/header"
+import { ThemeProvider } from "@/src/components/theme-provider"
+import { Footer } from "@/src/components/footer"
+import { Header } from "@/src/components/header"
 import { Analytics } from '@vercel/analytics/react';
 import { Inter as FontSans } from "next/font/google"
 // layout.tsx
@@ -16,7 +16,7 @@ import { Providers } from './providers'
 
 import "./style.css"
 
-import { EdgeStoreProvider } from '@/lib/edgestore'
+import { EdgeStoreProvider } from '@/src/lib/edgestore'
 import { Suspense } from 'react';
 
 

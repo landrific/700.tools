@@ -3,13 +3,13 @@ import BlogsPage from "./blogs";
 
 import Image from "next/image";
 import Link from "next/link"
-import prismadb from '@/lib/prisma';
+import prismadb from '@/src/lib/prisma';
 
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/components/ui/alert"
+} from "@/src/components/ui/alert"
 
 
 
@@ -22,7 +22,7 @@ import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDis
 
 
 
-import { SignUpFormReact } from "@/components/newsletter";
+import { SignUpFormReact } from "@/src/components/newsletter";
 import Newslett from "./subscribe";
 import { PlusCircle } from "lucide-react";
 

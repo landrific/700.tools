@@ -1,6 +1,6 @@
 /* /app/billing/webhook/route.js */
 
-import prismadb from '@/lib/prismadb'
+import prismadb from '@/src/lib/prismadb'
 import LemonSqueezy from '@lemonsqueezy/lemonsqueezy.js'
 const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)
 

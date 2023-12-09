@@ -38,7 +38,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/components/ui/alert"
+} from "@/src/components/ui/alert"
 import { RocketIcon, EnvelopeClosedIcon, EnvelopeOpenIcon } from "@radix-ui/react-icons"
 
 const domain = "app.loops.so"

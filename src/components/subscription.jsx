@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Plans from '@/components/plan'
+import Plans from '@/src/components/plan'
 
 // Main component
 export const SubscriptionComponent = ({ sub, plans }) => {

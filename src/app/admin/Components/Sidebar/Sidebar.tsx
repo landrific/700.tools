@@ -13,11 +13,11 @@ import { usePathname, useRouter } from "next/navigation";
 import Button from "../Button/Button";
 import { arrowLeft, bars, logout } from "@/src/app/utils/Icons";
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 import { useEffect, useState } from "react";
 
-import { Menu } from "@/components/Account";
-import prismadb from "@/lib/prisma";
+import { Menu } from "@/src/components/Account";
+import prismadb from "@/src/lib/prisma";
 
 
 interface Props {

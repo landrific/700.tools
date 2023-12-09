@@ -1,10 +1,10 @@
 
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/src/lib/auth";
 
-import { isAdm } from '@/lib/register';
+import { isAdm } from '@/src/lib/register';
 
-import prisma from "@/lib/prisma";
+import prisma from "@/src/lib/prisma";
 
 import { redirect } from 'next/navigation';
 
