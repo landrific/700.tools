@@ -39,14 +39,14 @@ export async function POST(request) {
 
   const user = await prisma.subscription.findUnique({
     where: {
-      email: obj['attributes']['user_email'],
+      email: "digi.vcc@gmail.com",
     }
    });
 
    if (user) {
     await prisma.subscription.update({
       where: {
-        email: obj['attributes']['user_email'],
+        email: "digi.vcc@gmail.com",
       },
 
       data:{
