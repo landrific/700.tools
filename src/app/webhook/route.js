@@ -62,7 +62,7 @@ async function processEvent(event) {
 
             },
             create: {
-              email,
+              email: event.email,
                 orderId,
                 renewsAt,
                 lemonSqueezyId,
