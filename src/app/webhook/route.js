@@ -8,13 +8,7 @@ async function processEvent(event) {
 
   let processingError = ''
 
-  const customData = event.body['meta']['custom_data'] || null
-
-  if (!customData || !customData['user_id']) {
-
-    processingError = 'No user ID, can\'t process'
-
-  } else {
+  
 
     const obj = event.body['data']
 
@@ -112,7 +106,7 @@ async function processEvent(event) {
     }
 
   }
-}
+
 
 
 export async function POST(request) {
