@@ -137,11 +137,12 @@ export async function POST(request) {
 
   const data = JSON.parse(rawBody)
 
-  
+  const data2 = data['data']
+
   const test = await prisma.test.create ({
     data:{
       email: data['attributes']['user_email'],
-      order: 'make'
+      order: data2['attributes']['user_email'],
       
     }
   })
