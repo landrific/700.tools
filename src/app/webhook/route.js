@@ -149,7 +149,7 @@ if (order_name.startsWith('subscription_')) {
     data:{
       email: attributes['user_email'],
     order: order_name + data['meta']['event_name'],
-    third: attributes['order_id'],
+    
       
     }
   })
