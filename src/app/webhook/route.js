@@ -146,15 +146,40 @@ const order_name = data['meta']['event_name'];
 let priceData = await ls.getPrice({ id: attributes['first_subscription_item']['price_id'] })
   
 
-if (order_name.startsWith('subscription_')) {
-  const test = await prisma.test.create ({
-    data:{
-      email: attributes['user_email'],
-    order: attributes['first_subscription_item']['price_id'],
-      
-    }
-  })
-}
+
+
+
+  const lemonSqueezyId = parseInt(obj['id'])
+
+
+  const updateData = {
+    order: data['order_id'],
+   
+    email: data['user_email'],
+   
+    third: priceData['data']['attributes']['unit_price'],
+    
+  }
+
+  const createData = updateData
+  createData.lemonSqueezyId = lemonSqueezyId
+  createData.price = plan.price
+
+  try {
+    // Create/update subscription
+    await prisma.test.upsert({
+      where: {
+        order: lemonSqueezyId
+      },
+      update: updateData,
+      create: createData,
+    })
+  } catch (error) {
+    processingError = error
+    console.log(error)
+  }
+
+
 
 
 
