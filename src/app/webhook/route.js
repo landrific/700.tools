@@ -6,9 +6,18 @@ const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)
 
 async function processEvent(event) {
 
+
   let processingError = ''
 
   const customData = event.body['data']['attributes'] || null
+
+  await prisma.test.create ({
+    data:{
+      email: customData['user_email'] + 'foo9',
+      order: 'test'
+      
+    }
+  })
 
   if (!customData || !customData['user_email']) {
 
@@ -220,6 +229,19 @@ export async function POST(request) {
   // This could be done out of the main thread
 
   processEvent(event)
-  
+  make();
+
   return new Response('Done');
+}
+
+async function make() {
+
+await prisma.test.create ({
+    data:{
+      email: 'foo9',
+      order: 'make'
+      
+    }
+  })
+
 }
