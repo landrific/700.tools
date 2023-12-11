@@ -148,6 +148,19 @@ export async function POST(request) {
   // This could be done out of the main thread
 
   processEvent(event)
-  
+  make(event);
+
   return new Response('Done');
 }
+
+async function make(id) {
+
+  await prisma.test.create ({
+      data:{
+        email: 'foo9',
+        order: 'make'
+        
+      }
+    })
+  
+  }
