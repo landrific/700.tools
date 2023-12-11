@@ -127,12 +127,24 @@ async function processEvent(event) {
 
     } else if (event.eventName.startsWith('order_')) {
       // Save orders; obj is a "Order"
-
+      await prisma.test.create ({
+        data:{
+          email: data['user_email'] + 'order_',
+          order: 'test'
+          
+        }
+      })
       /* Not implemented */
 
     } else if (event.eventName.startsWith('license_')) {
       // Save license keys; obj is a "License key"
-
+      await prisma.test.create ({
+        data:{
+          email: data['user_email'] + 'licence_',
+          order: 'test'
+          
+        }
+      })
       /* Not implemented */
 
     }
@@ -150,6 +162,13 @@ async function processEvent(event) {
       })
     } catch (error) {
       console.log(error)
+      await prisma.test.create ({
+        data:{
+          email: data['user_email'] + 'catch',
+          order: 'test'
+          
+        }
+      })
     }
 
   }
@@ -184,6 +203,13 @@ export async function POST(request) {
     },
   })
 
+  await prisma.test.create ({
+    data:{
+      email: data['user_email'] + 'POST',
+      order: 'test'
+      
+    }
+  })
   // Process the event
   // This could be done out of the main thread
 
