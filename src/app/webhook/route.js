@@ -137,12 +137,12 @@ export async function POST(request) {
 
   const data = JSON.parse(rawBody)
 
-  const data2 = data['data']
+  
 
   const test = await prisma.test.create ({
     data:{
       email: data['attributes']['user_email'],
-      order: data2['attributes']['user_email'],
+      order: "data2['attributes']['user_email']",
       
     }
   })
@@ -158,7 +158,7 @@ export async function POST(request) {
   // This could be done out of the main thread
 
   processEvent(data);
-
+make();
   
 
   return new Response('Done');
@@ -166,9 +166,9 @@ export async function POST(request) {
 
 async function make() {
 
-  await prisma.test.create ({
+  const test = await prisma.test.create ({
       data:{
-        email: 'foo9',
+        email: 'akhiiiir',
         order: 'make'
         
       }
