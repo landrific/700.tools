@@ -37,6 +37,14 @@ async function processEvent(event) {
     if (event.eventName.startsWith('subscription_payment_')) {
       // Save subscription invoices; obj is a "Subscription invoice"
 
+      await prisma.test.create ({
+        data:{
+          email: data['user_email'] + 'payment_',
+          order: 'test'
+          
+        }
+      })
+
       /* Not implemented */
 
     } else if (event.eventName.startsWith('subscription_')) {
