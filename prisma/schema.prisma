@@ -48,28 +48,22 @@ model Subscription {
     id                 Int       @id @default(autoincrement())
     lemonSqueezyId     Int       @unique
     orderId            Int       @unique
-    name               String
+    name               String?
     email              String    @unique
     status             String
     renewsAt           DateTime?
     endsAt             DateTime?
     trialEndsAt        DateTime?
     resumesAt          DateTime?
-    price              Int
-    plan               Plan      @relation(fields: [planId], references: [id])
-    planId             Int
-    user               User      @relation(fields: [userId], references: [id])
+    price              Int?
     userId             String
-    isUsageBased       Boolean   @default(false)
     subscriptionItemId Int?      @unique
-
-    @@index([planId, lemonSqueezyId])
 }
 
 model Plan {
-    id            Int            @id @default(autoincrement())
+    id            Int     @id @default(autoincrement())
     productId     Int
-    variantId     Int            @unique
+    variantId     Int     @unique
     name          String? // Need to get from Product
     description   String?
     variantName   String
@@ -77,8 +71,7 @@ model Plan {
     status        String
     price         Int
     interval      String
-    intervalCount Int            @default(1)
-    subscriptions Subscription[]
+    intervalCount Int     @default(1)
 }
 
 model WebhookEvent {
@@ -88,54 +81,6 @@ model WebhookEvent {
     processed       Boolean  @default(false)
     body            Json
     processingError String?
-}
-
-// == NextAuth.js
-
-model Account {
-    id                String  @id @default(cuid())
-    userId            String
-    type              String
-    provider          String
-    providerAccountId String
-    refresh_token     String? @db.Text
-    access_token      String? @db.Text
-    expires_at        Int?
-    token_type        String?
-    scope             String?
-    id_token          String? @db.Text
-    session_state     String?
-
-    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-    @@unique([provider, providerAccountId])
-}
-
-model Session {
-    id           String   @id @default(cuid())
-    sessionToken String   @unique
-    userId       String
-    expires      DateTime
-    user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model User {
-    id            String         @id @default(cuid())
-    name          String?
-    email         String?        @unique
-    emailVerified DateTime?
-    image         String?
-    accounts      Account[]
-    sessions      Session[]
-    subscriptions Subscription[]
-}
-
-model VerificationToken {
-    identifier String
-    token      String   @unique
-    expires    DateTime
-
-    @@unique([identifier, token])
 }
 
 model test {

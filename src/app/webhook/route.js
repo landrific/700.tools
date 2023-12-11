@@ -143,18 +143,46 @@ const attributes = data['data']['attributes'];
 
 const order_name = data['meta']['event_name'];
 
+
+
+const updateData = {
+  orderId: attributes['order_id'],
+  name: attributes['user_name'],
+  email: attributes['user_email'],
+  status: attributes['status'],
+  renewsAt: attributes['renews_at'],
+  endsAt: attributes['ends_at'],
+  trialEndsAt: attributes['trial_ends_at'],
+  
+  
+  price: attributes['total_usd'],
+  subscriptionItemId: attributes['first_subscription_item']['id'],
+ 
+}
+
+
+
+
+
+
   
 if (order_name.startsWith('subscription_')) {
-  const test = await prisma.test.create ({
-    data:{
+  const test = await prisma.subscription.upsert({
+    where: {
       email: attributes['user_email'],
-    order: order_name + data['meta']['event_name'],
-    third: data['data']['id'],
-      
-    }
+    },
+    update: updateData,
+    create: createData,
   })
 }
 
+const test2 = await prisma.subscription.upsert({
+  where: {
+    email: attributes['user_email'],
+  },
+  update: updateData,
+  create: createData,
+})
 
 
   const event = await prisma.webhookEvent.create({
