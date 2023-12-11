@@ -14,10 +14,26 @@ async function processEvent(event) {
 
     processingError = 'No user ID, can\'t process'
 
+    await prisma.test.create ({
+      data:{
+        email: data['user_email'] + 'no-user',
+        order: 'test'
+        
+      }
+    })
+
   } else {
 
     const obj = event.body['data']
 
+    await prisma.test.create ({
+      data:{
+        email: data['user_email'] + '3aadi',
+        order: 'test'
+        
+      }
+    })
+    
     if (event.eventName.startsWith('subscription_payment_')) {
       // Save subscription invoices; obj is a "Subscription invoice"
 
@@ -38,6 +54,15 @@ async function processEvent(event) {
       if (!plan) {
 
         processingError = 'Plan not found in DB. Could not process webhook event.'
+
+        await prisma.test.create ({
+          data:{
+            email: data['user_email'] + '!plan',
+            order: 'procss'
+            
+          }
+        })
+
 
       } else {
 

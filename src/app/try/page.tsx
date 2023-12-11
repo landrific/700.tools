@@ -10,21 +10,27 @@ export default async function ADMIN() {
 
  
  
-    const renewalUsers = await prisma.subscription.findUnique({
-      where: {
-        email: user.email || '',
-        
-      },
-    });
+  const plan = await prisma.plan.findUnique({
+    where: {
+      variantId: 123830,
+    },
+  })
   
+  let found = "eudch";
+
+  if (!plan) {
+    found = "yes"
+  } else {
+    found = 'no'
+  }
  
   return (
     <main>
       <h2>Server Session</h2>
 
+{found} /
+      {plan?.variantId ? "yes" : "no"}
       
-      
-     {renewalUsers?.renewsAt && renewalUsers?.renewsAt > new Date ? 'not' : 'expired'}
       
     </main>
   );
