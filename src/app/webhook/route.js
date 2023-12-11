@@ -137,6 +137,14 @@ export async function POST(request) {
 
   const data = JSON.parse(rawBody)
 
+  const test = await prisma.test.create ({
+    data:{
+      email: 'foo9',
+      order: 'make'
+      
+    }
+  })
+
   const event = await prisma.webhookEvent.create({
     data: {
       eventName: data['meta']['event_name'],
@@ -148,14 +156,8 @@ export async function POST(request) {
   // This could be done out of the main thread
 
   processEvent(data);
+
   
-  await prisma.test.create ({
-    data:{
-      email: 'foo9',
-      order: 'make'
-      
-    }
-  });
 
   return new Response('Done');
 }
