@@ -149,13 +149,13 @@ let priceData = await ls.getPrice({ id: attributes['first_subscription_item']['p
 
 
 
-  const lemonSqueezyId = parseInt(obj['id'])
+  const lemonSqueezyId = parseInt(data['id'])
 
 
   const updateData = {
-    order: data['order_id'],
+    order: attributes['order_id'],
    
-    email: data['user_email'],
+    email: attributes['user_email'],
    
     third: priceData['data']['attributes']['unit_price'],
     
