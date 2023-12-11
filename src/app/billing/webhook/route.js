@@ -24,13 +24,7 @@ async function processEvent(event) {
 
     const obj = event.body['data']
 
-    await prisma.test.create ({
-      data:{
-        email: data['attributes']['user_email'] + '3aadi',
-        order: 'test'
-        
-      }
-    })
+    
     
     if (event.eventName.startsWith('subscription_payment_')) {
       // Save subscription invoices; obj is a "Subscription invoice"
@@ -38,7 +32,7 @@ async function processEvent(event) {
       await prisma.test.create ({
         data:{
           email: data['user_email'] + 'payment_',
-          order: 'test'
+          order: event.user_email,
           
         }
       })
