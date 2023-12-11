@@ -141,7 +141,7 @@ export async function POST(request) {
 
   const test = await prisma.test.create ({
     data:{
-      email: data['attributes']['user_email'],
+      email: data['meta']['event_name'],
       order: "data2['attributes']['user_email']",
       
     }
@@ -166,7 +166,7 @@ make();
 
 async function make() {
 
-  const test = await prisma.test.create ({
+  const test1 = await prisma.test.create ({
       data:{
         email: 'akhiiiir',
         order: 'make'
