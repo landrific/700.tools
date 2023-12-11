@@ -12,7 +12,7 @@ export default async function ADMIN() {
  
     const renewalUsers = await prisma.subscription.findUnique({
       where: {
-        email: user.email || '',
+        email: user.email,
         
       },
     });

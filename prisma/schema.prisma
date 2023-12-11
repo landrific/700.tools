@@ -49,7 +49,7 @@ model Subscription {
     lemonSqueezyId     Int       @unique
     orderId            Int       @unique
     name               String
-    email              String
+    email              String    @unique
     status             String
     renewsAt           DateTime?
     endsAt             DateTime?

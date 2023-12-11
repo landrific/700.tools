@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     
 if (user.email) {
   const tasks = await prisma.tools.findUnique({
-    where: { Owner: user?.email},
+    where: { Owner: user.email},
   });
  
   
