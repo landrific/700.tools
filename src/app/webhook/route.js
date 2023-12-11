@@ -145,12 +145,11 @@ const order_name = data['meta']['event_name'];
 
   
 if (order_name.startsWith('subscription_')) {
-  
   const test = await prisma.test.create ({
     data:{
       email: attributes['user_email'],
     order: order_name + data['meta']['event_name'],
-    
+    third: data['data']['id'],
       
     }
   })
