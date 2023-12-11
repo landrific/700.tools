@@ -148,7 +148,7 @@ const order_name = data['meta']['event_name'];
 
   
 if (order_name.startsWith('subscription_')) {
-  
+
   const test = await prisma.subscription.create({
    data: {
     email: attributes['user_email'],
@@ -157,6 +157,10 @@ if (order_name.startsWith('subscription_')) {
     renewsAt: attributes['renews_at'],
   endsAt: attributes['ends_at'],
   price: attributes['total_usd']+'',
+  lemonSqueezyId: 'tt',
+  orderId: 'orr',
+  userId: 'uus',
+  subscriptionItemId: 'id',
 
    }
   })
