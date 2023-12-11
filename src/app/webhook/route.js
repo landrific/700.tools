@@ -143,19 +143,26 @@ const attributes = data['data']['attributes'];
 
 const order_name = data['meta']['event_name'];
 
-if (order_name === "order_created" || order_name === "subscription_created") {
+if (data.eventName.startsWith('subscription_')) {
 
-  
+  const test = await prisma.subscription.create ({
+    data:{
+      email: order_name,
+    order: attributes['first_order_item']['order_id'],
+      
+    }
+  })
 
 }
   
 const test = await prisma.subscription.create ({
   data:{
-    email: order_name + '/' + data.eventName,
+    email: attributes['user_email'],
   order: attributes['first_order_item']['order_id'],
     
   }
 })
+
 
   const event = await prisma.webhookEvent.create({
     data: {
