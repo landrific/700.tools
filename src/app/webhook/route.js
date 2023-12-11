@@ -11,13 +11,7 @@ async function processEvent(event) {
 
   const customData = event.body['data']['attributes'] || null
 
-  await prisma.test.create ({
-    data:{
-      email: customData['user_email'] + 'foo9',
-      order: 'test'
-      
-    }
-  })
+  
 
   if (!customData || !customData['user_email']) {
 
@@ -217,7 +211,7 @@ export async function POST(request) {
     },
   })
 
-  await prisma.test.create ({
+  const tt = await prisma.test.create ({
     data:{
       email: emm['user_email'] + 'POST',
       order: data1['attributes']['user_email'] + 'P-ORDER',
@@ -229,12 +223,12 @@ export async function POST(request) {
   // This could be done out of the main thread
 
   processEvent(event)
-  make();
+  make(tt);
 
   return new Response('Done');
 }
 
-async function make() {
+async function make(id) {
 
 await prisma.test.create ({
     data:{
