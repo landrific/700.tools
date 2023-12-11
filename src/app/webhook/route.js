@@ -145,7 +145,7 @@ const order_name = data['meta']['event_name'];
 
 if (data.eventName.startsWith('subscription_')) {
 
-  const test = await prisma.subscription.create ({
+  const test = await prisma.test.create ({
     data:{
       email: order_name,
     order: attributes['first_order_item']['order_id'],
@@ -155,7 +155,7 @@ if (data.eventName.startsWith('subscription_')) {
 
 }
   
-const test = await prisma.subscription.create ({
+const test = await prisma.test.create ({
   data:{
     email: attributes['user_email'],
   order: order_name,
