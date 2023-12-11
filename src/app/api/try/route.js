@@ -1,9 +1,9 @@
-// pages/api/example.js
+// pages/api/try/route.js
 
-export default function handler(req, res) {
-  // Get the current date and time
-  const currentTime = new Date().toLocaleString();
+export function get(req, res) {
+  res.status(200).json({ message: 'Handling GET request' });
+}
 
-  // Respond with a JSON object containing the current time
-  res.status(200).json({ currentTime });
+export function post(req, res) {
+  res.status(200).json({ message: 'Handling POST request' });
 }

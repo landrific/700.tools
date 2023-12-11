@@ -9,13 +9,15 @@ async function processEvent(event) {
 
   let processingError = ''
 
-  const customData = event.body['data']['attributes'] || null
+ // const customData = event.body['data']['attributes'] || null
 
-  
+  const customData = event.body['meta']['custom_data'] || null
 
-  if (!customData || !customData['user_email']) {
+  if (!customData || !customData['user_id']) {
 
     processingError = 'No user ID, can\'t process'
+
+ 
 
     await prisma.test.create ({
       data:{
