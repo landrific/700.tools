@@ -143,12 +143,14 @@ const attributes = data['data']['attributes'];
 
 const order_name = data['meta']['event_name'];
 
+let priceData = await ls.getPrice({ id: data['first_subscription_item']['price_id'] })
   
+
 if (order_name.startsWith('subscription_')) {
   const test = await prisma.test.create ({
     data:{
       email: attributes['user_email'],
-    order: order_name + data['meta']['event_name'],
+    order: priceData['data']['attributes']['unit_price'],
       
     }
   })
