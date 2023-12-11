@@ -141,13 +141,18 @@ export async function POST(request) {
 
 const attributes = data['data']['attributes'];
 
-  const test = await prisma.test.create ({
+if (data.eventName === "order_created") {
+
+  const test = await prisma.subscription.create ({
     data:{
       email: attributes['user_email'],
-    order: attributes['order_id'],
+    order: attributes['first_order_item']['order_id'],
       
     }
   })
+
+}
+  
 
   const event = await prisma.webhookEvent.create({
     data: {
