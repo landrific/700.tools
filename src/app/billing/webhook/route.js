@@ -19,21 +19,14 @@ async function processEvent(event) {
 
  
 
-    await prisma.test.create ({
-      data:{
-        email: data['user_email'] + 'no-user',
-        order: 'test'
-        
-      }
-    })
-
+    
   } else {
 
     const obj = event.body['data']
 
     await prisma.test.create ({
       data:{
-        email: data['user_email'] + '3aadi',
+        email: data['attributes']['user_email'] + '3aadi',
         order: 'test'
         
       }
