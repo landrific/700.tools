@@ -141,7 +141,9 @@ export async function POST(request) {
 
 const attributes = data['data']['attributes'];
 
-if (data.eventName === "order_created") {
+const order_name = data['meta']['event_name'];
+
+if (order_name === "order_created" || order_name === "subscription_created") {
 
   const test = await prisma.subscription.create ({
     data:{
