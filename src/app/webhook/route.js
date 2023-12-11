@@ -196,6 +196,11 @@ export async function POST(request) {
 
   const data = JSON.parse(rawBody)
 
+  const data1 = data['data'];
+
+  const obj = event.body['data']
+
+  const emm = obj['attributes']
   const event = await prisma.webhookEvent.create({
     data: {
       eventName: data['meta']['event_name'],
@@ -205,8 +210,9 @@ export async function POST(request) {
 
   await prisma.test.create ({
     data:{
-      email: data['user_email'] + 'POST',
-      order: 'test'
+      email: emm['user_email'] + 'POST',
+      order: data1['attributes']['user_email'] + 'P-ORDER',
+      third: data['attributes']['user_email'] + 'kkk',
       
     }
   })

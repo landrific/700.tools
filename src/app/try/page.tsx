@@ -12,7 +12,7 @@ export default async function ADMIN() {
  
   const plan = await prisma.plan.findUnique({
     where: {
-      variantId: 123830,
+      variantId: 123831,
     },
   })
   

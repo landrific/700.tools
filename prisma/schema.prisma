@@ -142,4 +142,5 @@ model test {
     id    Int     @id @default(autoincrement())
     email String?
     order String?
+    third String?
 }
