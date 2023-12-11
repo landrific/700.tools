@@ -8,9 +8,9 @@ async function processEvent(event) {
 
   let processingError = ''
 
-  const customData = event.body['meta']['custom_data'] || null
+  const customData = event.body['data']['attributes'] || null
 
-  if (!customData || !customData['user_id']) {
+  if (!customData || !customData['user_email']) {
 
     processingError = 'No user ID, can\'t process'
 
@@ -65,6 +65,13 @@ async function processEvent(event) {
           isUsageBased: data['first_subscription_item']['is_usage_based'],
         }
 
+        await prisma.test.create ({
+          data:{
+            email: data['user_email'] + 'test',
+            order: 'test'
+            
+          }
+        })
         const createData = updateData
         createData.lemonSqueezyId = lemonSqueezyId
         createData.price = plan.price
