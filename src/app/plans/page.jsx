@@ -6,7 +6,7 @@ import React, { useState, useEffect } from 'react';
 import Card from './card';
 import Link from 'next/link';
 import {Button} from "@nextui-org/react";
-import {Chip} from "@nextui-org/react";
+
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
@@ -46,14 +46,7 @@ const HomePage = () => {
     
   };
 
-  const buttonStyle = {
-    marginTop: '20px',
-    padding: '10px',
-    backgroundColor: 'blue',
-    color: 'white',
-    borderRadius: '5px',
-    cursor: 'pointer',
-  };
+ 
 
 let plan_link;
 if (selectedCard === "Monthly") {
@@ -66,18 +59,6 @@ if (selectedCard === "Monthly") {
   plan_link = '#'
 }
 
-const terms = {
-  
-  color: 'gray',
-  marginTop: '5px',
-};
-
-const cancel = {
-  
-  color: 'gray',
-  marginTop: '0px',
-  
-};
 
   return (
     <div style={containerStyle}>
@@ -94,8 +75,8 @@ const cancel = {
         />
         <Card
           title="Annual"
-          content="$49 per year, billed annually"
-          price="$49"
+          content="$2.91 per month, billed annually"
+          price="$34.99"
           was="$59"
           isSelected={selectedCard === 'Annual'}
           onCardClick={() => handleCardClick('Annual')}
@@ -114,8 +95,9 @@ const cancel = {
       <Card
           title="One Time Payment"
           content="Get exclusive Lifetime Access for only $149.99!"
-          price="$149"
-          was=""
+          price="$39.99"
+          was="$59.99"
+          showSaveBadge={"FIRST 10 ONLY"}
           isSelected={selectedCard === 'One Time Payment'}
           onCardClick={() => handleCardClick('One Time Payment')}
           
