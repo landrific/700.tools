@@ -7,17 +7,19 @@ import Card from './card';
 import Link from 'next/link';
 import {Button} from "@nextui-org/react";
 
+interface Props {
+  
+  
+  user: any;
+}
 
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/auth";
-
-const HomePage = () => {
+export default function Packs({ user }: Props) {
  
 
   const [selectedCard, setSelectedCard] = useState("Monthly");
   const [email, setEmail] = useState('');
 
-  const handleCardClick = (cardTitle) => {
+  const handleCardClick = (cardTitle: any) => {
 
     setSelectedCard(cardTitle === selectedCard ? null : cardTitle);
 
@@ -30,8 +32,7 @@ const HomePage = () => {
     justifyContent: 'center',
     alignItems: 'center',
     width:'100%',
-    padding:'30px'
-
+    
     
   };
 
@@ -39,7 +40,7 @@ const HomePage = () => {
 
 let plan_link;
 if (selectedCard === "Monthly") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + user.email;
 } else if (selectedCard === "Annual") {
   plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else if (selectedCard === "One Time Payment") {
@@ -61,6 +62,7 @@ if (selectedCard === "Monthly") {
           was="$4.99"
           isSelected={selectedCard === 'Monthly'}
           onCardClick={() => handleCardClick('Monthly')}
+          showSaveBadge={""}
         />
         <Card
           title="Annual"
@@ -124,4 +126,4 @@ if (selectedCard === "Monthly") {
   );
 };
 
-export default HomePage;
+
