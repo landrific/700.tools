@@ -17,13 +17,13 @@ const test = await prisma.test.upsert({
   },
   update: {
 
-    third: "active",
+    third: "pause",
 
   },
 
   create: {
     email: "digi.vcc@gmail.com",
-   
+    third: "active",
     
   },
 
