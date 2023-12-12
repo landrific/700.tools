@@ -31,7 +31,7 @@ const HomePage = () => {
     };
 
     fetchSubscriptionStatus();
-  }, []); 
+  }); 
 
   
  
@@ -77,7 +77,7 @@ if (selectedCard === "Monthly") {
           title="Annual"
           content="$2.91 per month, billed annually"
           price="$34.99"
-          was="$59"
+          was="$59.99"
           isSelected={selectedCard === 'Annual'}
           onCardClick={() => handleCardClick('Annual')}
           showSaveBadge={"SAVE 18%"}
@@ -94,7 +94,7 @@ if (selectedCard === "Monthly") {
       </div>
       <Card
           title="One Time Payment"
-          content="Get exclusive Lifetime Access for only $149.99!"
+          content="Get exclusive Lifetime Access for only $39.99!"
           price="$39.99"
           was="$59.99"
           showSaveBadge={"FIRST 10 ONLY"}
