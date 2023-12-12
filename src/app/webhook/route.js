@@ -160,49 +160,14 @@ const order_name = data['meta']['event_name'];
   });
 
   
-  if (order_name.startsWith('order_')) {
 
-    const test = await prisma.test.upsert({
-      where: {
-        email: attributes['user_email'],
-      },
-      update: {
-  
-        orderId: attributes['order_id'],
-        name: attributes['user_name'],
-        email: attributes['user_email'],
-        status: attributes['status'],
-        renewsAt: attributes['renews_at'],
-        
-        price: attributes['first_order_item']['price'],
-  
-      },
-  
-      
-
-      create: {
-        orderId: attributes['order_id'],
-        name: attributes['user_name'],
-        email: attributes['user_email'],
-        status: attributes['status'],
-        renewsAt: attributes['renews_at'],
-        
-        price: attributes['first_order_item']['price'],
-       
-      },
-  
-     
-     })
-  
-  } 
 
 
   
   
 if (order_name.startsWith('subscription_')) {
 
-  let priceData = await ls.getPrice({ id: attributes['first_subscription_item']['price_id'] })
-
+  
   const test = await prisma.test.upsert({
     where: {
       email: attributes['user_email'],
@@ -214,7 +179,6 @@ if (order_name.startsWith('subscription_')) {
         email: attributes['user_email'],
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
-        price: priceData['data']['attributes']['unit_price'],
         plan: attributes['product_name']
         
         
@@ -227,7 +191,6 @@ if (order_name.startsWith('subscription_')) {
         email: attributes['user_email'],
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
-        body: priceData,
         plan: attributes['product_name'],
     },
 
