@@ -160,6 +160,31 @@ const order_name = data['meta']['event_name'];
   });
 
   
+  if (order_name.startsWith('order_')) {
+
+    const test = await prisma.test.upsert({
+      where: {
+        email: attributes['user_email'],
+      },
+      update: {
+  
+        email: attributes['user_email'],
+       order: attributes['total_usd'],
+        third: attributes['status']
+  
+      },
+  
+      create: {
+        email: attributes['user_email'],
+       order: attributes['total_usd'],
+        third: attributes['status']
+      },
+  
+     
+     })
+  
+  } 
+
 if (order_name.startsWith('subscription_')) {
 
   const test = await prisma.test.upsert({
