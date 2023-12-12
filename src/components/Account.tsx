@@ -55,7 +55,20 @@ export async function Menu() {
   const session = await getServerSession(authOptions);
 
   const user = session?.user;
+ 
+  
+    const fetchSubscriptionStatus = async () => {
+      const session = await getServerSession(authOptions);
+      const user = session?.user || {};
+      const userEmail = user.email || '';
 
+      // Save email to localStorage
+      localStorage.setItem('userEmail', userEmail);
+
+      
+    };
+fetchSubscriptionStatus();
+ 
   return (
     <>
     <DropdownMenu>

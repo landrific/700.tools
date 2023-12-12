@@ -27,13 +27,24 @@ const HomePage = () => {
     const fetchSubscriptionStatus = async () => {
       const session = await getServerSession(authOptions);
       const user = session?.user || {};
-      setEmail(user.email || ''); // Ensure a default value for email
+      const userEmail = user.email || '';
+
+      // Save email to localStorage
+      localStorage.setItem('userEmail', userEmail);
+
+      setEmail(userEmail);
     };
 
     fetchSubscriptionStatus();
-  }); 
+  });
 
-  
+  useEffect(() => {
+    // Retrieve email from localStorage when the component mounts
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setEmail(storedEmail);
+    }
+  }); // Empty dependency array to run once on mount
  
 
   const containerStyle = {
