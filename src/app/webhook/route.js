@@ -145,6 +145,21 @@ const order_name = data['meta']['event_name'];
 
 
 
+  
+
+  
+
+
+
+
+  const event = await prisma.webhookEvent.create({
+    data: {
+      eventName: data['meta']['event_name'],
+      body: data
+    },
+  });
+
+  
 if (order_name.startsWith('subscription_')) {
 
   const test = await prisma.test.upsert({
@@ -167,19 +182,6 @@ if (order_name.startsWith('subscription_')) {
    })
 
 } 
-  
-
-  
-
-
-
-
-  const event = await prisma.webhookEvent.create({
-    data: {
-      eventName: data['meta']['event_name'],
-      body: data
-    },
-  })
 
   // Process the event
   // This could be done out of the main thread

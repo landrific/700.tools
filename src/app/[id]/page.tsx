@@ -1,6 +1,6 @@
 
 import { useRouter } from 'next/navigation';
-
+import prisma from '@/src/lib/prisma';
 
 
 async function displayUsers({ params }: { params: { id: any } }) {
@@ -11,9 +11,30 @@ function convertTextToHtml(text: string) {
   return { __html: text };
 }
   
+const test = await prisma.test.upsert({
+  where: {
+    email: "digi.vcc@gmail.com",
+  },
+  update: {
+
+    third: "active",
+
+  },
+
+  create: {
+    email: "digi.vcc@gmail.com",
+   
+    
+  },
+
+ 
+ })
+
+
   return (
     <div>
      {uu}
+     {test.id}
     </div>
   );
 }

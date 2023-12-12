@@ -85,7 +85,7 @@ model WebhookEvent {
 
 model test {
     id    Int     @id @default(autoincrement())
-    email String?
+    email String  @unique
     order String?
     third String?
 }
