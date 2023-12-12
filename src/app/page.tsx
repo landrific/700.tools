@@ -14,15 +14,15 @@ import {
 
 
 import { RocketIcon } from "@radix-ui/react-icons"
-import "../style.css"
-import '../ProductCard.css';
-import { Inter as FontSans } from "next/font/google"
+import "./style.css"
+import './ProductCard.css';
+
 
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure} from "@nextui-org/react";
 
 
 
-import { SignUpFormReact } from "@/src/components/newsletter";
+
 import Newslett from "./subscribe";
 import { PlusCircle } from "lucide-react";
 

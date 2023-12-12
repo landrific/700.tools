@@ -1,23 +1,13 @@
 
 import prisma from '@/src/lib/prisma';
 import Link from 'next/link';
-import { differenceInDays, parse } from 'date-fns';
 
-import styles from './CardLayout.module.css';
 import Image from 'next/image';
 import { Chip } from "@nextui-org/react";
-import formatDate from './formatDate';
-import "../style.css"
-import '../ProductCard.css';
 
-import { AppSub } from "./modal";
+import "./style.css"
+import './ProductCard.css';
 
-
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/src/components/ui/alert"
 
 const BlogsPage = async () => {
   
