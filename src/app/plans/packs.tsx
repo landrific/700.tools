@@ -106,14 +106,14 @@ if (selectedCard === "Monthly") {
             <p className="px-8 text-sm text-center text-muted-foreground">
             By submitting, you agree to our{" "}
               <Link
-                href="/terms"
+                href="/legal/terms"
                 className="underline underline-offset-4 hover:text-primary"
               >
                 Terms & Conditions
               </Link>{" "}
               and{" "}
               <Link
-                href="/privacy"
+                href="/legal/privacy"
                 className="underline underline-offset-4 hover:text-primary"
               >
                 Privacy Policy
