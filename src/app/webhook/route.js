@@ -168,16 +168,27 @@ const order_name = data['meta']['event_name'];
       },
       update: {
   
+        orderId: attributes['order_id'],
+        name: attributes['user_name'],
         email: attributes['user_email'],
-       order: attributes['total_usd'],
-        third: attributes['status']
+        status: attributes['status'],
+        renewsAt: attributes['renews_at'],
+        
+        price: attributes['first_order_item']['price'],
   
       },
   
+      
+
       create: {
+        orderId: attributes['order_id'],
+        name: attributes['user_name'],
         email: attributes['user_email'],
-       order: attributes['total_usd'],
-        third: attributes['status']
+        status: attributes['status'],
+        renewsAt: attributes['renews_at'],
+        
+        price: attributes['first_order_item']['price'],
+       
       },
   
      
@@ -193,14 +204,24 @@ if (order_name.startsWith('subscription_')) {
     },
     update: {
 
-      third: attributes['status'],
+      orderId: attributes['order_id'],
+        name: attributes['user_name'],
+        email: attributes['user_email'],
+        status: attributes['status'],
+        renewsAt: attributes['renews_at'],
+        plan: attributes['product_name']
+        
+        
 
     },
 
     create: {
-      email: attributes['user_email'],
-     
-      third: attributes['status']
+      orderId: attributes['order_id'],
+        name: attributes['user_name'],
+        email: attributes['user_email'],
+        status: attributes['status'],
+        renewsAt: attributes['renews_at'],
+        plan: attributes['product_name']
     },
 
    
