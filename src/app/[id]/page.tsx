@@ -10,7 +10,7 @@ export default async function checkSubscription() {
   const user = session?.user || {};
 
 
-  const subscription = await prisma.subscription.count({
+  const subscription = await prisma.subscription.findUnique({
     where: {
       email: user.email || '',
       status: 'active',
