@@ -12,7 +12,7 @@ const generateRandomString = (length: number): string => {
 
 export default async function App() {
 
-  
+  await prisma.tools.deleteMany();
 
 
   const myFunction = async () => {
