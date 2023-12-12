@@ -23,28 +23,6 @@ const HomePage = () => {
 
   };
 
-  useEffect(() => {
-    const fetchSubscriptionStatus = async () => {
-      const session = await getServerSession(authOptions);
-      const user = session?.user || {};
-      const userEmail = user.email || '';
-
-      // Save email to localStorage
-      localStorage.setItem('userEmail', userEmail);
-
-      setEmail(userEmail);
-    };
-
-    fetchSubscriptionStatus();
-  }, []);
-
-  useEffect(() => {
-    // Retrieve email from localStorage when the component mounts
-    const storedEmail = localStorage.getItem('userEmail');
-    if (storedEmail) {
-      setEmail(storedEmail);
-    }
-  }, []); // Empty dependency array to run once on mount
  
 
   const containerStyle = {
@@ -61,9 +39,9 @@ const HomePage = () => {
 
 let plan_link;
 if (selectedCard === "Monthly") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e?checkout[email]="+email;
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else if (selectedCard === "Annual") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e?checkout[email]="+email;
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else if (selectedCard === "One Time Payment") {
   plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else {
