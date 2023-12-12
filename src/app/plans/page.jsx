@@ -65,7 +65,7 @@ if (selectedCard === "Monthly") {
 } else if (selectedCard === "Annual") {
   plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e?checkout[email]="+email;
 } else if (selectedCard === "One Time Payment") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e?checkout[email]="+email;
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else {
   plan_link = '#'
 }
