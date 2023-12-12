@@ -1,5 +1,10 @@
-import React, { Suspense } from "react";
+import React from "react";
 import BlogsPage from "./blogs";
+
+
+
+import { getServerSession } from 'next-auth'
+import { authOptions } from "@/src/lib/auth";
 
 import Image from "next/image";
 import Link from "next/link"
@@ -30,7 +35,21 @@ import { PlusCircle } from "lucide-react";
 
 const BlogsPage1 = async () => {
  
+  const session = await getServerSession(authOptions);
 
+  const user = session?.user || {};
+
+  const subscription = await prisma.subscription.findUnique({
+    where: {
+      email: user.email || '',
+      status: 'active',
+      renewsAt: {
+        // Use 'gt' (greater than) to filter for future dates
+        gt: new Date(),
+      },
+    
+    },
+  });
 
   const counts = await prisma.tools.count({
     where: {
@@ -86,7 +105,7 @@ const BlogsPage1 = async () => {
   {spots_left > 0 ?  (
   
      
-        <Link key="create" href={'/create'}>
+        <Link key="create" href={subscription ? '/create' : '/plans'}>
           <Button
             radius="full"
             style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}

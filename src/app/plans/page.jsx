@@ -46,11 +46,11 @@ const HomePage = () => {
 
 let plan_link;
 if (selectedCard === "Monthly") {
-  plan_link = "https://700-tools.lemonsqueezy.com/checkout/buy/ce0add55-4c7a-464d-9262-d743a1f5f809";
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else if (selectedCard === "Annual") {
-  plan_link = "https://700-tools.lemonsqueezy.com/checkout/buy/ce0add55-4c7a-464d-9262-d743a1f5f809";
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else if (selectedCard === "One Time Payment") {
-  plan_link = "https://700-tools.lemonsqueezy.com/checkout/buy/ce0add55-4c7a-464d-9262-d743a1f5f809";
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else {
   plan_link = '#'
 }
