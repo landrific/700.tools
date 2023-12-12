@@ -36,7 +36,7 @@ const HomePage = () => {
     };
 
     fetchSubscriptionStatus();
-  });
+  }, []);
 
   useEffect(() => {
     // Retrieve email from localStorage when the component mounts
@@ -44,7 +44,7 @@ const HomePage = () => {
     if (storedEmail) {
       setEmail(storedEmail);
     }
-  }); // Empty dependency array to run once on mount
+  }, []); // Empty dependency array to run once on mount
  
 
   const containerStyle = {
