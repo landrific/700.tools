@@ -160,40 +160,6 @@ const order_name = data['meta']['event_name'];
   });
 
   
-  if (order_name.startsWith('order_')) {
-
-    const test = await prisma.subscription.upsert({
-      where: {
-        email: attributes['user_email'],
-      },
-      update: {
-  
-        orderId: attributes['order_id'],
-        name: "up-order"+attributes['user_name'],
-        email: attributes['user_email'],
-        status: attributes['status'],
-        renewsAt: attributes['renews_at'],
-        plan: attributes['product_name']
-  
-      },
-  
-      
-
-      create: {
-        orderId: attributes['order_id'],
-        name: "c-order"+attributes['user_name'],
-        email: attributes['user_email'],
-        status: attributes['status'],
-        renewsAt: attributes['renews_at'],
-        plan: attributes['product_name']
-       
-      },
-  
-     
-     })
-  
-  } 
-
   
 if (order_name.startsWith('subscription_')) {
 
@@ -208,7 +174,7 @@ if (order_name.startsWith('subscription_')) {
       email: attributes['user_email'],
       status: attributes['status'],
       renewsAt: attributes['renews_at'],
-      plan: attributes['product_name']
+      plan: attributes['product_name'],
         
         
 
@@ -220,7 +186,7 @@ if (order_name.startsWith('subscription_')) {
         email: attributes['user_email'],
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
-        plan: attributes['product_name']
+        plan: attributes['product_name'],
     },
 
    
