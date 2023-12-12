@@ -15,7 +15,7 @@ const HomePage = () => {
  
 
   const [selectedCard, setSelectedCard] = useState("Monthly");
-  const [email, setEmail] = useState();
+  const [email, setEmail] = useState('');
 
   const handleCardClick = (cardTitle) => {
 
@@ -26,15 +26,12 @@ const HomePage = () => {
   useEffect(() => {
     const fetchSubscriptionStatus = async () => {
       const session = await getServerSession(authOptions);
-
-  const user = session?.user || {};
-
-setEmail(user.email);
-
+      const user = session?.user || {};
+      setEmail(user.email || ''); // Ensure a default value for email
     };
 
     fetchSubscriptionStatus();
-  });
+  }, []); 
 
   
  
