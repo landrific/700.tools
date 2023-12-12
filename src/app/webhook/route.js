@@ -143,15 +143,6 @@ const attributes = data['data']['attributes'];
 
 const order_name = data['meta']['event_name'];
 
-
-
-  
-
-  
-
-
-
-
   const event = await prisma.webhookEvent.create({
     data: {
       eventName: data['meta']['event_name'],
@@ -159,12 +150,6 @@ const order_name = data['meta']['event_name'];
     },
   });
 
-  
-
-
-
-  
-  
 if (order_name.startsWith('subscription_')) {
 
   
