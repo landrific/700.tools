@@ -38,7 +38,6 @@ export default async function App() {
 
 await prisma.tools.createMany({
 
-  
   data:
   [
     {
@@ -52,11 +51,6 @@ await prisma.tools.createMany({
     isAccepted,
     },
   
-  
-  
-  
-  
-
 ],
 skipDuplicates: true,
 
@@ -67,7 +61,7 @@ skipDuplicates: true,
 
   // Repeat the function 100 times
   const repeatFunction = () => {
-    for (let i = 0; i < 38; i++) {
+    for (let i = 0; i < 10; i++) {
       myFunction();
     }
   };
