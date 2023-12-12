@@ -2,7 +2,7 @@
 
 // pages/index.js
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Card from './card';
 import Link from 'next/link';
 import {Button} from "@nextui-org/react";
