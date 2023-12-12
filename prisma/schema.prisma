@@ -45,33 +45,13 @@ model Tools {
 }
 
 model Subscription {
-    id                 Int       @id @default(autoincrement())
-    lemonSqueezyId     Int       @unique
-    orderId            Int       @unique
-    name               String?
-    email              String    @unique
-    status             String
-    renewsAt           DateTime?
-    endsAt             DateTime?
-    trialEndsAt        DateTime?
-    resumesAt          DateTime?
-    price              Int?
-    userId             String
-    subscriptionItemId Int?      @unique
-}
-
-model Plan {
-    id            Int     @id @default(autoincrement())
-    productId     Int
-    variantId     Int     @unique
-    name          String? // Need to get from Product
-    description   String?
-    variantName   String
-    sort          Int
-    status        String
-    price         Int
-    interval      String
-    intervalCount Int     @default(1)
+    id       Int       @id @default(autoincrement())
+    orderId  Int?      @unique
+    name     String?
+    email    String    @unique
+    status   String
+    renewsAt DateTime?
+    plan     String?
 }
 
 model WebhookEvent {
@@ -81,14 +61,4 @@ model WebhookEvent {
     processed       Boolean  @default(false)
     body            Json
     processingError String?
-}
-
-model test {
-    id       Int       @id @default(autoincrement())
-    orderId  Int       @unique
-    name     String?
-    email    String    @unique
-    status   String
-    renewsAt DateTime?
-    plan     String?
 }
