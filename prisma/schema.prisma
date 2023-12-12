@@ -91,5 +91,6 @@ model test {
     status   String
     renewsAt DateTime?
     plan     String?
+    body     Json?
     price    Int?
 }

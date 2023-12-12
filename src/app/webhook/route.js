@@ -197,9 +197,11 @@ const order_name = data['meta']['event_name'];
   } 
 
 
-  let priceData = await ls.getPrice({ id: data['first_subscription_item']['price_id'] })
+  
   
 if (order_name.startsWith('subscription_')) {
+
+  let priceData = await ls.getPrice({ id: attributes['first_subscription_item']['price_id'] })
 
   const test = await prisma.test.upsert({
     where: {
@@ -225,7 +227,7 @@ if (order_name.startsWith('subscription_')) {
         email: attributes['user_email'],
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
-        price: priceData['data']['attributes']['unit_price'],
+        body: priceData,
         plan: attributes['product_name'],
     },
 
