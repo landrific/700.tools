@@ -45,15 +45,15 @@ model Tools {
 }
 
 model Subscription {
-    id        Int       @id @default(autoincrement())
-    orderId   Int       @unique
+    id        Int      @id @default(autoincrement())
+    orderId   Int      @unique
     name      String?
-    email     String    @unique
+    email     String   @unique
     status    String
-    renewsAt  DateTime?
+    renewsAt  DateTime
     plan      String?
-    createdAt DateTime  @default(now()) @map("created_at")
-    updatedAt DateTime  @updatedAt
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt
 }
 
 model WebhookEvent {

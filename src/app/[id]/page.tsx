@@ -1,23 +1,37 @@
-
-import { useRouter } from 'next/navigation';
 import prisma from '@/src/lib/prisma';
 
+import { getServerSession } from 'next-auth'
+import { authOptions } from "@/src/lib/auth";
 
-async function displayUsers({ params }: { params: { id: any } }) {
-  const uu = params.id;
+export default async function checkSubscription() {
+
+  const session = await getServerSession(authOptions);
+
+  const user = session?.user || {};
 
 
-function convertTextToHtml(text: string) {
-  return { __html: text };
-}
+  const subscription = await prisma.subscription.count({
+    where: {
+      email: user.email || '',
+      status: 'active',
+      renewsAt: {
+        // Use 'gt' (greater than) to filter for future dates
+        gt: new Date(),
+      },
+    
+    },
+  });
+
   
+ 
 
   return (
-    <div>
-     {uu}
-     
-    </div>
-  );
+    <>
+    {subscription ? (
+      <p>yees</p>
+    ) : "noo" }
+    </>
+  )
 }
 
-export default displayUsers;
+
