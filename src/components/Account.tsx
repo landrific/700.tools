@@ -56,15 +56,6 @@ export async function Menu() {
 
   const user = session?.user;
  
-  
-    
-      
-      const userEmail = user?.email || '';
-
-      // Save email to localStorage
-      localStorage.setItem('userEmail', userEmail);
-
- 
   return (
     <>
     <DropdownMenu>
