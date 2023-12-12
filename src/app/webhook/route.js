@@ -169,8 +169,8 @@ if (order_name.startsWith('subscription_')) {
     },
     update: {
 
-      orderId: attributes['order_id'],
-      name: "up-sub"+attributes['user_name'],
+      orderId: data['data']['id'],
+      name: attributes['user_name'],
       email: attributes['user_email'],
       status: attributes['status'],
       renewsAt: attributes['renews_at'],
@@ -182,7 +182,7 @@ if (order_name.startsWith('subscription_')) {
 
     create: {
       orderId: attributes['order_id'],
-        name: "c-subs"+attributes['user_name'],
+        name: attributes['user_name'],
         email: attributes['user_email'],
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
