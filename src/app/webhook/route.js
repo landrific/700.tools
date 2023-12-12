@@ -143,6 +143,15 @@ const attributes = data['data']['attributes'];
 
 const order_name = data['meta']['event_name'];
 
+
+
+  
+
+  
+
+
+
+
   const event = await prisma.webhookEvent.create({
     data: {
       eventName: data['meta']['event_name'],
@@ -150,33 +159,68 @@ const order_name = data['meta']['event_name'];
     },
   });
 
-if (order_name.startsWith('subscription_')) {
+  
+  if (order_name.startsWith('order_')) {
+
+    const test = await prisma.test.upsert({
+      where: {
+        email: attributes['user_email'],
+      },
+      update: {
+  
+        orderId: attributes['order_id'],
+        name: "up-order"+attributes['user_name'],
+        email: attributes['user_email'],
+        status: attributes['status'],
+        renewsAt: attributes['renews_at'],
+        plan: attributes['product_name']
+  
+      },
+  
+      
+
+      create: {
+        orderId: attributes['order_id'],
+        name: "c-order"+attributes['user_name'],
+        email: attributes['user_email'],
+        status: attributes['status'],
+        renewsAt: attributes['renews_at'],
+        plan: attributes['product_name']
+       
+      },
+  
+     
+     })
+  
+  } 
 
   
-  const test = await prisma.subscription.upsert({
+if (order_name.startsWith('subscription_')) {
+
+  const test = await prisma.test.upsert({
     where: {
       email: attributes['user_email'],
     },
     update: {
 
-      orderId: data['data']['id'],
-        name: attributes['user_name'],
-        email: attributes['user_email'],
-        status: attributes['status'],
-        renewsAt: attributes['renews_at'],
-        plan: attributes['product_name']
+      orderId: attributes['order_id'],
+      name: "up-sub"+attributes['user_name'],
+      email: attributes['user_email'],
+      status: attributes['status'],
+      renewsAt: attributes['renews_at'],
+      plan: attributes['product_name']
         
         
 
     },
 
     create: {
-      orderId: data['data']['id'],
-        name: attributes['user_name'],
+      orderId: attributes['order_id'],
+        name: "c-subs"+attributes['user_name'],
         email: attributes['user_email'],
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
-        plan: attributes['product_name'],
+        plan: attributes['product_name']
     },
 
    
