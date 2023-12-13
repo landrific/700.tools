@@ -90,9 +90,9 @@ if (selectedCard === "Monthly") {
       </div>
       <Card
           title="One Time Payment"
-          content="First 10 customers: $39.99 for a lifetime. Don't miss out!"
-          price="$39.99"
-          was="$69.99"
+          content="First 10 customers: $49.99 for a lifetime. Don't miss out!"
+          price="$49.99"
+          was="$149.99"
           offer={"FIRST 10 ONLY"}
           showSaveBadge={""}
           isSelected={selectedCard === 'One Time Payment'}

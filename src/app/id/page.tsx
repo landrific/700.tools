@@ -16,6 +16,8 @@ export default async function App() {
 
   const myFunction = async () => {
 
+  
+
     const baseToolName = 'CodeMancer Pro';
   const uniqueIdentifier = generateRandomString(6); // Adjust the length as needed
 
@@ -70,7 +72,7 @@ skipDuplicates: true,
 
   // Repeat the function 100 times
   const repeatFunction = () => {
-    for (let i = 0; i < 20 ; i++) {
+    for (let i = 0; i < 700 ; i++) {
       myFunction();
     }
   };
