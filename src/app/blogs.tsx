@@ -59,6 +59,19 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
+ // Function to convert HTML to plain text
+ const htmlToText = (html: string) => {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  return doc.body.textContent || '';
+};
+
+// Function to truncate text to the first four words
+const truncateText = (text: string, length: number) => {
+  const words = text.split(' ');
+  const truncated = words.slice(0, length).join(' ');
+  return words.length > length ? `${truncated} ..` : truncated;
+};
+
   return (
     <>
     <div className='w-full'>
@@ -108,22 +121,14 @@ const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
             <div className="card-content">
             
               <h2 className="product-title">{product.toolName}</h2>
-              {product.twitter ? (
-                <div className="flex gap-4">
-                  <Chip
-                    variant="flat"
-
-                    size="sm"
-                  >
-
-                    <Link href={"https://x.com/" + product.twitter} target="_blank" >@{product.twitter} </Link>
-                  </Chip>
-
-                </div>
-
-              ) : null
-              }
-              <p className="product-slogan">{product.slogan}</p>
+              
+              {product.slogan ? (
+        <p className="product-slogan">{product.slogan}</p>
+      ) : (
+        <p className="product-description">
+          {truncateText(htmlToText(product.description || ''), 4)}
+        </p>
+      )}
 
             </div>
           </div>
