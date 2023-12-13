@@ -82,7 +82,7 @@ const router = useRouter();
       value={{
         theme,
         tasks,
-        deleteTask,
+        
         isLoading,
         completedTasks,
         importantTasks,
