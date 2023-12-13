@@ -15,7 +15,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
  await prisma.tools.update({
     where:{ toolUrl: params.id, },
     data:{
-      views: tool.views + 1,
+      views: tool?.views && tool.views + 1,
     }
   })
 
