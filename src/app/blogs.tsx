@@ -2,7 +2,7 @@
 import prisma from '@/src/lib/prisma';
 import Link from 'next/link';
 import { differenceInDays, parse } from 'date-fns';
-
+import React from 'react';
 import styles from './CardLayout.module.css';
 import Image from 'next/image';
 import { Chip } from "@nextui-org/react";
@@ -54,6 +54,11 @@ const XTWT = (
   
 );
 
+const MAX_ITEMS = 20; // Maximum number of items to display
+
+
+const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
+
   return (
     <>
     <div className='w-full'>
@@ -61,8 +66,8 @@ const XTWT = (
 
     <div className="card-container">
     
-  {sortedPosts.length > 0 ? (
-    sortedPosts.map((product) => (
+    {limitedPosts.length > 0 ? (
+            limitedPosts.map((product) => (
       <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
         
 

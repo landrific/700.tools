@@ -1,37 +1,70 @@
-import prisma from '@/src/lib/prisma';
 
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { Card } from "@/src/components/card"; 
 
-export default async function checkSubscription() {
+const PAGE_SIZE = 20;
 
-  const session = await getServerSession(authOptions);
+type PokemonType = {
+  name: string;
+  url: string;
+};
 
-  const user = session?.user || {};
+const getPokemons = (offset: number = 0) =>
+  fetch(
+    `https://pokeapi.co/api/v2/pokemon-species?limit=${PAGE_SIZE}&offset=${offset}`
+  ).then((res) => res.json());
 
-
-  const subscription = await prisma.subscription.findUnique({
-    where: {
-      email: user.email || '',
-      status: 'active',
-      renewsAt: {
-        // Use 'gt' (greater than) to filter for future dates
-        gt: new Date(),
-      },
-    
-    },
-  });
-
-  
- 
-
+const PokemonList = async ({
+  pokemon,
+}: {
+  pokemon?: { results: PokemonType[] };
+}) => {
   return (
     <>
-    {subscription ? (
-      <p>yees</p>
-    ) : "noo" }
+      {pokemon?.results.map((pokemon: PokemonType) => (
+        
+          <div className="flex flex-col items-center gap-4 p-4">
+            <img
+              src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${
+                pokemon.url.split("/")[6]
+              }.png`}
+              alt={pokemon.name}
+            />
+            <span className="text-2xl font-bold text-white capitalize">
+              {pokemon.name}
+            </span>
+          </div>
+       
+      ))}
     </>
-  )
+  );
+};
+
+async function loadMorePokemon(offset: number = 0) {
+  "use server";
+  const pokemon = await getPokemons(offset);
+
+  const nextOffset =
+    pokemon.results.length >= PAGE_SIZE ? offset + PAGE_SIZE : null;
+
+  return [
+    // @ts-expect-error async RSC
+    <PokemonList offset={offset} pokemon={pokemon} key={offset} />,
+    nextOffset,
+  ] as const;
 }
 
+export default async function Home() {
+  const initialPokemon = await getPokemons(0);
 
+  return (
+    <main className="container flex flex-col min-h-screen mt-32 mb-8">
+      <h1 className="mb-8 text-2xl font-bold text-center text-white md:text-4xl">
+        Infinite Scroll Server Actions Example
+      </h1>
+
+      <div className="flex flex-col items-center gap-4">
+        
+      </div>
+    </main>
+  );
+}

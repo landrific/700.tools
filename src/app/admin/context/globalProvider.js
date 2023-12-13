@@ -54,6 +54,7 @@ const router = useRouter();
     } catch (error) {
       console.log(error);
     }
+    
     router.refresh();
   };
 
