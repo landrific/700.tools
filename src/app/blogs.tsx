@@ -122,13 +122,8 @@ const truncateText = (text: string, length: number) => {
             
               <h2 className="product-title">{product.toolName}</h2>
               
-              {product.slogan ? (
-        <p>{product.slogan}</p>
-      ) : (
-        <p>
-          {truncateText(htmlToText(product.description || ''), 4)}
-        </p>
-      )}
+              <p className="product-slogan">{product.slogan ? product.slogan : truncateText(htmlToText(product.description || ''), 4)}</p>
+             
 
             </div>
           </div>
