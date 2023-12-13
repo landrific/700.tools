@@ -12,12 +12,15 @@ export default async function checkSubscription({ params }: { params: { id: any 
     },
   });
   
-  await prisma.tools.update({
-    where: { toolUrl: params.id },
-    data: {
-      views: (tool?.views ?? 0) + 1,
-    },
-  });
+  if (tool) {
+    await prisma.tools.update({
+      where: { toolUrl: params.id },
+      data: {
+        views: (tool?.views ?? 0) + 1,
+      },
+    });
+  }
+  
   
 
   const session = await getServerSession(authOptions);
