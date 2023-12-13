@@ -58,21 +58,23 @@ if (selectedCard === "Monthly") {
 
 <Card
           title="Monthly"
-          content="$1 First Month, then $4.99/month"
+          content="1st month: $1, then $4.99/month. Grab it now!"
           price="$1"
           was="$4.99"
           isSelected={selectedCard === 'Monthly'}
           onCardClick={() => handleCardClick('Monthly')}
           showSaveBadge={""}
+          offer={""}
         />
         <Card
           title="Annual"
-          content="$2.91 per month, billed annually"
+          content="Yearly at $34.99 – less than $2.92/month!"
           price="$34.99"
           was="$59.99"
           isSelected={selectedCard === 'Annual'}
           onCardClick={() => handleCardClick('Annual')}
           showSaveBadge={"SAVE 18%"}
+          offer={""}
         />
         <div className="relative" style={{marginBottom:'10px'}}>
         <div className="absolute inset-0 flex items-center">
@@ -86,10 +88,11 @@ if (selectedCard === "Monthly") {
       </div>
       <Card
           title="One Time Payment"
-          content="Get exclusive Lifetime Access for only $39.99!"
+          content="First 10 customers: $39.99 for a lifetime. Don't miss out!"
           price="$39.99"
-          was="$59.99"
-          showSaveBadge={"FIRST 10 ONLY"}
+          was="$69.99"
+          offer={"FIRST 10 ONLY"}
+          showSaveBadge={""}
           isSelected={selectedCard === 'One Time Payment'}
           onCardClick={() => handleCardClick('One Time Payment')}
           

@@ -2,12 +2,12 @@
 import {Chip} from "@nextui-org/react";
 import {Checkbox} from "@nextui-org/react";
 
-const Card = ({ title, content, price, was, isSelected, onCardClick, showSaveBadge }) => {
+const Card = ({ title, content, price, was, isSelected, onCardClick, showSaveBadge, offer }) => {
 
   const cardStyle = {
     border: isSelected ? '2px solid blue' : '0.4px solid #ccc',
     padding: '10px',
-    height:'100px',
+
     borderRadius: '5px',
     display: 'flex',
     width:'100%',
@@ -47,7 +47,7 @@ const Card = ({ title, content, price, was, isSelected, onCardClick, showSaveBad
       <Checkbox style={checkboxStyle} isSelected={isSelected} onClick={onCardClick} radius="full"></Checkbox>
       <div>
         <h3 style={titleStyle}>{title} {showSaveBadge && <Chip color="success">{showSaveBadge}</Chip>} </h3>
-        
+        {offer && <Chip color="success">{offer}</Chip>}
         <p>{content}</p>
       </div>
       <span style={priceStyle}>{price} <span style={discountLineStyle}>{was}</span></span>
