@@ -7,6 +7,7 @@ import formatDate from "@/src/app/utils/formatDate";
 
 interface Props {
   toolName: string;
+  toolUrl: string;
   slogan: string;
   description: string;
   createdAt: Date;
@@ -15,7 +16,7 @@ interface Props {
   id: string;
 }
 
-function TaskItem({ toolName, slogan, description, createdAt, isAccepted, isRejected, id }: Props) {
+function TaskItem({ toolName, toolUrl, slogan, description, createdAt, isAccepted, isRejected, id }: Props) {
   const { theme, deleteTask, updateTask } = useGlobalState();
 
   let status = ''
@@ -48,7 +49,7 @@ status = 'Accepted';
         <button
           className="delete"
           onClick={() => {
-            deleteTask(toolName);
+            deleteTask(toolUrl);
           }}
         >
           {trash}
