@@ -120,8 +120,10 @@ export const Submit = () => {
 
     switch (name) {
       case "toolName":
-        setToolName(e.target.value);
-        break;
+    const newValue = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
+    setToolName(newValue);
+    break;
+
       case "slogan":
         setSlogan(e.target.value);
         break;

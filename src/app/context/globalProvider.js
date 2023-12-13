@@ -57,6 +57,24 @@ const router = useRouter();
     router.refresh();
   };
 
+  const checkSubs = async () => {
+    
+    try {
+      const res = await axios.get("/subs");
+
+      const sorted = res.data.sort((a, b) => {
+        return (
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      });
+
+      
+
+    } catch (error) {
+      console.log(error);
+    }
+   
+  };
   const deleteTask = async (id) => {
     try {
       const res = await axios.delete(`/api/tasks/${id}`);
