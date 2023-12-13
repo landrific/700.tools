@@ -219,8 +219,9 @@ let currentProgress = 0;
        }
        
      } catch (error) {
-      toast.error("Uh oh! Something went wrong.");
-       setisLoad(false);
+      handleSubmit;
+      
+       
        console.log(error);
      }
    };
