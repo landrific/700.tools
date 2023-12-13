@@ -221,7 +221,7 @@ let currentProgress = 0;
        }
        
      } catch (error) {
-      handleSubmit;
+      toast.success("Uh, Error Please Try Again.");
       setisLoad(false);
        
        console.log(error);
