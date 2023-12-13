@@ -59,18 +59,12 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
- // Function to convert HTML to plain text
- const htmlToText = (html: string) => {
+// Function to convert HTML to plain text
+const htmlToText = (html: any) => {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   return doc.body.textContent || '';
 };
 
-// Function to truncate text to the first four words
-const truncateText = (text: string, length: number) => {
-  const words = text.split(' ');
-  const truncated = words.slice(0, length).join(' ');
-  return words.length > length ? `${truncated} ..` : truncated;
-};
 
   return (
     <>
@@ -122,9 +116,9 @@ const truncateText = (text: string, length: number) => {
             
               <h2 className="product-title">{product.toolName}</h2>
               
-              <p className="product-slogan">
-        {product.slogan ? product.slogan : product.description }
-      </p>
+              // Inside your component
+<p className="product-slogan" dangerouslySetInnerHTML={{ __html: htmlToText(product.slogan ? product.slogan : product.description) }} />
+
 
             </div>
           </div>
