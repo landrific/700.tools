@@ -17,7 +17,9 @@ export function Footer() {
         
           <Link href="/">Home</Link>
           
-          <Link href="/about">About</Link>
+          <Link href="/legal/privacy">Privacy Policy</Link>
+
+          <Link href="/legal/terms">Terms & Conditions</Link>
           
          
         </nav>
