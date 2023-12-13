@@ -486,7 +486,7 @@ let currentProgress = 0;
           />
 </div>
           
-            <button onClick={() => handleRemovePlan(index)}><XCircle /></button>
+            <XCircle onClick={() => handleRemovePlan(index)} />
           
         </div>
       ))}
