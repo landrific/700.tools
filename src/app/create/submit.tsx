@@ -57,8 +57,7 @@ export const Submit = () => {
   const [website, setWebsite] = useState("");
   const [twitter, setTwitter] = useState("");
   const [Owner, setOwner] = useState("");
-  const [plan, setPlan] = useState("");
-  const [price, setPrice] = useState("");
+ 
   const [imageURL, setimageURL] = useState("");
  
   
@@ -138,12 +137,7 @@ export const Submit = () => {
       const twtr = value.replace('@', '');
       setTwitter(twtr);
       break;
-        case "plan":
-        setPlan(e.target.value);
-        break;
-        case "price":
-          setPrice(e.target.value);
-          break;
+        
       default:
         break;
     }
