@@ -19,7 +19,7 @@ export function AppSub() {
           onChange={handleChange}
           
           startContent={
-            <Search className="flex-shrink-0 text-2xl pointer-events-none text-default-400" />
+            <Search className="text-2xl text-default-400 pointer-events-none flex-shrink-0" />
           }
         />
 
