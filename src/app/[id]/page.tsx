@@ -2,8 +2,22 @@ import prisma from '@/src/lib/prisma';
 
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
+import { useRouter } from 'next/navigation';
 
-export default async function checkSubscription() {
+export default async function checkSubscription({ params }: { params: { id: any } }) {
+
+  const tool = await prisma.tools.findUnique({
+    where: {
+      toolUrl: params.id,
+    }
+  })
+
+ await prisma.tools.update({
+    where:{ toolUrl: params.id, },
+    data:{
+      views: tool.views + 1,
+    }
+  })
 
   const session = await getServerSession(authOptions);
 
