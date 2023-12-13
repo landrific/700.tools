@@ -74,24 +74,33 @@ export const Submit = () => {
  
   const [allplans, setAllPlans] = useState<Plan[]>([{ name: '', price: '' }]);
 
-  const handleRemovePlan = (index: number): void => {
-    if (plans && plans.length > minPlans) {
-      const updatedPlans = [...allplans];
+const handleRemovePlan = (index: number): void => {
+  if (allplans && allplans.length > minPlans) {
+    setAllPlans((prevPlans) => {
+      const updatedPlans = [...prevPlans];
       updatedPlans.splice(index, 1);
-      setAllPlans(updatedPlans);
-      const plansString = JSON.stringify(allplans, null, 2);
+      const plansString = JSON.stringify(updatedPlans, null, 2);
       setPlans(plansString);
-    }
-  };
+      return updatedPlans;
+    });
+  }
+};
 
-  const handlePlanChange = (index: number, field: keyof Plan, value: string): void => {
-    if (allplans) {
-      const updatedPlans = [...allplans];
-      updatedPlans[index][field] = value;
-      const plansString = JSON.stringify(allplans, null, 2);
-      setPlans(plansString);
-    }
-  };
+const handlePlanChange = (index: number, field: keyof Plan, value: string): void => {
+  if (allplans) {
+    const updatedPlans = [...allplans];
+    updatedPlans[index][field] = value;
+
+    // Check if all input values are empty, and set plans to an empty string if true
+    const allInputsEmpty = updatedPlans.every(plan => plan.name === '' && plan.price === '');
+    const plansString = allInputsEmpty ? '' : JSON.stringify(updatedPlans, null, 2);
+
+    setAllPlans(updatedPlans);
+    setPlans(plansString);
+  }
+};
+
+
 
   const handleAddPlan = (): void => {
     // Check if all inputs are empty
@@ -231,7 +240,7 @@ let currentProgress = 0;
     
       <div className="flex flex-col items-center gap-2">
       Logo: 
-      {progress}%
+     
       <div className="container">
       <SingleImageDropzone
         width={200}
@@ -444,7 +453,7 @@ let currentProgress = 0;
     
   <div>
         
-      <Button radius="full" onClick={handleAddPlan}><PlusCircle /> Add Plan</Button>
+      <Button radius="full" size="sm" onClick={handleAddPlan}><PlusCircle /> Add Plan</Button>
       {allplans.map((plan, index) => (
         <div key={index} className="flex flex-wrap gap-2 mb-6 md:mb-0 md:flex-nowrap">
          <Input
