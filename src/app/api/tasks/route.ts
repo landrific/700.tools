@@ -32,12 +32,7 @@ export async function POST(req: Request) {
       });
     }
 
-    if (!plans ) {
-      return NextResponse.json({
-        error: "Missing Plans fields",
-        status: 400,
-      });
-    }
+  
 
     if (!website) {
       return NextResponse.json({
