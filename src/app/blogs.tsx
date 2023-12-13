@@ -7,17 +7,12 @@ import styles from './CardLayout.module.css';
 import Image from 'next/image';
 import { Chip } from "@nextui-org/react";
 import formatDate from './formatDate';
-import "../style.css"
-import '../ProductCard.css';
+import "./style.css"
+import './ProductCard.css';
 
 import { AppSub } from "./modal";
 
 
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/src/components/ui/alert"
 
 const BlogsPage = async () => {
   
@@ -68,7 +63,7 @@ const XTWT = (
     
   {sortedPosts.length > 0 ? (
     sortedPosts.map((product) => (
-      <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolName}`}>
+      <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
         
 
 <div className="promoted-badge">
