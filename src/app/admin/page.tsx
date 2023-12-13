@@ -1,6 +1,6 @@
 "use client";
 import Tasks from "./Components/Tasks/Tasks";
-import { useGlobalState } from "@/src/app/context/globalProvider";
+import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 
 export default function Home() {
   const { tasks } = useGlobalState();
