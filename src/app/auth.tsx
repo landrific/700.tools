@@ -9,7 +9,7 @@ export const LoginButton = () => {
 }
 
 export const SignupButton = () => {
-  return <Button onClick={() => signIn()} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-yellow-500">
+  return <Button onClick={() => signIn()} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
   Get Started
 </Button>
 
