@@ -44,7 +44,7 @@ const Card = ({ title, content, price, was, isSelected, onCardClick, showSaveBad
   return (
     <div style={cardStyle} onClick={onCardClick}>
       
-      <Checkbox style={checkboxStyle} isSelected={isSelected} onChange={() => setIsSelected(!isSelected)} radius="full"></Checkbox>
+      <Checkbox style={checkboxStyle} isSelected={isSelected} onClick={onCardClick} radius="full"></Checkbox>
       <div>
         <h3 style={titleStyle}>{title} {showSaveBadge && <Chip color="success">{showSaveBadge}</Chip>} </h3>
         
