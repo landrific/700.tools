@@ -11,13 +11,12 @@ import './ProductCard.css';
 
 export default async function BlogsPage() {
   
- 
+  
   
   const posts = await prisma.tools.findMany({
     where: {
       isAccepted: true,
-      
-    },
+    }
     
   });
 
