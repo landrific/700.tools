@@ -5,7 +5,7 @@ import {Checkbox} from "@nextui-org/react";
 const Card = ({ title, content, price, was, isSelected, onCardClick, showSaveBadge, offer }) => {
 
   const cardStyle = {
-    border: isSelected ? '2px solid blue' : '0.4px solid #ccc',
+    border: isSelected ? '2px solid #18c964' : '0.4px solid #ccc',
     padding: '10px',
 
     borderRadius: '5px',
