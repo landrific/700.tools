@@ -78,7 +78,7 @@ status = 'Accepted';
         
       </div>
       <div className="flex gap-1">
-      <Link href={"/admin/review/" + toolUrl}><Eye color="#fff" /></Link>
+      <Link target="_blank" href={"/admin/review/" + toolUrl}><Eye color="#fff" /></Link>
        
        <button
           className="reject"
