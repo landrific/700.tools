@@ -41,24 +41,7 @@ export function Footer() {
   
   </a>
 
-  <a
-    target="_blank"
-    href={"https://www.linkedin.com/in/"+linkedin}
-    rel="noopener noreferrer"
-    aria-label="LinkedIn"
-    className="mr-2" // Add margin-right for spacing
-  >
-    <LinkedinIcon />
-  </a>
-
-  <a
-    target="_blank"
-    href={"https://www.instagram.com/"+instagram}
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-  >
-   <InstagramIcon />
-  </a>
+  
 </div>
 
 
