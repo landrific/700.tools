@@ -13,7 +13,6 @@ import { signIn, signOut } from 'next-auth/react'
 import { register } from "@/src/lib/register";
 import {Badge, Avatar} from "@nextui-org/react";
 
-import {Card, CardBody} from "@nextui-org/react";
 
 export async function Header() {
     const session = await getServerSession(authOptions);
@@ -30,7 +29,7 @@ export async function Header() {
     <Navbar isBordered isBlurred={false}>
       <Link href="/">
        
-        <Image style={{cursor:'pointer'}} src="/logo.png" height={50} width={100} alt="700.tools" />
+        <Image style={{cursor:'pointer', maxHeight:'50px'}} src="/logo.png" height={50} width={100} alt="700.tools" />
       
       </Link>
       <NavbarContent className="hidden gap-4 sm:flex" justify="center">

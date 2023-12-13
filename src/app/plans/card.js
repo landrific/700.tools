@@ -35,13 +35,6 @@ const Card = ({ title, content, price, was, isSelected, onCardClick, showSaveBad
   };
 
 
-  const badgeStyle = {
-    marginLeft: '10px',
-    backgroundColor: 'green',
-    color: 'white',
-    padding: '5px',
-    borderRadius: '3px',
-  };
   const discountLineStyle = {
     textDecoration: 'line-through',
     color: 'gray',

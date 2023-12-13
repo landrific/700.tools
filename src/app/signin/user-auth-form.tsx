@@ -53,53 +53,12 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
         </div>
         <div className="relative flex justify-center text-xs uppercase">
           <span className="px-2 bg-background text-muted-foreground">
-            Or continue with
+            
           </span>
         </div>
       </div>
       
-      <form onSubmit={onSubmit}>
-        <div className="grid gap-2">
-          <div className="grid gap-1">
-            <Label className="sr-only" htmlFor="email">
-              Email
-            </Label>
-            <Input
-              id="email"
-              placeholder="name@example.com"
-              type="email"
-              autoCapitalize="none"
-              autoComplete="email"
-              labelPlacement="outside"
-              label="Email"
-              autoCorrect="off"
-              disabled={isLoading2}
-            />
-
-<Label className="sr-only" htmlFor="email">
-              Password
-            </Label>
-            <Input
-              id="password"
-              placeholder="Your Password"
-              type="password"
-              autoCapitalize="none"
-              labelPlacement="outside"
-              label="Password"
-              autoCorrect="off"
-              disabled={isLoading2}
-            />
-          </div>
-          <Button disabled={isLoading2}>
-          {isLoading2 ? (
-          <Icons.spinner className="w-4 h-4 mr-2 animate-spin" />
-        ) : (
-          null
-        )}{" "}
-            Sign In with Email
-          </Button>
-        </div>
-      </form>
+      
       
     </div>
   )

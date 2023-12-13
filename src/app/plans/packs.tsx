@@ -32,6 +32,7 @@ export default function Packs({ user }: Props) {
     justifyContent: 'center',
     alignItems: 'center',
     width:'100%',
+    paddingTop: '15px'
     
     
   };
