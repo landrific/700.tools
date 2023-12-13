@@ -22,7 +22,7 @@ const PokemonList = async ({
     <>
       {pokemon?.results.map((pokemon: PokemonType) => (
         
-          <div key={pokemon.id} className="flex flex-col items-center gap-4 p-4">
+          <div key={pokemon.name} className="flex flex-col items-center gap-4 p-4">
             <img
               src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${
                 pokemon.url.split("/")[6]
