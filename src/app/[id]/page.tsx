@@ -9,15 +9,16 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
-    }
-  })
-
- await prisma.tools.update({
-    where:{ toolUrl: params.id, },
-    data:{
-      views: tool?.views && tool.views + 1,
-    }
-  })
+    },
+  });
+  
+  await prisma.tools.update({
+    where: { toolUrl: params.id },
+    data: {
+      views: (tool?.views ?? 0) + 1,
+    },
+  });
+  
 
   const session = await getServerSession(authOptions);
 
