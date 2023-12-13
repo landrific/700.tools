@@ -17,10 +17,7 @@ interface Props {
 
 function Tasks({ title, tasks }: Props) {
   const { theme, isLoading, openModal, modal, allTasks } = useGlobalState();
-  
-function reload() {
-  allTasks();
-}
+
   return (
     <TaskStyled theme={theme}>
       {modal && <Modal content={<CreateContent />} />}
