@@ -59,12 +59,6 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
-// Function to convert HTML to plain text
-const htmlToText = (html: any) => {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  return doc.body.textContent || '';
-};
-
 
   return (
     <>
@@ -116,9 +110,7 @@ const htmlToText = (html: any) => {
             
               <h2 className="product-title">{product.toolName}</h2>
               
-              // Inside your component
-<p className="product-slogan" dangerouslySetInnerHTML={{ __html: htmlToText(product.slogan ? product.slogan : product.description) }} />
-
+              <p className="product-slogan">{product.slogan}</p>
 
             </div>
           </div>
