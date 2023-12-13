@@ -64,7 +64,7 @@ function CreateContent() {
     };
 
     try {
-      const res = await axios.post("/api/tasks", task);
+      const res = await axios.post("/api/admin", task);
 
       if (res.data.error) {
         toast.error(res.data.error);
@@ -144,7 +144,7 @@ function CreateContent() {
         
       </div>
      
-      <div className="submit-btn flex justify-end">
+      <div className="flex justify-end submit-btn">
         <Button
           type="submit"
           name="Add Tool"

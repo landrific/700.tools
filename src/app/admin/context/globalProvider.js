@@ -39,7 +39,7 @@ const router = useRouter();
   const allTasks = async () => {
     setIsLoading(true);
     try {
-      const res = await axios.get("/api/tasks");
+      const res = await axios.get("/api/admin");
 
       const sorted = res.data.sort((a, b) => {
         return (
@@ -60,7 +60,7 @@ const router = useRouter();
   
   const deleteTask = async (id) => {
     try {
-      const res = await axios.delete(`/api/tasks/${id}`);
+      const res = await axios.delete(`/api/admin/${id}`);
       toast.success("Task deleted");
 
       allTasks();
@@ -72,7 +72,7 @@ const router = useRouter();
 
   const updateTask = async (task) => {
     try {
-      const res = await axios.put(`/api/tasks`, task);
+      const res = await axios.put(`/api/admin`, task);
 
       toast.success("Task updated");
 

@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { GlobalProvider } from "@/src/app/context/globalProvider";
+import { GlobalProvider } from "@/src/app/create/context/globalProvider";
 import { Toaster } from "react-hot-toast";
 
 interface Props {
@@ -18,7 +18,7 @@ function ContextProvider({ children }: Props) {
 
   if (!isReady) {
     return (
-      <div className="w-full h-full flex items-center justify-center">
+      <div className="flex items-center justify-center w-full h-full">
         <span className="loader"></span>
       </div>
     );
