@@ -222,7 +222,7 @@ let currentProgress = 0;
        
      } catch (error) {
       handleSubmit;
-      
+      setisLoad(false);
        
        console.log(error);
      }
