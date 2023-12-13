@@ -43,6 +43,9 @@ model Tools {
     paidTo      DateTime?
     createdAt   DateTime  @default(now()) @map("created_at")
     updatedAt   DateTime  @updatedAt
+
+    // Define the relationship between Tools and Subscriptions
+    subscriptions Subscription[]
 }
 
 model Subscription {
@@ -55,4 +58,8 @@ model Subscription {
     plan      String?
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt
+
+    // Define the relationship between Subscriptions and Tools
+    toolId Int
+    tool   Tools @relation(fields: [toolId], references: [id])
 }
