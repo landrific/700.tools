@@ -74,17 +74,19 @@ export const Submit = () => {
  
   const [allplans, setAllPlans] = useState<Plan[]>([{ name: '', price: '' }]);
 
-const handleRemovePlan = (index: number): void => {
-  if (allplans && allplans.length > minPlans) {
+  const handleRemovePlan = (index: number): void => {
     setAllPlans((prevPlans) => {
       const updatedPlans = [...prevPlans];
       updatedPlans.splice(index, 1);
-      const plansString = JSON.stringify(updatedPlans, null, 2);
+  
+      // Check if all plans are empty, and set plans to an empty string if true
+      const allPlansEmpty = updatedPlans.every(plan => plan.name === '' && plan.price === '');
+      const plansString = allPlansEmpty ? '' : JSON.stringify(updatedPlans, null, 2);
+  
       setPlans(plansString);
       return updatedPlans;
     });
-  }
-};
+  };
 
 const handlePlanChange = (index: number, field: keyof Plan, value: string): void => {
   if (allplans) {
@@ -486,7 +488,7 @@ let currentProgress = 0;
           />
 </div>
           
-            <XCircle onClick={() => handleRemovePlan(index)} />
+            <span onClick={() => handleRemovePlan(index)}><XCircle /></span>
           
         </div>
       ))}
