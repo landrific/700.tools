@@ -1,5 +1,6 @@
 import prisma from "@/src/lib/prisma";
-
+import { getServerSession } from 'next-auth'
+import { authOptions } from "@/src/lib/auth";
 
 const generateRandomString = (length: number): string => {
   const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -35,6 +36,14 @@ export default async function App() {
 
   const dynamicProperty1 = generateRandomString(10);
 
+  const session = await getServerSession(authOptions);
+
+    const user = session?.user || {};
+
+    const getUser = await prisma.subscription.findUnique({
+      where: { email: user.email || '' },
+    });
+
 await prisma.tools.createMany({
 
   data:
@@ -48,6 +57,7 @@ await prisma.tools.createMany({
     twitter: twitter.replace('@', ''),
     website,
     isAccepted,
+    paidTo: getUser?.renewsAt || '',
     },
   
 ],

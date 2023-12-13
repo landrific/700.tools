@@ -25,27 +25,24 @@ model Users {
 }
 
 model Tools {
-    id          Int       @id @default(autoincrement())
-    Owner       String?   @unique
+    id          Int      @id @default(autoincrement())
+    Owner       String?  @unique
     toolName    String
-    toolUrl     String    @unique
+    toolUrl     String   @unique
     slogan      String?
     imageURL    String
-    description String?   @db.LongText
+    description String?  @db.LongText
     twitter     String?
     plans       String?
     website     String
     category    String?
     acceptedBy  String?
-    isPromoted  Boolean   @default(false)
-    isAccepted  Boolean   @default(false)
-    isRejected  Boolean   @default(false)
-    paidTo      DateTime?
-    createdAt   DateTime  @default(now()) @map("created_at")
-    updatedAt   DateTime  @updatedAt
-
-    // Define the relationship between Tools and Subscriptions
-    subscriptions Subscription[]
+    isPromoted  Boolean  @default(false)
+    isAccepted  Boolean  @default(false)
+    isRejected  Boolean  @default(false)
+    paidTo      DateTime
+    createdAt   DateTime @default(now()) @map("created_at")
+    updatedAt   DateTime @updatedAt
 }
 
 model Subscription {
@@ -58,8 +55,4 @@ model Subscription {
     plan      String?
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt
-
-    // Define the relationship between Subscriptions and Tools
-    toolId Int
-    tool   Tools @relation(fields: [toolId], references: [id])
 }

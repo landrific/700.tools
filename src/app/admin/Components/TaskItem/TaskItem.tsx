@@ -22,6 +22,7 @@ interface Props {
   createdAt: any;
   isAccepted: boolean;
   isRejected: boolean;
+  paidTo: Date;
   
   id: string;
 }

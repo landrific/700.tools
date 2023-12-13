@@ -17,7 +17,7 @@ export default function Packs({ user }: Props) {
  
 
   const [selectedCard, setSelectedCard] = useState("Monthly");
-  const [email, setEmail] = useState('');
+  
 
   const handleCardClick = (cardTitle: any) => {
 
@@ -41,7 +41,7 @@ export default function Packs({ user }: Props) {
 
 let plan_link;
 if (selectedCard === "Monthly") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + user.email;
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e?checkout[email]="+user.email+"&checkout[name]="+user.name+"&checkout[discount_code]=FIRSTMONTH";
 } else if (selectedCard === "Annual") {
   plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e";
 } else if (selectedCard === "One Time Payment") {

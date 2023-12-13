@@ -13,6 +13,10 @@ export async function POST(req: Request) {
 
     const user = session?.user || {};
 
+    const getUser = await prisma.subscription.findUnique({
+      where: { email: user.email || '' },
+    });
+
     if (!session) {
       return NextResponse.json({ error: "Unauthorized", status: 401 });
     }
@@ -80,6 +84,7 @@ if (user.email) {
           twitter,
           plans,
           website,
+          paidTo: getUser?.renewsAt,
           
         
         },
@@ -105,6 +110,7 @@ if (user.email) {
           twitter,
           plans,
           website,
+          paidTo: getUser?.renewsAt || '',
 
            },
       });
@@ -116,6 +122,7 @@ if (user.email) {
           email: user.email,
           name: user.name,
           image: user.image,
+
          
 
            },

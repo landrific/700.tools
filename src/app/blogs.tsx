@@ -16,16 +16,7 @@ export default async function BlogsPage() {
   const posts = await prisma.tools.findMany({
     where: {
       isAccepted: true,
-      subscriptions: {
-        some: {
-          renewsAt: {
-            gte: new Date(), // Filter for dates greater than or equal to the current date
-          },
-        },
-      },
-    },
-    include: {
-      subscriptions: true, // Include subscription details in the result
+      
     },
     
   });

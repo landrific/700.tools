@@ -14,6 +14,7 @@ interface Props {
   isAccepted: boolean;
   isRejected: boolean;
   id: string;
+  paidTo: Date;
 }
 
 function TaskItem({ toolName, toolUrl, slogan, description, createdAt, isAccepted, isRejected, id }: Props) {
