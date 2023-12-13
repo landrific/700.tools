@@ -84,6 +84,13 @@ if (user.email) {
         
         },
       });
+
+      await prisma.users.update({
+        where: { email: user?.email },
+        data: {
+          toolName,
+        },
+      });
       
       
     } else {
@@ -98,6 +105,18 @@ if (user.email) {
           twitter,
           plans,
           website,
+
+           },
+      });
+
+      await prisma.users.create({
+        data: {
+          toolName,
+          
+          email: user.email,
+          name: user.name,
+          image: user.image,
+         
 
            },
       });

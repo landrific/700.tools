@@ -14,7 +14,7 @@ export async function DELETE(
 
     const task = await prisma.tools.delete({
       where: {
-        toolName: id,
+        toolUrl: id,
       },
     });
 
