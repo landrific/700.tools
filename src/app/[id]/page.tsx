@@ -28,9 +28,6 @@ export default async function checkSubscription({ params }: { params: { id: any 
     });
   }
 
-  const addClick() => {
-
-  }
 
   return (
     <div className='w-full'>
@@ -77,7 +74,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
       <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
         {/* Button */}
         <Link href={"https://"+tool?.website} target='_blank'>
-        <Button onClick={addClick} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+        <Button variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
   Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
           </Link>
