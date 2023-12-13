@@ -60,13 +60,14 @@ export async function Menu() {
     <>
     <DropdownMenu>
       <DropdownMenuTrigger style={{cursor:'pointer'}} asChild>
-      {user?.image && 
+     
         <Avatar
           isBordered
           radius="full"
-          src={user?.image}
+          src={user?.image || ''}
+          
         />
-}
+
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>My Account </DropdownMenuLabel>

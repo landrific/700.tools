@@ -54,7 +54,7 @@ const XTWT = (
   
 );
 
-const MAX_ITEMS = 20; // Maximum number of items to display
+const MAX_ITEMS = 700; // Maximum number of items to display
 
 
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
