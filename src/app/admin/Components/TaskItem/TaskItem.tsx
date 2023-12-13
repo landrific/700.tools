@@ -14,6 +14,7 @@ import { Eye, XCircle, CheckCircle } from "lucide-react";
 
 interface Props {
   toolName: string;
+  toolUrl: string;
   slogan: string;
   imageURL: string;
   description: string;
@@ -25,7 +26,7 @@ interface Props {
   id: string;
 }
 
-function TaskItem({ toolName, slogan, imageURL, twitter, description, createdAt, isAccepted, isRejected, id }: Props) {
+function TaskItem({ toolName,toolUrl, slogan, imageURL, twitter, description, createdAt, isAccepted, isRejected, id }: Props) {
   const { theme, deleteTask, updateTask } = useGlobalState();
   const [isFollowed, setIsFollowed] = React.useState(false);
   const router = useRouter();
@@ -78,7 +79,7 @@ status = 'Accepted';
       </div>
       <div className="flex gap-1">
       <button onClick={() => {
-                handleClick(toolName);
+                handleClick(toolUrl);
               }} ><Eye color="#fff" /></button>
        
        <button
@@ -86,7 +87,7 @@ status = 'Accepted';
           onClick={() => {
             const task = {
               id,
-              toolName,
+              toolUrl,
               isAccepted: false,
               isRejected: true,
             };
@@ -102,7 +103,7 @@ status = 'Accepted';
           onClick={() => {
             const task = {
               id,
-              toolName,
+              toolUrl,
               isAccepted: true,
               isRejected: false,
               

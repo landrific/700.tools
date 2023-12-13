@@ -9,6 +9,7 @@ import { add, plus } from "@/src/app/utils/Icons";
 
 function CreateContent() {
   const [toolName, setToolName] = useState("");
+  const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState("");
   const [createdAt, setCreatedAt] = useState("");
@@ -21,6 +22,8 @@ function CreateContent() {
     switch (name) {
       case "toolName":
         setToolName(e.target.value);
+        const urlTool = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
+    setToolUrl(urlTool);
         break;
         
         case "slogan":

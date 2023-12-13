@@ -46,6 +46,7 @@ function reload() {
           <TaskItem
             key={task.id}
             toolName={task.toolName}
+            toolUrl={task.toolUrl}
             slogan={task.slogan}
             imageURL={task.imageURL}
             twitter={task.twitter}

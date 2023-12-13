@@ -27,7 +27,8 @@ model Users {
 model Tools {
     id          Int       @id @default(autoincrement())
     Owner       String?   @unique
-    toolName    String    @unique
+    toolName    String
+    toolUrl     String    @unique
     slogan      String?
     imageURL    String
     description String?   @db.LongText
@@ -54,13 +55,4 @@ model Subscription {
     plan      String?
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt
-}
-
-model WebhookEvent {
-    id              Int      @id @default(autoincrement())
-    createdAt       DateTime @default(now())
-    eventName       String
-    processed       Boolean  @default(false)
-    body            Json
-    processingError String?
 }

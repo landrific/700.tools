@@ -58,7 +58,7 @@ const XTWT = (
     
   {sortedPosts.length > 0 ? (
     sortedPosts.map((product) => (
-      <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolName}`}>
+      <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
         
 
 <div className="promoted-badge">
@@ -91,7 +91,7 @@ const XTWT = (
             <div className="products">
             <Image
               src={product.imageURL}
-              alt={product.toolName}
+              alt={product.toolUrl}
               height={80}
               width={80}
             />

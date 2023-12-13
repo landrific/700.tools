@@ -49,11 +49,9 @@ export const Submit = () => {
  
   const { edgestore } = useEdgeStore();
 
-  const [dragging, setDragging] = useState(false);
-  const [imageSrc, setImageSrc] = useState<string | null>(null);
-  
-
+ 
   const [toolName, setToolName] = useState("");
+  const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState("");
@@ -120,10 +118,10 @@ export const Submit = () => {
 
     switch (name) {
       case "toolName":
-    const newValue = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
-    setToolName(newValue);
-    break;
-
+        setToolName(e.target.value);
+        const urlTool = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
+    setToolUrl(urlTool);
+        break;
       case "slogan":
         setSlogan(e.target.value);
         break;
@@ -150,7 +148,6 @@ export const Submit = () => {
         break;
     }
   };
-const deals = JSON.stringify(plans, null, 2);
 
 const router = useRouter()
 
@@ -188,6 +185,7 @@ let currentProgress = 0;
  
      const task = {
        toolName,
+       toolUrl,
        slogan,
        imageURL,
        description,
@@ -211,7 +209,7 @@ let currentProgress = 0;
         toast.success("Task created successfully.");
         
          setisLoad(false);
-         router.push('/'+toolName);
+         router.push('/'+toolUrl);
         
          
          

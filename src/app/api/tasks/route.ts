@@ -17,7 +17,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized", status: 401 });
     }
 
-    const { toolName, slogan, imageURL, description, twitter, website, plans, } = await req.json();
+    const { toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, } = await req.json();
 
     if (!toolName) {
       return NextResponse.json({
@@ -72,6 +72,7 @@ if (user.email) {
         where: { Owner: user?.email },
         data: {
           toolName,
+          toolUrl,
           slogan,
           description,
           imageURL,
@@ -87,7 +88,9 @@ if (user.email) {
       
     } else {
       await prisma.tools.create({
-        data: { toolName,
+        data: {
+          toolName,
+          toolUrl,
           slogan,
           description,
           Owner: user.email,
@@ -131,7 +134,7 @@ export async function GET(req: Request) {
 export async function PUT(req: Request) {
   try {
    
-    const { isAccepted, isRejected, toolName, id } = await req.json();
+    const { isAccepted, isRejected, toolName,toolUrl, id } = await req.json();
 
     const session = await getServerSession(authOptions);
 
@@ -139,7 +142,7 @@ export async function PUT(req: Request) {
 
     const task = await prisma.tools.update({
       where: {
-        toolName: toolName,
+        Owner: user?.email || '',
       },
       data: {
         isAccepted,

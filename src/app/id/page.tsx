@@ -23,6 +23,7 @@ export default async function App() {
   const owner = `${baseOwner}-${uniqueOwnerIdentifier}`;
 
   const toolName = `${baseToolName} ${uniqueIdentifier}`;
+  const toolUrl = `${baseToolName} ${uniqueIdentifier}`;
   const slogan = 'Magic in Every Line';
   const description = 'Experience the enchantment of coding with CodeMancer Pro';
   
@@ -40,7 +41,7 @@ await prisma.tools.createMany({
   [
     {
       toolName,
-    
+    toolUrl,
     description,
     Owner: owner,
     imageURL,
