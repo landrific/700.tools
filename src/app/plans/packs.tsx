@@ -39,13 +39,15 @@ export default function Packs({ user }: Props) {
 
  
 const details = "?checkout[email]="+user.email+"&checkout[name]="+user.name+"&checkout[discount_code]=FIRSTMONTH";
+const lifetime = "?checkout[email]="+user.email+"&checkout[name]="+user.name;
+
 let plan_link;
 if (selectedCard === "Monthly") {
   plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + details;
 } else if (selectedCard === "Annual") {
   plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + details;
 } else if (selectedCard === "One Time Payment") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + details;
+  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + lifetime;
 } else {
   plan_link = '#'
 }
