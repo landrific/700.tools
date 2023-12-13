@@ -78,9 +78,7 @@ status = 'Accepted';
         
       </div>
       <div className="flex gap-1">
-      <button onClick={() => {
-                handleClick(toolUrl);
-              }} ><Eye color="#fff" /></button>
+      <Link href={"/review/" + toolUrl}><button><Eye color="#fff" /></button></Link>
        
        <button
           className="reject"
