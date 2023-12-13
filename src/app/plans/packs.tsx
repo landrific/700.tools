@@ -60,7 +60,7 @@ if (selectedCard === "Monthly") {
 
 <Card
           title="Monthly"
-          content="1st month: $1, then $4.99/month. Grab it now!"
+          content="1st month: $1, then $4.99/month!"
           price="$1"
           was="$4.99"
           isSelected={selectedCard === 'Monthly'}
