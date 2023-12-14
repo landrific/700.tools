@@ -36,8 +36,8 @@ export default async function checkSubscription({ params }: { params: { id: any 
     {tool ? (
  <div className='w-full'>
  {/* Left side */}
- <div style={{ display: 'flex', alignItems: 'center' }}>
-   <div style={{ display: 'flex', alignItems: 'center', marginRight: '16px' }}>
+ <div style={{ alignItems: 'center' }}>
+   <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
      {/* Circular Image */}
      <img
        src="https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/2bc9cf44-0e14-4386-976a-4021bf92b256.jpg" // Replace with the actual path to your image
