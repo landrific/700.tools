@@ -8,8 +8,6 @@ import { Button } from '@nextui-org/react';
 import { ExternalLink } from 'lucide-react';
 import Error from './404';
 import Head from 'next/head';
-import { Title } from '@radix-ui/react-toast';
-import { TryIt } from '../try/page';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
@@ -40,7 +38,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
-   <TryIt />
+   
 
     {tool ? (
  <div className='w-full'>
