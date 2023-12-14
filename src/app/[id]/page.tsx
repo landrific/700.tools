@@ -9,7 +9,7 @@ import { ExternalLink } from 'lucide-react';
 import Error from './404';
 import Head from 'next/head';
 import { Title } from '@radix-ui/react-toast';
-import {TryIt} from '../try/page';
+import { TryIt } from '../try/page';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
@@ -17,7 +17,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   const user = session?.user || {};
 
-  const date = await TryIt();
+ 
 
   const tool = await prisma.tools.findUnique({
     where: {
@@ -40,7 +40,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
-   {date}
+   <TryIt />
 
     {tool ? (
  <div className='w-full'>
