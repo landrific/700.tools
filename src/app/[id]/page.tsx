@@ -1,5 +1,5 @@
 import prisma from '@/src/lib/prisma';
-
+import { getPageTitle } from '../utils';
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 import { useRouter } from 'next/navigation';
@@ -7,6 +7,9 @@ import Link from 'next/link';
 import { Button } from '@nextui-org/react';
 import { ExternalLink } from 'lucide-react';
 import Error from './404';
+import Head from 'next/head';
+import { Title } from '@radix-ui/react-toast';
+import {TryIt} from '../try/page';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
@@ -14,7 +17,8 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   const user = session?.user || {};
 
-  
+  const date = await TryIt();
+
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
@@ -31,8 +35,13 @@ export default async function checkSubscription({ params }: { params: { id: any 
   }
 
 
+
+  const pageTitle = tool?.toolName || '';
+
   return (
     <>
+   {date}
+
     {tool ? (
  <div className='w-full'>
  {/* Left side */}
@@ -40,8 +49,8 @@ export default async function checkSubscription({ params }: { params: { id: any 
    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
      {/* Circular Image */}
      <img
-       src="https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/2bc9cf44-0e14-4386-976a-4021bf92b256.jpg" // Replace with the actual path to your image
-       alt="Profile"
+       src={tool.imageURL} // Replace with the actual path to your image
+       alt={tool.toolName}
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}
      />
 
@@ -91,9 +100,11 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  </div>
 
 
- <p><strong>Description</strong></p>
- {tool?.description}
-</div>
+ <p>
+            <strong></strong>
+          </p>
+          <div dangerouslySetInnerHTML={{ __html: tool.description || '' }} />
+        </div>
     ) : (
       <div className='w-full'>
         <Error />
