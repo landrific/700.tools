@@ -16,8 +16,8 @@ export default async function App() {
 
   const myFunction = async () => {
 
-  
-
+    await prisma.tools.deleteMany();
+    
     const baseToolName = 'CodeMancer Pro';
   const uniqueIdentifier = generateRandomString(6); // Adjust the length as needed
 

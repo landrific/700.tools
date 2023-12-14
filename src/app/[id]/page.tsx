@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@nextui-org/react';
 import { ExternalLink } from 'lucide-react';
+import Error from './404';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
@@ -13,6 +14,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   const user = session?.user || {};
 
+  
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
@@ -30,66 +32,76 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
 
   return (
-    <div className='w-full'>
-    {/* Left side */}
-    <div style={{ display: 'flex', alignItems: 'center' }}>
-      <div style={{ display: 'flex', alignItems: 'center', marginRight: '16px' }}>
-        {/* Circular Image */}
-        <img
-          src="https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/2bc9cf44-0e14-4386-976a-4021bf92b256.jpg" // Replace with the actual path to your image
-          alt="Profile"
-          style={{ width: '90px', height: '90px', borderRadius: '10%' }}
-        />
+    <>
+    {tool ? (
+ <div className='w-full'>
+ {/* Left side */}
+ <div style={{ display: 'flex', alignItems: 'center' }}>
+   <div style={{ display: 'flex', alignItems: 'center', marginRight: '16px' }}>
+     {/* Circular Image */}
+     <img
+       src="https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/2bc9cf44-0e14-4386-976a-4021bf92b256.jpg" // Replace with the actual path to your image
+       alt="Profile"
+       style={{ width: '90px', height: '90px', borderRadius: '10%' }}
+     />
 
-        {/* Title and Twitter */}
-        <div style={{ marginLeft: '12px' }}>
-          {/* Title */}
-          <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName}</strong></h1>
+     {/* Title and Twitter */}
+     <div style={{ marginLeft: '12px' }}>
+       {/* Title */}
+       <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName}</strong></h1>
 
-          {tool?.twitter ? (
-          <div>
+       {tool?.twitter ? (
+       <div>
 
-          <Link href={"https://x.com/"+tool?.twitter} target='_blank'>
-            <span >
-            
-  <div style={{ display: 'flex', alignItems: 'center' }}>
-    <svg className="fill-current" height="14" viewBox="0 0 1200 1227" width="14" xmlns="http://www.w3.org/2000/svg">
-      <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"></path>
-    </svg>
-    <span style={{ marginLeft: '4px' }}>@{tool.twitter}</span>
-  </div>
+       <Link href={"https://x.com/"+tool?.twitter} target='_blank'>
+         <span >
+         
+<div style={{ display: 'flex', alignItems: 'center' }}>
+ <svg className="fill-current" height="14" viewBox="0 0 1200 1227" width="14" xmlns="http://www.w3.org/2000/svg">
+   <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"></path>
+ </svg>
+ <span style={{ marginLeft: '4px' }}>@{tool.twitter}</span>
+</div>
 
 
-            </span>
-            </Link>
-          </div>
+         </span>
+         </Link>
+       </div>
 ) : null}
 
-          {/* Slogan in gray */}
-         {tool?.slogan && <p style={{ color: 'gray' }}>{tool.slogan}</p> }
-        </div>
-      </div>
+       {/* Slogan in gray */}
+      {tool?.slogan && <p style={{ color: 'gray' }}>{tool.slogan}</p> }
+     </div>
+   </div>
 
-      {/* Right side */}
-      <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-        {/* Button */}
-        <Link href={"https://"+tool?.website} target='_blank'>
-        <Button variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
-  Visit {tool?.toolName} <ExternalLink size={18} />
+   {/* Right side */}
+   <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
+     {/* Button */}
+     <Link href={"https://"+tool?.website} target='_blank'>
+     <Button variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
-          </Link>
+       </Link>
+   </div>
+ </div>
+
+ {/* Divider */}
+ <div style={{ width: '100%', margin: '16px 0' }}>
+   <hr />
+ </div>
+
+
+ <p><strong>Description</strong></p>
+ {tool?.description}
+</div>
+    ) : (
+      <div className='w-full'>
+        <Error />
       </div>
-    </div>
-
-    {/* Divider */}
-    <div style={{ width: '100%', margin: '16px 0' }}>
-      <hr />
-    </div>
-
+    )
+  }
+    </>
    
-    <p><strong>Description</strong></p>
-    {tool?.description}
-  </div>
   )
 }
 
