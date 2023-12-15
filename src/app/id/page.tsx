@@ -26,14 +26,16 @@ export default async function App() {
   const owner = `${baseOwner}-${uniqueOwnerIdentifier}`;
 
   const toolName = `${baseToolName} ${uniqueIdentifier}`;
-  const toolUrl = `${baseToolName} ${uniqueIdentifier}`;
+  const toolUrls = `${baseToolName} ${uniqueIdentifier}`;
+  const toolUrl = toolUrls.replace(/\s/g, '-');
+
   const slogan = 'Magic in Every Line';
   const description = 'Experience the enchantment of coding with CodeMancer Pro';
   
   const twitter = '@CodeMancerPro';
   const website = 'https://www.codemancerpro.com';
   const imageURL =
-    'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/2bc9cf44-0e14-4386-976a-4021bf92b256.jpg';
+    'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/d37e74f2-fd0b-44f1-bf51-6178912ba869.jpg';
   const isAccepted = true;
 
   const dynamicProperty1 = generateRandomString(10);
@@ -53,13 +55,14 @@ await prisma.tools.createMany({
     {
       toolName,
     toolUrl,
+    slogan,
     description,
     Owner: owner,
     imageURL,
     twitter: twitter.replace('@', ''),
     website,
     isAccepted,
-    paidTo: getUser?.renewsAt || '',
+    paidTo: "2024-01-15T23:03:06.000Z",
     },
   
 ],
@@ -72,7 +75,7 @@ skipDuplicates: true,
 
   // Repeat the function 100 times
   const repeatFunction = () => {
-    for (let i = 0; i < 700 ; i++) {
+    for (let i = 0; i < 10 ; i++) {
       myFunction();
     }
   };

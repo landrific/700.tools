@@ -7,9 +7,11 @@ import Link from 'next/link';
 import { Button } from '@nextui-org/react';
 import { ExternalLink } from 'lucide-react';
 import Error from './404';
-import Head from 'next/head';
+
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
+
+  
 
   const session = await getServerSession(authOptions);
 
@@ -20,10 +22,17 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
+      isAccepted: true,
+      paidTo: {
+        gt: new Date(),
+      }
     },
   });
-  
+
+
   if (tool) {
+    
+
     await prisma.tools.update({
       where: { toolUrl: params.id },
       data: {
@@ -32,13 +41,27 @@ export default async function checkSubscription({ params }: { params: { id: any 
     });
   }
 
+  const tools = await prisma.tools.findMany({
+    where:{
+      isAccepted: true,
+      paidTo: {
+        gte: new Date() // gte stands for "greater than or equal to"
+      }
+    }
+  });
+  const randomIndex = Math.floor(Math.random() * tools.length);
+ 
 
-
-  const pageTitle = tool?.toolName || '';
+  const randomTool = tools[randomIndex];
+  const website = randomTool.toolUrl;
 
   return (
     <>
-   
+    <Link href={"/"+website}>
+   <button>
+      Visit Random Website
+    </button>
+    </Link>
 
     {tool ? (
  <div className='w-full'>
