@@ -5,7 +5,7 @@ import { authOptions } from "@/src/lib/auth";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@nextui-org/react';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRightCircle, ChevronLeftCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 
 
@@ -17,8 +17,6 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   const user = session?.user || {};
 
- 
-
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
@@ -29,10 +27,8 @@ export default async function checkSubscription({ params }: { params: { id: any 
     },
   });
 
-
   if (tool) {
     
-
     await prisma.tools.update({
       where: { toolUrl: params.id },
       data: {
@@ -57,11 +53,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
-    <Link href={"/"+website}>
-   <button>
-      Visit Random Website
-    </button>
-    </Link>
+    
 
     {tool ? (
  <div className='w-full'>
@@ -116,8 +108,15 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  </div>
 
  {/* Divider */}
- <div style={{ width: '100%', margin: '16px 0' }}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
+   
+   <ChevronLeftCircle onClick={() => window.history.back()} />
    <hr />
+
+   <Link href={"/"+website}>
+   <ArrowRightCircle />
+    </Link>
+   
  </div>
 
 
