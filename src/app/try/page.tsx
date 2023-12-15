@@ -3,7 +3,7 @@ import prisma from "@/src/lib/prisma";
 
 interface Props {
 
-  tools: any;
+  tools: any[];
 
   tool: any;
 }
