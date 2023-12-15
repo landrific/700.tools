@@ -140,22 +140,24 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  </div>
 
  {/* Divider */}
- <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
-   
- <Link href={"/"+url}><ChevronLeftCircle /></Link>
+ <div style={{ width: '100%', margin: '16px 0' }}>
    <hr />
-
-   <Link href={"/"+website}>
-   <ChevronRightCircle />
-    </Link>
-   
  </div>
 
 
- <p>
-            <strong></strong>
-          </p>
-          <div dangerouslySetInnerHTML={{ __html: tool.description || '' }} />
+ 
+          {/* desc with "Previous" and "Next" links */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
+            <Link href={"/" + url}><ChevronLeftCircle /></Link>
+
+            {/* Top description */}
+            <div>
+              
+              <div style={{paddingLeft:'5px', paddingRight:'5px'}} dangerouslySetInnerHTML={{ __html: tool.description || '' }} />
+            </div>
+
+            <Link href={"/" + website}><ChevronRightCircle /></Link>
+          </div>
         </div>
     ) : (
       <div className='w-full'>
