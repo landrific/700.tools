@@ -115,7 +115,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  {/* Divider */}
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
    
- <button onClick={() => window.history.back()}>Back</button>
+ <Link href={"/"+website}><ChevronLeftCircle /></Link>
    <hr />
 
    <Link href={"/"+website}>
