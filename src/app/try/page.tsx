@@ -4,9 +4,12 @@ import axios from "axios";
 
 export default async function Page() {
   
-  const res = await axios.get("/api/admin");
+  const res = await axios.get("/api/visitor");
 
   const data = res.data;
+
+  
+
   return (
     <>
    
