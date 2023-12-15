@@ -11,7 +11,7 @@ interface Props {
 
 export default async function DatePage({ tools, tool }: Props) {
   
-  const response = await fetch('api/task');
+  const response = await fetch('api/tasks');
   const data = await response.json();
  
   
