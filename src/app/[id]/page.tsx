@@ -5,7 +5,7 @@ import { authOptions } from "@/src/lib/auth";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@nextui-org/react';
-import { ArrowRightCircle, ChevronLeftCircle, ExternalLink } from 'lucide-react';
+import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 
 
@@ -119,7 +119,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
    <hr />
 
    <Link href={"/"+website}>
-   <ArrowRightCircle />
+   <ChevronRightCircle />
     </Link>
    
  </div>
