@@ -51,10 +51,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const randomTool = tools[randomIndex];
   const website = randomTool.toolUrl;
 
-  const back = () => {
-    // Implement your back functionality here
-    window.history.back(); // or any other logic you need
-  };
+ 
 
   return (
     <>
