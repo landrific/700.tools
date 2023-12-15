@@ -38,19 +38,49 @@ export default async function checkSubscription({ params }: { params: { id: any 
   }
 
   const tools = await prisma.tools.findMany({
-    where:{
+    where: {
       isAccepted: true,
       paidTo: {
-        gte: new Date() // gte stands for "greater than or equal to"
+        gte: new Date()
       }
     }
   });
-  const randomIndex = Math.floor(Math.random() * tools.length);
- 
-
-  const randomTool = tools[randomIndex];
-  const website = randomTool.toolUrl;
-
+  
+  let previousRandomIndex1 = -1;
+  let previousRandomIndex2 = -1;
+  
+  const getRandomIndex = (previousIndex: any) => {
+    let randomIndex;
+  
+    do {
+      randomIndex = Math.floor(Math.random() * tools.length);
+    } while (randomIndex === previousIndex);
+  
+    return randomIndex;
+  };
+  
+  // Get the first random tool
+  const randomIndex1 = getRandomIndex(previousRandomIndex1);
+  const randomTool1 = tools[randomIndex1];
+  
+  // Assign the URL to the variable named 'website1'
+  const website = randomTool1.toolUrl;
+  
+  // Update the previous index for the next iteration
+  previousRandomIndex1 = randomIndex1;
+  
+  // Get the second random tool
+  const randomIndex2 = getRandomIndex(previousRandomIndex2);
+  const randomTool2 = tools[randomIndex2];
+  
+  // Assign the URL to the variable named 'website2'
+  const url = randomTool2.toolUrl;
+  
+  // Update the previous index for the next iteration
+  previousRandomIndex2 = randomIndex2;
+  
+  // Now you can use 'website1' and 'website2' for the tool URLs
+  
  
 
   return (
@@ -112,7 +142,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  {/* Divider */}
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
    
- <Link href={"/"+website}><ChevronLeftCircle /></Link>
+ <Link href={"/"+url}><ChevronLeftCircle /></Link>
    <hr />
 
    <Link href={"/"+website}>
