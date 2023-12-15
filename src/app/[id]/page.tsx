@@ -51,6 +51,11 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const randomTool = tools[randomIndex];
   const website = randomTool.toolUrl;
 
+  const back = () => {
+    // Implement your back functionality here
+    window.history.back(); // or any other logic you need
+  };
+
   return (
     <>
     
@@ -110,7 +115,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  {/* Divider */}
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
    
-   <ChevronLeftCircle onClick={() => window.history.back()} />
+ <button onClick={() => window.history.back()}>Back</button>
    <hr />
 
    <Link href={"/"+website}>
