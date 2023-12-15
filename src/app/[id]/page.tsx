@@ -56,6 +56,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
       randomIndex = Math.floor(Math.random() * tools.length);
     } while (randomIndex === previousIndex);
   
+    getRandomIndex;
     return randomIndex;
   };
   

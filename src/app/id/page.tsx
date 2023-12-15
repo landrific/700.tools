@@ -82,7 +82,7 @@ skipDuplicates: true,
 
   repeatFunction();
 
-  //await prisma.tools.deleteMany({});
+  
 
   return (
     <>

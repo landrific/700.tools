@@ -65,5 +65,3 @@ export const register = async () => {
     }
       
     };
-
- 
