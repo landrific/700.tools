@@ -7,11 +7,9 @@ import Link from 'next/link';
 import { Button } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
-
+import DatePage from '../try/page';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
-
-  
 
   const session = await getServerSession(authOptions);
 
@@ -90,6 +88,10 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
     {tool ? (
  <div className='w-full'>
+
+<DatePage tools={tool} tool={params.id} />
+
+
  {/* Left side */}
  <div style={{ alignItems: 'center' }}>
    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
