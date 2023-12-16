@@ -17,6 +17,8 @@ import {
   Megaphone,
   BadgeCheck,
   Trophy,
+  BarChart3,
+  Wrench,
 
 
 } from "lucide-react"
@@ -70,17 +72,17 @@ export async function Menu() {
 
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>Hey 👋, {user?.name} </DropdownMenuLabel>
+        <DropdownMenuLabel>Hey, {user?.name} 👋 </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <User className="w-4 h-4 mr-2" />
-            <span>Profile</span>
+            <Wrench  className="w-4 h-4 mr-2" />
+            <span>My Tools</span>
             
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <CreditCard className="w-4 h-4 mr-2" />
-            <span>Billing</span>
+            <BarChart3 className="w-4 h-4 mr-2" />
+            <span>Analytics</span>
             
           </DropdownMenuItem>
           <DropdownMenuItem>
@@ -125,10 +127,12 @@ export async function Menu() {
 
         <DropdownMenuSeparator />
         
+        <Link href={"/help"}>
         <DropdownMenuItem>
           <LifeBuoy className="w-4 h-4 mr-2" />
           <span>Support</span>
         </DropdownMenuItem>
+        </Link>
         
         <DropdownMenuSeparator />
         <DropdownMenuItem>
