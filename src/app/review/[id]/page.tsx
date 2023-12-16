@@ -10,7 +10,9 @@ import Error from './404';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
-  
+  const session = await getServerSession(authOptions);
+
+  const user = session?.user || {};
 
   const tool = await prisma.tools.findUnique({
     where: {
@@ -19,9 +21,15 @@ export default async function checkSubscription({ params }: { params: { id: any 
     },
   });
 
-  const user = await prisma.users.findFirst({
+  const founder = await prisma.users.findFirst({
     where: {
       email: tool?.Owner || '',           
+    },
+  });
+
+  const admins = await prisma.users.findFirst({
+    where: {
+      email: user.email || '',           
     },
   });
 
@@ -43,7 +51,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
     <>
     
 
-    {tool ? (
+    {admins?.role === "ADMIN" && tool ? (
  <div className='w-full'>
 
 
@@ -107,9 +115,9 @@ export default async function checkSubscription({ params }: { params: { id: any 
    </div>
 
    <div style={{ marginLeft: 'auto'}}>
-    Owner: {user?.name} | Email: {tool?.Owner} <br />
+    Owner: {founder?.name} | Email: {tool?.Owner} <br />
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
-    Category: {tool.category ? tool.category : "None"}
+    Category: {tool.category ? tool.category : "None"} <br />
     Promoted: {tool.isPromoted} <br />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()}
    </div>
