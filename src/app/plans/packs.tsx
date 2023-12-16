@@ -92,7 +92,7 @@ if (selectedCard === "Monthly") {
           title="One Time Payment"
           content="First 10 customers: $49.99 for a lifetime. Don't miss out!"
           price="$49.99"
-          was="$149.99"
+          was="$99.99"
           offer={"FIRST 10 ONLY"}
           showSaveBadge={""}
           isSelected={selectedCard === 'One Time Payment'}
