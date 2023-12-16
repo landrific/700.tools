@@ -11,8 +11,6 @@ interface RichTextEditorProps {
   onChange: (value: string) => void;
 }
 
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-
 
 // Define the modules and formats you want to use with Quill
 const modules = {
