@@ -24,7 +24,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         ['bold', 'italic', 'underline', 'strike', 'blockquote'],
         [{ 'color': [] }, { 'background': [] }],
         [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-        ['link', 'image', 'video'],
+        ['link', 'image'],
       ],
     },
   };

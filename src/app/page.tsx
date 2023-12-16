@@ -30,18 +30,18 @@ const BlogsPage1 = async () => {
  
 
 
-  const counts = await prisma.tools.count({
+  const tools = await prisma.tools.findMany({
     where: {
       isAccepted: true,
+
+      paidTo: {
+        gt: new Date(),
+      }
     }
-    
   });
 
-  const spots_left = 700 - counts;
+  const spots_left = 700 - tools.length;
 
- if (spots_left <= 0) {
-
- }
 
   return (
 
@@ -108,7 +108,7 @@ const BlogsPage1 = async () => {
 
 </div>
 
-    <BlogsPage />
+    <BlogsPage posts={tools} />
 
     </div>
    

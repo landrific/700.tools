@@ -10,19 +10,17 @@ import formatDate from './formatDate';
 import "./style.css"
 import './ProductCard.css';
 
-import { AppSub } from "./modal";
 
 
+interface Props {
 
-const BlogsPage = async () => {
+  
+  posts: any;
+}
+
+const BlogsPage = ({ posts }: Props) => {
   
   
-  const posts = await prisma.tools.findMany({
-    where: {
-      isAccepted: true,
-    }
-    
-  });
 
 // Function to check if a product is new
 const isNewProduct = (createdAt: Date): boolean => {
