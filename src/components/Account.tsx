@@ -75,21 +75,29 @@ export async function Menu() {
         <DropdownMenuLabel>Hey, {user?.name} 👋 </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
+        <Link href={"/mytools"}>
           <DropdownMenuItem>
             <Wrench  className="w-4 h-4 mr-2" />
             <span>My Tools</span>
             
           </DropdownMenuItem>
+          </Link>
+
+          <Link href={"/analytics"}>
           <DropdownMenuItem>
             <BarChart3 className="w-4 h-4 mr-2" />
             <span>Analytics</span>
             
           </DropdownMenuItem>
+          </Link>
+
+          <Link href={"/settings"}>
           <DropdownMenuItem>
             <Settings className="w-4 h-4 mr-2" />
             <span>Settings</span>
             
           </DropdownMenuItem>
+          </Link>
           
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
