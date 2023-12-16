@@ -70,7 +70,7 @@ export async function Menu() {
 
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>My Account </DropdownMenuLabel>
+        <DropdownMenuLabel>Hey 👋, {user?.name} </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
