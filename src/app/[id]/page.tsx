@@ -35,6 +35,21 @@ export default async function checkSubscription({ params }: { params: { id: any 
     });
   }
 
+  const handleClick = async () => {
+
+    if (tool && tool.isAccepted) {
+      
+    await prisma.tools.update({
+      where: { toolUrl: params.id },
+      data: {
+        Clicks: (tool?.views ?? 0) + 1,
+      },
+    });
+
+  }
+
+  }
+
   const tools = await prisma.tools.findMany({
     where: {
       isAccepted: true,
@@ -166,7 +181,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
    <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
      {/* Button */}
      <Link href={"https://"+tool?.website} target='_blank'>
-     <Button variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+     <Button onClick={handleClick} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
 Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
        </Link>
