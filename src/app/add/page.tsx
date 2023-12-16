@@ -18,7 +18,7 @@ export default function DatePage() {
     
     // Your form submission logic here
     localStorage.setItem("website", url);
-    //router.push("/create");
+    router.push("/create");
   };
 
   return (
