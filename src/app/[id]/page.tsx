@@ -4,7 +4,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Button } from '@nextui-org/react';
+import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 import DatePage from '../add/page';
@@ -18,7 +18,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
-      isAccepted: true,
+      
       paidTo: {
         gt: new Date(),
       }
@@ -80,19 +80,32 @@ export default async function checkSubscription({ params }: { params: { id: any 
   
   // Now you can use 'website1' and 'website2' for the tool URLs
   
+  let status = '';
+
+  if (user.email === tool?.Owner) {
+    if (tool?.isAccepted) {
+      status = 'Accepted';
+    } else if (tool?.isRejected) {
+      status = 'Rejected';
+    } else {
+      status = 'In Review';
+    }
+  } 
  
 
   return (
     <>
     
 
-    {tool ? (
+    {(tool && tool?.isAccepted) || (tool && tool?.Owner === user.email) ? (
  <div className='w-full'>
+
 
 
  {/* Left side */}
  <div style={{ alignItems: 'center' }}>
    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
+    
      {/* Circular Image */}
      <img
        src={tool.imageURL} // Replace with the actual path to your image
@@ -100,10 +113,28 @@ export default async function checkSubscription({ params }: { params: { id: any 
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}
      />
 
-     {/* Title and Twitter */}
-     <div style={{ marginLeft: '12px' }}>
+    {/* Title, Status, and Twitter */}
+    <div style={{ marginLeft: '12px' }}>
+              
+              
        {/* Title */}
-       <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName}</strong></h1>
+
+      
+
+       <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName} </strong>
+       </h1> 
+
+       {/* Status */}
+{tool.Owner === user.email && (
+                <span style={{
+                  backgroundColor: getStatusColor(status),
+                  fontWeight: "18px",
+                  padding: '2px 15px 2px 15px',
+                  borderRadius: '50px',
+                }}>
+                  {status}
+                </span>
+              )}
 
        {tool?.twitter ? (
        <div>
@@ -112,7 +143,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
          <span >
          
 <div style={{ display: 'flex', alignItems: 'center' }}>
- <svg className="fill-current" height="14" viewBox="0 0 1200 1227" width="14" xmlns="http://www.w3.org/2000/svg">
+ <svg className="fill-current" height="12" viewBox="0 0 1200 1227" width="14" xmlns="http://www.w3.org/2000/svg">
    <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"></path>
  </svg>
  <span style={{ marginLeft: '4px' }}>@{tool.twitter}</span>
@@ -130,6 +161,8 @@ export default async function checkSubscription({ params }: { params: { id: any 
    </div>
 
    {/* Right side */}
+
+  
    <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
      {/* Button */}
      <Link href={"https://"+tool?.website} target='_blank'>
@@ -148,8 +181,8 @@ Visit {tool?.toolName} <ExternalLink size={18} />
 
  
           {/* desc with "Previous" and "Next" links */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', margin: '16px 0' }}>
-            <Link href={"/" + url}><ChevronLeftCircle /></Link>
+          <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+            {/* <Link href={"/" + url}><ChevronLeftCircle /></Link> */}
 
             {/* Top description */}
             <div>
@@ -157,11 +190,12 @@ Visit {tool?.toolName} <ExternalLink size={18} />
               <div style={{paddingLeft:'5px', paddingRight:'5px'}} dangerouslySetInnerHTML={{ __html: tool.description || '' }} />
             </div>
 
-            <Link href={"/" + website}><ChevronRightCircle /></Link>
+            {/* <Link href={"/" + website}><ChevronRightCircle /></Link> */}
           </div>
         </div>
     ) : (
       <div className='w-full'>
+        
         <Error />
       </div>
     )
@@ -171,4 +205,15 @@ Visit {tool?.toolName} <ExternalLink size={18} />
   )
 }
 
-
+function getStatusColor(status : any) {
+  switch (status) {
+    case 'Accepted':
+      return '#248624';
+    case 'Rejected':
+      return 'red';
+    case 'In Review':
+      return 'orange';
+    default:
+      return 'black'; // Default color for other statuses
+  }
+}
