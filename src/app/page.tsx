@@ -84,7 +84,7 @@ const BlogsPage1 = async () => {
   {spots_left > 0 ?  (
   
      
-        <Link key="create" href={'/create'}>
+        <Link key="create" href={'/add'}>
           <Button
             radius="full"
             style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}

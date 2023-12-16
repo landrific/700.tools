@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/src/components/ui/button"
-import { Input } from "@/src/components/ui/input"
+import { Button } from "@/src/components/ui/button";
+import { Input } from "@/src/components/ui/input";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -19,11 +19,13 @@ export default function DatePage() {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-      <form onSubmit={handleSubmit} className="w-full flex max-w-sm items-center space-x-2">
-        <label htmlFor="websiteInput">Website:</label>
-        <Input onChange={(event) => setUrl(event.target.value)} id="websiteInput" type="text" placeholder="Enter website URL" />
-        <Button type="submit">Create</Button>
+    <div style={{ display: 'flex', paddingTop:'20px', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+      <form onSubmit={handleSubmit} style={{ width: '50%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+       
+        <div style={{ display: 'flex', width: '100%' }}>
+          <Input onChange={(event) => setUrl(event.target.value)} id="websiteInput" type="text" style={{ flex: '1', marginRight: '8px' }} placeholder="Enter website URL" />
+          <Button type="submit">Create</Button>
+        </div>
       </form>
     </div>
   );

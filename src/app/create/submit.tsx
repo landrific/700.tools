@@ -54,7 +54,7 @@ export const Submit = () => {
   const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
-  const [website, setWebsite] = useState("");
+  const [website, setWebsite] = useState(localStorage.getItem('website'));
   const [twitter, setTwitter] = useState("");
   const [Owner, setOwner] = useState("");
  
@@ -359,7 +359,7 @@ let currentProgress = 0;
       <Input
       type="text"
       label="Website"
-      value={website}
+      value={website || ''}
       placeholder="700.tools"
       isRequired
       disabled={isLOAD}
@@ -467,7 +467,7 @@ let currentProgress = 0;
       
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
-            isRequired
+            
           />
 
 <div style={{width:'85%'}}>
@@ -484,7 +484,7 @@ let currentProgress = 0;
           
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'price', e.target.value)}
-            isRequired
+            
           />
 </div>
           

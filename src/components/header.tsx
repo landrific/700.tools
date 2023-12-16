@@ -34,18 +34,18 @@ export async function Header() {
       </Link>
       <NavbarContent className="hidden gap-4 sm:flex" justify="center">
         <NavbarItem>
-          <Link color="foreground" href="#">
+          <Link color="foreground" href="/roadmap">
+            Roadmap
+          </Link>
+        </NavbarItem>
+        <NavbarItem>
+          <Link href="/pricing" aria-current="page">
+            Pricing
+          </Link>
+        </NavbarItem>
+        <NavbarItem>
+          <Link color="foreground" href="/features">
             Features
-          </Link>
-        </NavbarItem>
-        <NavbarItem>
-          <Link href="#" aria-current="page">
-            Customers
-          </Link>
-        </NavbarItem>
-        <NavbarItem>
-          <Link color="foreground" href="#">
-            Integrations
           </Link>
         </NavbarItem>
       </NavbarContent>
