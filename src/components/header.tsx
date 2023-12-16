@@ -65,6 +65,11 @@ export async function Header() {
             Features
           </Link>
         </NavbarItem>
+        <NavbarItem>
+          <Link color="foreground" href="/contact">
+            Contact
+          </Link>
+        </NavbarItem>
       </NavbarContent>
       <NavbarContent justify="end">
         

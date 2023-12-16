@@ -23,6 +23,20 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
    
+    async signIn(userDetail) {
+      if (Object.keys(userDetail).length === 0) {
+        return false;
+      }
+      return true;
+    },
+    async redirect({ url, baseUrl }) {
+      return url.startsWith(baseUrl)
+    ? Promise.resolve(url)
+    : Promise.resolve(baseUrl)
+    },
+
+    
+    
     session: ({ session, token }) => {
       return {
         ...session,

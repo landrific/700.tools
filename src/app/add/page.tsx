@@ -4,7 +4,7 @@ import { Button } from "@nextui-org/react";
 import { Input } from "@nextui-org/react";
 import { CheckCircle, Loader2 } from "lucide-react";
 
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
@@ -16,8 +16,12 @@ import {
 
 export default function DatePage() {
   const router = useRouter();
+  
+  
   const [url, setUrl] = useState('');
   const [isLoad, setLoad] = useState(false);
+
+  
 
   const handleSubmit = async (event: any) => {
     event.preventDefault();
