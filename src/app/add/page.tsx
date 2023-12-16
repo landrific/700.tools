@@ -2,6 +2,7 @@
 
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
+import { Loader2 } from "lucide-react"
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,12 +11,14 @@ export default function DatePage() {
   const router = useRouter();
   const [url, setUrl] = useState('');
 
+  const [isLOAD, setisLoad] = useState(false);
+
   const handleSubmit = (event: any) => {
     event.preventDefault();
     
     // Your form submission logic here
     localStorage.setItem("website", url);
-    router.push("/create");
+    //router.push("/create");
   };
 
   return (
@@ -24,7 +27,17 @@ export default function DatePage() {
        
         <div style={{ display: 'flex', width: '100%' }}>
           <Input onChange={(event) => setUrl(event.target.value)} id="websiteInput" type="text" style={{ flex: '1', marginRight: '8px' }} placeholder="Enter website URL" />
-          <Button type="submit">Create</Button>
+          <Button type="submit" disabled={isLOAD}>
+            {isLOAD ? (
+<>
+<Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
+      </>
+
+            ) : "Create" }
+          
+            
+            
+            </Button>
         </div>
       </form>
     </div>
