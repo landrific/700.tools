@@ -1,6 +1,10 @@
-// components/RichTextEditor.tsx
-import ReactQuill, { Quill } from 'react-quill';
-import 'react-quill/dist/quill.snow.css'; // Import the styles
+import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+
+interface RichTextEditorProps {
+  value: string;
+  onChange: (value: string) => void;
+}
 
 // Define the modules and formats you want to use with Quill
 const modules = {
@@ -23,22 +27,20 @@ const formats = [
   'link', 'image',
 ];
 
-// Extend the Quill toolbar to add a custom button if needed
-const CustomButton = () => (
-  <button>
-    Custom Button
-  </button>
-);
+const QuillNoSSRWrapper = dynamic(() => import('react-quill'), {
+  ssr: false,
+});
 
-Quill.register('modules/customButton', CustomButton);
-
-const RichTextEditor: React.FC = () => {
+const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
   return (
-    <ReactQuill
+    <QuillNoSSRWrapper
       theme="snow"
       modules={{ ...modules, customButton: {} }}
-      formats={formats}
-      placeholder="Write something..."
+      style={{ backgroundColor: 'white', color: 'black' }}
+      value={value}
+      onChange={(content, delta, source, editor) => {
+        onChange(content);
+      }}
     />
   );
 };
