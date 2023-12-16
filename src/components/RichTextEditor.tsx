@@ -1,46 +1,41 @@
 import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import 'react-quill/dist/quill.snow.css'; // Import the styles
 
 interface RichTextEditorProps {
   value: string;
   onChange: (value: string) => void;
 }
 
-// Define the modules and formats you want to use with Quill
-const modules = {
-  toolbar: [
-    [{ header: [1, 2, false] }],
-    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-    [{ list: 'ordered' }, { list: 'bullet' }],
-    ['link', 'image'],
-    ['clean'],
-  ],
-  clipboard: {
-    matchVisual: false,
-  },
-};
-
-const formats = [
-  'header',
-  'bold', 'italic', 'underline', 'strike', 'blockquote',
-  'list', 'bullet',
-  'link', 'image',
-];
-
-const QuillNoSSRWrapper = dynamic(() => import('react-quill'), {
-  ssr: false,
-});
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
+  const [editorValue, setEditorValue] = useState(value);
+
+  const handleChange = (content: string, delta: any, source: string, editor: any) => {
+    setEditorValue(content);
+    onChange(content);
+  };
+
+  const modules = {
+    toolbar: {
+      container: [
+        [{ 'header': [1, 2, false] }],
+        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        ['link', 'image', 'video'],
+      ],
+    },
+  };
+
   return (
-    <QuillNoSSRWrapper
+    <ReactQuill
       theme="snow"
-      modules={{ ...modules, customButton: {} }}
-      style={{ backgroundColor: 'white', color: 'black' }}
-      value={value}
-      onChange={(content, delta, source, editor) => {
-        onChange(content);
-      }}
+      style={{backgroundColor:'white', color:'black'}}
+      value={editorValue}
+      onChange={handleChange}
+      modules={modules}
     />
   );
 };
