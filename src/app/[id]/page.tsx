@@ -25,7 +25,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
     },
   });
 
-  if (tool) {
+  if (tool && tool.isAccepted) {
     
     await prisma.tools.update({
       where: { toolUrl: params.id },
