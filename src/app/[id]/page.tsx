@@ -35,7 +35,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
     });
   }
 
-  const handleClick = async () => {
+  async function handleClick() {
 
     if (tool && tool.isAccepted) {
       
