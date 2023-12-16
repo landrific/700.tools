@@ -17,6 +17,12 @@ import {
 export default function DatePage() {
   const router = useRouter();
   
+  const site = localStorage.getItem("website");
+
+  if (site) {
+    router.push("/create");
+  }
+
   
   const [url, setUrl] = useState('');
   const [isLoad, setLoad] = useState(false);
