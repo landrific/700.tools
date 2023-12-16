@@ -10,7 +10,7 @@ export const LoginButton = () => {
 }
 
 export const SignupButton = () => {
-  return <Button onClick={() => window.location.href = ("/add")} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+  return <Button size='md' onClick={() => window.location.href = ("/add")} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
   Get Started <Sparkles size={20} />
 </Button>
 

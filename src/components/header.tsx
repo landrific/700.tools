@@ -4,6 +4,8 @@ import {AcmeLogo} from "./AcmeLogo";
 import Image from "next/image";
 import { ThemeSwitcher } from "./theme-switcher"
 
+import { NavbarMenu, NavbarMenuItem, NavbarMenuToggle } from "@nextui-org/react";
+
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 import { Menu } from "./Account"
@@ -18,15 +20,30 @@ export async function Header() {
     const session = await getServerSession(authOptions);
 
     const user = session?.user || {};
-
- 
-
   if (session) {
     register();
   }
   
+  const menuItems = [
+    "Profile",
+    "Dashboard",
+    "Activity",
+    "Analytics",
+    "System",
+    "Deployments",
+    "My Settings",
+    "Team Settings",
+    "Help & Feedback",
+    "Log Out",
+  ];
+
+  const isMenuOpen: any = false;
+
+
   return (
-    <Navbar isBordered isBlurred={false}>
+    <Navbar onMenuOpenChange={isMenuOpen} isBordered isBlurred={false}>
+              
+
       <Link href="/">
        
         <Image style={{cursor:'pointer', maxHeight:'50px'}} src="/logo.png" height={50} width={100} alt="700.tools" />
@@ -78,6 +95,24 @@ export async function Header() {
           
         
       </NavbarContent>
+
+      <NavbarMenu>
+        {menuItems.map((item, index) => (
+          <NavbarMenuItem key={`${item}-${index}`}>
+            <Link
+              color={
+                index === 2 ? "primary" : index === menuItems.length - 1 ? "danger" : "foreground"
+              }
+              className="w-full"
+              href="#"
+              size="lg"
+            >
+              {item}
+            </Link>
+          </NavbarMenuItem>
+        ))}
+      </NavbarMenu>
+
     </Navbar>
   );
 }

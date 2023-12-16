@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/src/components/ui/button";
+import { Button } from "@nextui-org/react";
 import { Input } from "@nextui-org/react";
 import { CheckCircle, Loader2 } from "lucide-react";
 
@@ -51,7 +51,7 @@ export default function DatePage() {
             placeholder="eg. 700.tools"
             disabled={isLoad}
           />
-          <Button type="submit" disabled={isLoad} style={{ width: '100%', marginTop:'10px' }}>
+          <Button color="primary" variant="shadow" type="submit" disabled={isLoad} style={{ width: '100%', marginTop:'10px' }}>
             {isLoad ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
