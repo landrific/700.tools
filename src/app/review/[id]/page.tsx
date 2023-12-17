@@ -21,13 +21,13 @@ export default async function checkSubscription({ params }: { params: { id: any 
     },
   });
 
-  const founder = await prisma.users.findFirst({
+  const founder = await prisma.users.findUnique({
     where: {
       email: tool?.Owner || '',           
     },
   });
 
-  const admins = await prisma.users.findFirst({
+  const admins = await prisma.users.findUnique({
     where: {
       email: user.email || '',           
     },
@@ -75,8 +75,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
       
 
-       <h1 style={{fontSize:'24px'}}>ToolName: <strong>{tool?.toolName} </strong>
-       </h1> 
+       ToolName: <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName} </strong></h1> 
 
        {/* Status */}
 
