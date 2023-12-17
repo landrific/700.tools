@@ -13,30 +13,18 @@ export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
   },
+
   providers: [
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     }),
     
    
   ],
+  
+  
   callbacks: {
-   
-    async signIn(userDetail) {
-      if (Object.keys(userDetail).length === 0) {
-        return false;
-      }
-      return true;
-    },
-    async redirect({ url, baseUrl }) {
-      return url.startsWith(baseUrl)
-    ? Promise.resolve(url)
-    : Promise.resolve(baseUrl)
-    },
-
-    
-    
     session: ({ session, token }) => {
       return {
         ...session,
@@ -59,4 +47,6 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
   },
+  secret: process.env.NEXTAUTH_SECRET
+
 };

@@ -62,12 +62,10 @@ const router = useRouter();
     try {
       const res = await axios.put(`/api/tasks`, task);
 
-      toast.success("Task updated");
-
-      allTasks();
+      
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong");
+      
     }
   };
 

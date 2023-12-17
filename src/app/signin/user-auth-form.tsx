@@ -9,7 +9,7 @@ import { Button } from "@/src/components/ui/button"
 
 import { Input } from "@nextui-org/react"
 import { Label } from "@/src/components/ui/label"
-
+import { useSearchParams, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
@@ -17,6 +17,9 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   const [isLoading, setIsLoading] = React.useState<boolean>(false)
   const [isLoading2, setIsLoading2] = React.useState<boolean>(false)
+
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") || "";
 
   async function onSubmit(event: React.SyntheticEvent) {
     event.preventDefault()
@@ -30,7 +33,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
 
   async function socials() {
     setIsLoading(true)
-    signIn("google")
+    signIn("google", { callbackUrl })
     setTimeout(() => {
       setIsLoading(false)
     }, 30000)

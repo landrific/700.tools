@@ -6,6 +6,7 @@ import { signIn, signOut } from 'next-auth/react'
 import {Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Button} from "@nextui-org/react";
 import { ExternalLink, Sparkles } from 'lucide-react';
 
+
 export const LoginButton = () => {
   return <p style={{cursor: 'pointer'}} onClick={() => signIn()}>Login</p>
 }

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/src/lib/prisma";
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
+import TaskItem from "../../admin/Components/TaskItem/TaskItem";
 
 
 export async function POST(req: Request) {
@@ -154,6 +155,38 @@ export async function GET(req: Request) {
   } catch (error) {
     console.log("ERROR GETTING TASKS: ", error);
     return NextResponse.json({ error: "Error updating task", status: 500 });
+  }
+}
+
+
+export async function PUT(req: Request) {
+  try {
+   
+    const { isAccepted, isRejected, toolName,toolUrl, id } = await req.json();
+
+    const session = await getServerSession(authOptions);
+
+    const user = session?.user || {};
+
+    const tool = await prisma.tools.findUnique({
+      where: { toolUrl: toolUrl, }
+    })
+
+    const task = await prisma.tools.update({
+      where: {
+        toolUrl: toolUrl,
+      },
+      data: {
+        
+        Clicks: (tool?.Clicks ?? 0) + 1,
+        
+      },
+    });
+
+    return NextResponse.json(task);
+  } catch (error) {
+    console.log("ERROR UPDATING TASK: ", error);
+    return NextResponse.json({ error: "Error deleting task", status: 500 });
   }
 }
 
