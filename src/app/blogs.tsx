@@ -67,7 +67,7 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
 const filteredPosts = limitedPosts.filter((post) =>
-    !post.isPromoted &&
+    post.isPromoted || // Always include promoted items
     (post.toolName.toLowerCase().includes(searchQuery.toLowerCase()) ||
      post.slogan.toLowerCase().includes(searchQuery.toLowerCase()))
   );
