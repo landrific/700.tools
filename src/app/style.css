@@ -198,6 +198,13 @@
 .card {
   width: 49%; /* Adjust the width as per your design */  
   
+  margin-bottom: 15px;
+  background-color: transparent;
+  
+}
+
+.alerts {
+  width: 49%; /* Adjust the width as per your design */  
   
   background-color: transparent;
   

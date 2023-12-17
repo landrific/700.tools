@@ -49,7 +49,7 @@ const BlogsPage1 = async () => {
 
 <div className="card-container">
  
-  <div className="product-card-wrapper card">
+  <div className="product-card-wrapper alerts">
     <Alert>
       <RocketIcon className="w-4 h-4" />
       <AlertTitle>Heads up!</AlertTitle>
