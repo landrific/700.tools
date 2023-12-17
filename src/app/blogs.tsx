@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from 'react';
 
 import prisma from '@/src/lib/prisma';
 import Link from 'next/link';
@@ -19,7 +22,12 @@ interface Props {
 }
 
 const BlogsPage = ({ posts }: Props) => {
-  
+
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const handleSearchInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value);
+  };
   
 
 // Function to check if a product is new
@@ -57,16 +65,27 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
+const filteredPosts = limitedPosts.filter((post) =>
+    post.toolName.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <>
     <div className='w-full'>
     
+    <div>
+          <input
+            type="text"
+            placeholder="Search tools..."
+            value={searchQuery}
+            onChange={handleSearchInputChange}
+          />
+        </div>
 
     <div className="card-container">
     
-    {limitedPosts.length > 0 ? (
-            limitedPosts.map((product) => (
+    {filteredPosts.length > 0 ? (
+            filteredPosts.map((product) => (
       <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
         
 
