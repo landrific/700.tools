@@ -180,11 +180,16 @@ export default async function checkSubscription({ params }: { params: { id: any 
   
    <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
      {/* Button */}
+
+<div onClick={handleClick} >
      <Link href={"https://"+tool?.website} target='_blank'>
-     <Button onClick={handleClick} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+     <Button variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
 Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
        </Link>
+       </div>
+
+       
    </div>
  </div>
 
