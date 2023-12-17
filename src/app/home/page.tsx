@@ -3,11 +3,9 @@ import prisma from "@/src/lib/prisma";
 import { Button } from "@nextui-org/react";
 import { ExternalLink } from "lucide-react";
 
-interface Props {
-  tool: any;
-}
 
-export default function VisitButton({ tool }: Props) {
+
+export default function VisitButton() {
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
