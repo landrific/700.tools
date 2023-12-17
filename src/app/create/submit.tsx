@@ -112,8 +112,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
       setAllPlans([...allplans, { name: '', price: '' }]);
     } else {
       
-      const plansString = JSON.stringify(allplans, null, 2);
-      alert(plansString);
+      
     }
   };
   

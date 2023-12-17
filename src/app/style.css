@@ -205,7 +205,7 @@
 
 .alerts {
   width: 49%; /* Adjust the width as per your design */  
-  
+  margin-bottom: 5px;
   background-color: transparent;
   
 }
@@ -219,6 +219,11 @@
   .card {
     width: 100%; /* On mobile, display 1 card in a row */
   }
+
+  .alerts {
+    width: 100%; /* On mobile, display 1 card in a row */
+  }
+  
 }
 
 
