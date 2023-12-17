@@ -61,9 +61,7 @@ const Allcounts = await prisma.tools.count();
 const accep = await prisma.tools.count({
   where: {
     isAccepted: true,
-    isRejected: {
-      not: true,
-    },
+    
   },
 });
 
