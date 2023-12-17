@@ -192,7 +192,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between; /* Distribute space evenly between cards */
-  padding-bottom: 10px;
+  
 }
 
 .card {
