@@ -9,7 +9,7 @@ import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 
-export default async function checkSubscription({ params }: { params: { id: any } }) {
+export default async function Review({ params }: { params: { id: any } }) {
 
   const { updateTask } = useGlobalState();
 
@@ -119,7 +119,7 @@ Twitter:
    </div>
 
    <div style={{ marginLeft: 'auto'}}>
-    Owner: {founder?.name} | Email: {tool?.Owner} <br />
+    Owner: {founder?.name} | Email: {tool?.Owner} <br /> 
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
     Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
