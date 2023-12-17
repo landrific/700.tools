@@ -75,7 +75,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
       
 
-       <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName} </strong>
+       <h1 style={{fontSize:'24px'}}>ToolName: <strong>{tool?.toolName} </strong>
        </h1> 
 
        {/* Status */}
@@ -90,9 +90,10 @@ export default async function checkSubscription({ params }: { params: { id: any 
                 </span>
           
 
-       {tool?.twitter ? (
+       
        <div>
-
+Twitter: 
+       {tool?.twitter ? (
        <Link href={"https://x.com/"+tool?.twitter} target='_blank'>
          <span >
          
@@ -106,11 +107,12 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
          </span>
          </Link>
+         ) : null}
        </div>
-) : null}
+
 
        {/* Slogan in gray */}
-      {tool?.slogan && <p style={{ color: 'gray' }}>{tool.slogan}</p> }
+      Slogan: {tool?.slogan && <p style={{ color: 'gray' }}>{tool.slogan}</p> }
      </div>
    </div>
 
@@ -118,7 +120,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
     Owner: {founder?.name} | Email: {tool?.Owner} <br />
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
-    Promoted: {tool.isPromoted} <br />
+    Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()}
    </div>
 

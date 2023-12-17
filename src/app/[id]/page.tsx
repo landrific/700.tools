@@ -4,11 +4,11 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Button, Chip, user } from '@nextui-org/react';
+import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 import DatePage from '../add/page';
-import { VisitButton } from '../auth';
+
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
@@ -19,7 +19,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
-      isAccepted: true,
+      
       paidTo: {
         gt: new Date(),
       }
@@ -36,7 +36,20 @@ export default async function checkSubscription({ params }: { params: { id: any 
     });
   }
 
- 
+  const handleSubmit = async () => {
+    
+    if (tool && tool.isAccepted) {
+      
+      await prisma.tools.update({
+        where: { toolUrl: params.id },
+        data: {
+          Clicks: (tool?.Clicks ?? 0) + 1,
+        },
+      });
+  
+    }
+
+   };
 
 
   const tools = await prisma.tools.findMany({
@@ -166,13 +179,16 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
    {/* Right side */}
 
-  
+   
+
    <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
      {/* Button */}
 
 
      <Link href={"https://"+tool?.website} target='_blank'>
-     <VisitButton tool={tool} />
+     <Button type='submit' variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+Visit {tool?.toolName} <ExternalLink size={18} />
+</Button>
        </Link>
   
 

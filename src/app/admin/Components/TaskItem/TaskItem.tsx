@@ -33,7 +33,7 @@ function TaskItem({ toolName,toolUrl, slogan, imageURL, twitter, description, cr
 
 
   let status = ''
-  if (isAccepted && !isRejected) {
+  if (isAccepted) {
 status = 'Accepted';
   } else if (!isAccepted && isRejected) {
     status = "Rejected";

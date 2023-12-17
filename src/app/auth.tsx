@@ -1,5 +1,5 @@
 'use client'
-import prisma from '../lib/prisma';
+import prisma from '@/src/lib/prisma';
 
 import { signIn, signOut } from 'next-auth/react'
 
@@ -28,17 +28,21 @@ interface Props {
 
 export const VisitButton = ({tool}: Props) => {
   
+  const toolUrl = tool.toolUrl;
+
   async function handleClick() {
 
+    
     if (tool) {
       
-      alert(tool.toolUrl)
-    await prisma.tools.update({
-      where: { toolUrl: tool.toolUrl },
-      data: {
-        Clicks: tool.views + 1,
-      },
-    });
+     
+      await prisma.tools.update({
+        where: {
+          toolUrl: toolUrl,
+        },
+        data:{ Clicks: tool.Clicks + 1 }
+      })
+
     
   }
 
