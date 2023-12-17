@@ -1,4 +1,5 @@
 import prisma from '@/src/lib/prisma';
+import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
@@ -9,6 +10,8 @@ import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink }
 import Error from './404';
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
+
+  const { updateTask } = useGlobalState();
 
   const session = await getServerSession(authOptions);
 
@@ -120,7 +123,10 @@ Twitter:
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
     Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
-    Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()}
+    Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br />
+
+
+
    </div>
 
 
