@@ -16,7 +16,7 @@ interface Props {
 
 export default function ReviewID({ tool, user, founder, admins }: Props) {
 
-  const { theme, deleteTask, updateTask } = useGlobalState();
+  const { updateTask } = useGlobalState();
 
  const [copied, setCopied] = useState(false);
 
