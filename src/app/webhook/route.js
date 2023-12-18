@@ -62,12 +62,10 @@ if (order_name.startsWith('subscription_')) {
    
    });
 
-   
-   await prisma.tools.update({
+   const update = await prisma.tools.update({
     where: {
       Owner: attributes['user_email'],
     },
-    
     data: {
 
       paidTo: attributes['renews_at'],
@@ -75,6 +73,7 @@ if (order_name.startsWith('subscription_')) {
       
     },
 
+   
    })
 
 } 
