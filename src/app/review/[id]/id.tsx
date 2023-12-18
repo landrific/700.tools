@@ -14,7 +14,7 @@ interface Props {
    admins: any;
  }
 
-export default async function ReviewID({ tool, user, founder, admins }: Props) {
+export default function ReviewID({ tool, user, founder, admins }: Props) {
 
   const { theme, deleteTask, updateTask } = useGlobalState();
 
