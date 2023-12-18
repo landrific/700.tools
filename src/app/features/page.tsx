@@ -20,7 +20,7 @@ export default function Contact() {
     <>
       <div className="w-full flex justify-center items-center" style={{ marginTop: '10px' }}>
         <div className="w-full max-w-md">
-          <div className="mb-8">
+          <div style={{marginBottom:'8px'}}>
             <Alert>
               <BarChart3 className="h-4 w-4" />
               <AlertTitle>Analytics</AlertTitle>
@@ -30,7 +30,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div className="mb-8">
+          <div style={{marginBottom:'8px'}}>
             <Alert>
               <Star className="h-4 w-4" />
               <AlertTitle>Reviews</AlertTitle>
@@ -40,7 +40,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div className="mb-8">
+          <div style={{marginBottom:'8px'}}>
             <Alert>
               <BadgeCheck className="h-4 w-4" />
               <AlertTitle>Verified Badge</AlertTitle>
@@ -50,7 +50,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div className="mb-8">
+          <div  style={{marginBottom:'8px'}}>
             <Alert>
               <MessagesSquare className="h-4 w-4" />
               <AlertTitle>Chatfolks</AlertTitle>
@@ -60,7 +60,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div className="mb-8">
+          <div style={{marginBottom:'8px'}}>
             <Alert>
               <Star className="h-4 w-4" />
               <AlertTitle>Promoted</AlertTitle>
@@ -70,7 +70,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div className="mb-8">
+          <div style={{marginBottom:'8px'}}>
             <Alert>
               <Trophy className="h-4 w-4" />
               <AlertTitle>Product Of The Week</AlertTitle>
