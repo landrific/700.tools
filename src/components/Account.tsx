@@ -135,7 +135,7 @@ export async function Menu() {
 
         <DropdownMenuSeparator />
         
-        <Link href={"/help"}>
+        <Link href={"/contact"}>
         <DropdownMenuItem>
           <LifeBuoy className="w-4 h-4 mr-2" />
           <span>Support</span>
