@@ -25,7 +25,7 @@ export default function Contact() {
               <BarChart3 className="h-4 w-4" />
               <AlertTitle>Analytics</AlertTitle>
               <AlertDescription>
-                Gain full insights into your tool's performance with advanced analytics.
+                {"Gain full insights into your tool's performance with advanced analytics."}
               </AlertDescription>
             </Alert>
           </div>
@@ -35,7 +35,7 @@ export default function Contact() {
               <Star className="h-4 w-4" />
               <AlertTitle>Reviews</AlertTitle>
               <AlertDescription>
-                Collect valuable feedback and reviews to showcase stars on your tool.
+              {"Collect valuable feedback and reviews to showcase stars on your tool."}
               </AlertDescription>
             </Alert>
           </div>
@@ -45,7 +45,7 @@ export default function Contact() {
               <BadgeCheck className="h-4 w-4" />
               <AlertTitle>Verified Badge</AlertTitle>
               <AlertDescription>
-                Earn the trusted Verified Badge for founders with a proven track record.
+              {"Earn the trusted Verified Badge for founders with a proven track record."}
               </AlertDescription>
             </Alert>
           </div>
@@ -55,7 +55,7 @@ export default function Contact() {
               <MessagesSquare className="h-4 w-4" />
               <AlertTitle>Chatfolks</AlertTitle>
               <AlertDescription>
-                Connect, collaborate, and buy/sell tools in a dedicated space for founders.
+              {"Connect, collaborate, and buy/sell tools in a dedicated space for founders."}
               </AlertDescription>
             </Alert>
           </div>
@@ -65,7 +65,7 @@ export default function Contact() {
               <Star className="h-4 w-4" />
               <AlertTitle>Promoted</AlertTitle>
               <AlertDescription>
-                Advertise your tool and increase visibility with placements in various spaces.
+              {"Advertise your tool and increase visibility with placements in various spaces."}
               </AlertDescription>
             </Alert>
           </div>
@@ -75,7 +75,7 @@ export default function Contact() {
               <Trophy className="h-4 w-4" />
               <AlertTitle>Product Of The Week</AlertTitle>
               <AlertDescription>
-                Showcase your tool as the best of the week based on performance metrics like views, clicks, and ratings.
+              {"Showcase your tool as the best of the week based on performance metrics like views, clicks, and ratings."}
               </AlertDescription>
             </Alert>
           </div>
