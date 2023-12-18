@@ -1,0 +1,35 @@
+import { Alert } from "@/src/components/ui/alert";
+
+export default function Contact() {
+
+    return (
+        <div className="w-full" style={{ display: 'flex', paddingTop: '20px', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+
+<Alert style={{paddingTop:'20px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+
+
+<h1 style={{fontSize:'24px', marginBottom:'10px'}}>Contact Page</h1>
+      <p style={{fontSize:'18px', marginBottom:'10px'}}>You can reach us at: <a href="mailto:support@700.tools">support@700.tools</a></p>
+      <p style={{fontSize:'18px', marginBottom:'10px'}}>Follow us on social media:</p>
+      <ul>
+        <li>
+        <a
+    target="_blank"
+    href={"https://twitter.com/700tools"}
+    rel="noopener noreferrer"
+    aria-label="Twitter"
+    className="mr-2" // Add margin-right for spacing
+  >
+    
+   
+<svg className="fill-current" height="20" viewBox="0 0 1200 1227" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"></path></svg>
+  
+  </a>
+        </li>
+        
+      </ul>
+
+</Alert>
+        </div>
+    )
+}

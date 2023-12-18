@@ -4,7 +4,8 @@ import prisma from '@/src/lib/prisma';
 import { signIn, signOut } from 'next-auth/react'
 
 import {Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Button} from "@nextui-org/react";
-import { ExternalLink, Sparkles } from 'lucide-react';
+import { ExternalLink, LogOut, Sparkles } from 'lucide-react';
+import { DropdownMenuItem } from '../components/ui/dropdown-menu';
 
 
 export const LoginButton = () => {
@@ -20,7 +21,13 @@ export const SignupButton = () => {
 
 <span>Log out</span>
 export const LogoutButton = () => {
-  return <span onClick={() => signOut()}>Log out</span>
+  return (
+     <DropdownMenuItem>
+  <LogOut className="w-4 h-4 mr-2" />
+  <span onClick={() => signOut()}>Log out</span>
+  
+</DropdownMenuItem>
+  )
 }
 
 interface Props {

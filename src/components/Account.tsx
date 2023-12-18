@@ -143,11 +143,10 @@ export async function Menu() {
         </Link>
         
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <LogOut className="w-4 h-4 mr-2" />
-          <span><LogoutButton /> </span>
+     
+         <LogoutButton /> 
           
-        </DropdownMenuItem>
+       
       </DropdownMenuContent>
     </DropdownMenu>
     </>
