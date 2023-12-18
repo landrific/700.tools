@@ -135,6 +135,20 @@ export async function Menu() {
 
         <DropdownMenuSeparator />
         
+        <Link href={"/pricing"}>
+        <DropdownMenuItem>
+          <LifeBuoy className="w-4 h-4 mr-2" />
+          <span>Pricing</span>
+        </DropdownMenuItem>
+        </Link>
+
+        <Link href={"/features"}>
+        <DropdownMenuItem>
+          <LifeBuoy className="w-4 h-4 mr-2" />
+          <span>Features</span>
+        </DropdownMenuItem>
+        </Link>
+
         <Link href={"/contact"}>
         <DropdownMenuItem>
           <LifeBuoy className="w-4 h-4 mr-2" />
