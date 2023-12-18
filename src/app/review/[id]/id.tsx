@@ -1,8 +1,9 @@
 "use client";
 
+import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 import Link from 'next/link';
 import { Button, Chip } from '@nextui-org/react';
-import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink } from 'lucide-react';
+import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, XCircle } from 'lucide-react';
 import Error from './404';
 import { useState } from 'react';
 
@@ -15,8 +16,12 @@ interface Props {
 
 export default async function ReviewID({ tool, user, founder, admins }: Props) {
 
+  const { theme, deleteTask, updateTask } = useGlobalState();
+
  const [copied, setCopied] = useState(false);
 
+ const toolUrl = tool.toolUrl;
+ 
   let status = '';
 
   
@@ -119,7 +124,38 @@ Twitter:
     Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br />
 
+    <button
+          className="reject"
+          onClick={() => {
+            const task = {
+              
+              toolUrl,
+              isAccepted: false,
+              isRejected: true,
+            };
 
+            updateTask(task);
+          }}
+        >
+          <XCircle color="#ff0606" />
+        </button>
+
+        <button
+          className="accept"
+          onClick={() => {
+            const task = {
+              toolUrl,
+              isAccepted: true,
+              isRejected: false,
+              
+            };
+
+            updateTask(task);
+          }}
+        >
+         
+          <CheckCircle color="#67b551" />
+        </button>
 
    </div>
 
