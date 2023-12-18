@@ -14,9 +14,9 @@ interface Props {
    admins: any;
  }
 
-export default function ReviewID({ tool, user, founder, admins }: Props) {
+function ReviewID({ tool, user, founder, admins }: Props) {
 
- 
+  const { theme, deleteTask, updateTask } = useGlobalState();
 
  const [copied, setCopied] = useState(false);
 
@@ -200,6 +200,8 @@ Visit {tool?.toolName} <ExternalLink size={18} />
    
   )
 }
+
+export default ReviewID;
 
 function getStatusColor(status : any) {
   switch (status) {
