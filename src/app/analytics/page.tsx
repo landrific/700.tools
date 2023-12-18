@@ -1,7 +1,7 @@
 
 
 const IndexPage = () => (
-  <div className="w-full">
+  <div >
     
     <img
       src="/images/shapes.svg"
