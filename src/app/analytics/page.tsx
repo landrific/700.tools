@@ -3,11 +3,6 @@
 const IndexPage = () => (
   <div >
     
-    <img
-      src="/images/shapes.svg"
-      alt="hero"
-      className="absolute w-full left-24 bottom-24 animate-blob2"
-    />
     <div className="relative z-10 py-6 space-y-16 lg:space-y-32">
       <div className="text-center space-y-10">
         <h3 className="font-light text-xl uppercase tracking-wider">

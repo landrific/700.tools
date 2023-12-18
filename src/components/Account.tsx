@@ -19,6 +19,8 @@ import {
   Trophy,
   BarChart3,
   Wrench,
+  CircleDollarSign,
+  GanttChartSquare,
 
 
 } from "lucide-react"
@@ -137,14 +139,14 @@ export async function Menu() {
         
         <Link href={"/pricing"}>
         <DropdownMenuItem>
-          <LifeBuoy className="w-4 h-4 mr-2" />
+        <CircleDollarSign className="w-4 h-4 mr-2" />
           <span>Pricing</span>
         </DropdownMenuItem>
         </Link>
 
         <Link href={"/features"}>
         <DropdownMenuItem>
-          <LifeBuoy className="w-4 h-4 mr-2" />
+        <GanttChartSquare className="w-4 h-4 mr-2" />
           <span>Features</span>
         </DropdownMenuItem>
         </Link>
