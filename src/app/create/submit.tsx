@@ -488,7 +488,7 @@ let currentProgress = 0;
         </div>
       ))}
 
-      {plans}
+    
       </div>
     
 

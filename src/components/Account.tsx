@@ -94,7 +94,7 @@ export async function Menu() {
           </Link>
 
           <Link href={"/settings"}>
-          <DropdownMenuItem>
+          <DropdownMenuItem disabled>
             <Settings className="w-4 h-4 mr-2" />
             <span>Settings</span>
             
