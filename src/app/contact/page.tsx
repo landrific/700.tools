@@ -1,4 +1,8 @@
-import { Alert } from "@/src/components/ui/alert";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/src/components/ui/alert"
 
 export default function Contact() {
 
@@ -7,8 +11,9 @@ export default function Contact() {
 
 <Alert style={{paddingTop:'20px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
 
+<AlertTitle><h1 style={{fontSize:'20px', marginBottom:'10px'}}>Contact Page</h1></AlertTitle>
 
-<h1 style={{fontSize:'24px', marginBottom:'10px'}}>Contact Page</h1>
+<AlertDescription>
       <p style={{fontSize:'18px', marginBottom:'10px'}}>You can reach us at: <a href="mailto:support@700.tools">support@700.tools</a></p>
       <p style={{fontSize:'18px', marginBottom:'10px'}}>Follow us on social media:</p>
       <ul>
@@ -28,7 +33,7 @@ export default function Contact() {
         </li>
         
       </ul>
-
+      </AlertDescription>
 </Alert>
         </div>
     )
