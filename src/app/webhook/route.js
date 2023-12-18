@@ -68,7 +68,8 @@ if (order_name.startsWith('subscription_')) {
     },
     update: {
 
-      renewsAt: attributes['renews_at'],
+      paidTo: attributes['renews_at'],
+      
       
     },
 
