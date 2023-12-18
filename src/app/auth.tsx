@@ -22,9 +22,9 @@ export const SignupButton = () => {
 <span>Log out</span>
 export const LogoutButton = () => {
   return (
-     <DropdownMenuItem>
+     <DropdownMenuItem onClick={() => signOut()}>
   <LogOut className="w-4 h-4 mr-2" />
-  <span onClick={() => signOut()}>Log out</span>
+  <span >Log out</span>
   
 </DropdownMenuItem>
   )
