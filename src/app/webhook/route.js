@@ -60,20 +60,21 @@ if (order_name.startsWith('subscription_')) {
     },
 
    
-   })
+   });
 
-   const update = await prisma.tools.upsert({
+   
+   await prisma.tools.update({
     where: {
       Owner: attributes['user_email'],
     },
-    update: {
+    
+    data: {
 
       paidTo: attributes['renews_at'],
       
       
     },
 
-   
    })
 
 } 
