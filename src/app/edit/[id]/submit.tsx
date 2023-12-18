@@ -48,7 +48,7 @@ interface Props {
 export const Submit = ({ tool, user }: Props) => {
 
 
-  const [file, setFile] = useState<File>();
+  const [file, setFile] = useState<File>(tool.imageURL);
   const [progress, setProgress] = useState(0);
  
   const { edgestore } = useEdgeStore();
@@ -62,7 +62,7 @@ export const Submit = ({ tool, user }: Props) => {
   const [twitter, setTwitter] = useState(tool.twitter);
   const [Owner, setOwner] = useState(tool.Owner);
  
-  const [imageURL, setimageURL] = useState();
+  const [imageURL, setimageURL] = useState(tool.imageURL);
  
   
   const [isLOAD, setisLoad] = useState(false);
@@ -245,7 +245,8 @@ let currentProgress = 0;
       <SingleImageDropzone
         width={200}
         height={200}
-        value={tool.imageURL || file}
+        
+        value={file}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
@@ -318,6 +319,7 @@ let currentProgress = 0;
       <Input
         type="text"
         label="Slogan"
+        defaultValue={slogan}
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -357,7 +359,7 @@ let currentProgress = 0;
       <Input
       type="text"
       label="Website"
-      value={website || ''}
+      value={website}
       placeholder="700.tools"
       isRequired
       disabled={isLOAD}

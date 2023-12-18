@@ -12,10 +12,7 @@ export default async function  Edit({ params }: { params: { id: any } }) {
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
-      
-      paidTo: {
-        gt: new Date(),
-      }
+  
     },
   });
 
