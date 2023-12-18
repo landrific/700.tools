@@ -21,10 +21,9 @@ export default async function ReviewID({ tool, user, founder, admins }: Props) {
  const [copied, setCopied] = useState(false);
 
  const toolUrl = tool.toolUrl;
- 
+
   let status = '';
 
-  
     if (tool?.isAccepted) {
       status = 'Accepted';
     } else if (tool?.isRejected) {
@@ -33,17 +32,14 @@ export default async function ReviewID({ tool, user, founder, admins }: Props) {
       status = 'In Review';
     }
   
-    
-
     const handleButtonClick = async () => {
       
-        const text = tool?.Owner || '';
+      const text = tool?.Owner || '';
 
-        await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text);
 
       setCopied(true);
 
-      
 
     };
 
