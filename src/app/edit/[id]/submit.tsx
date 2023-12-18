@@ -48,7 +48,7 @@ interface Props {
 export const Submit = ({ tool, user }: Props) => {
 
 
-  const [file, setFile] = useState<File>(tool.imageURL);
+  const [file, setFile] = useState<File>();
   const [progress, setProgress] = useState(0);
  
   const { edgestore } = useEdgeStore();
@@ -246,7 +246,7 @@ let currentProgress = 0;
         width={200}
         height={200}
         
-        value={file}
+        value={file || imageURL}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
