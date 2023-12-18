@@ -30,7 +30,7 @@ export default function ToolID({ tool, user }: Props) {
     }
   } 
  
-const toolUrl = tool.toolUrl;
+const toolUrl = tool?.toolUrl;
 
   return (
     <>
