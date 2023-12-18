@@ -6,6 +6,8 @@ import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, XCircle } from 'lucide-react';
 import Error from './404';
 import { useState } from 'react';
+import axios from "axios";
+import toast from "react-hot-toast";
 
 interface Props {
   user: any;
@@ -16,7 +18,7 @@ interface Props {
 
 function ReviewID({ tool, user, founder, admins }: Props) {
 
-  const { theme, deleteTask, updateTask } = useGlobalState();
+ 
 
  const [copied, setCopied] = useState(false);
 
@@ -41,6 +43,70 @@ function ReviewID({ tool, user, founder, admins }: Props) {
       setCopied(true);
 
 
+    };
+
+    const handleAccept = async () => {
+      
+       const task = {
+         
+         toolUrl,
+         isAccepted: true,
+         isRejected: false,
+         
+       };
+   
+       try {
+         const res = await axios.put(`/api/admin`, task);
+   
+         if (res.data.error) {
+           
+          toast.error(res.data.error);
+          
+         }
+   
+         if (!res.data.error) {
+          toast.success("Tool Accepted.");
+          
+         }
+         
+       } catch (error) {
+        toast.success("Uh, Error Please Try Again.");
+       
+         
+         console.log(error);
+       }
+     };
+
+     const handleReject = async () => {
+      
+      const task = {
+        
+        toolUrl,
+        isAccepted: false,
+        isRejected: true,
+        
+      };
+  
+      try {
+        const res = await axios.put(`/api/admin`, task);
+  
+        if (res.data.error) {
+          
+         toast.error(res.data.error);
+         
+        }
+  
+        if (!res.data.error) {
+         toast.success("Tool Rejected.");
+         
+        }
+        
+      } catch (error) {
+       toast.success("Uh, Error Please Try Again.");
+      
+        
+        console.log(error);
+      }
     };
 
   return (
@@ -118,37 +184,17 @@ Twitter:
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
     Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
-    Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br />
+    Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
 
     <button
           className="reject"
-          onClick={() => {
-            const task = {
-              
-              toolUrl,
-              isAccepted: false,
-              isRejected: true,
-            };
-
-            updateTask(task);
-          }}
-        >
+          onClick={handleReject}   >
           <XCircle color="#ff0606" />
         </button>
 
         <button
           className="accept"
-          onClick={() => {
-            const task = {
-              toolUrl,
-              isAccepted: true,
-              isRejected: false,
-              
-            };
-
-            updateTask(task);
-          }}
-        >
+          onClick={handleAccept}   >
          
           <CheckCircle color="#67b551" />
         </button>

@@ -182,10 +182,6 @@ let currentProgress = 0;
     setisLoad(true);
      e.preventDefault();
    
-     
-     
-
-    
  
      const task = {
        toolName,
