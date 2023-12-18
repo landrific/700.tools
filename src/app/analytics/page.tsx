@@ -2,7 +2,7 @@ import Link from "next/link";
 
 
 const IndexPage = () => (
-  <div title="Coming Soon - Clean Coming Soon Page (Tailwind CSS, NextJs & HTML5) created by themeptation.net">
+  <div className="w-full">
     <img
       src="/images/xera.svg"
       alt="Themeptation "
