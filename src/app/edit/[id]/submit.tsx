@@ -241,13 +241,12 @@ let currentProgress = 0;
       Logo: 
      
       <div className="container">
-     
-
+    
       <SingleImageDropzone
         width={200}
         height={200}
         
-        value={file || imageURL}
+        value={file}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
