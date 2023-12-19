@@ -186,18 +186,18 @@ Twitter:
     Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
 
-    <button
+    <Button
           className="reject"
           onClick={handleReject}   >
-          <XCircle color="#ff0606" />
-        </button>
+          <XCircle color="#ff0606" /> Reject
+        </Button>
 
-        <button
+        <Button
           className="accept"
           onClick={handleAccept}   >
          
-          <CheckCircle color="#67b551" />
-        </button>
+          <CheckCircle color="#67b551" /> Accept
+        </Button>
 
    </div>
 
