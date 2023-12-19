@@ -19,6 +19,7 @@ interface Props {
   imageURL: string;
   description: string;
   twitter: string;
+  paidTo: any;
   createdAt: any;
   isAccepted: boolean;
   isRejected: boolean;
@@ -26,7 +27,7 @@ interface Props {
   id: string;
 }
 
-function TaskItem({ toolName,toolUrl, slogan, imageURL, twitter, description, createdAt, isAccepted, isRejected, id }: Props) {
+function TaskItem({ toolName,toolUrl, slogan, imageURL, twitter,paidTo, description, createdAt, isAccepted, isRejected, id }: Props) {
   const { theme, deleteTask, updateTask } = useGlobalState();
   const [isFollowed, setIsFollowed] = React.useState(false);
   const router = useRouter();
@@ -39,6 +40,10 @@ status = 'Accepted';
     status = "Rejected";
   } else if (!isAccepted && !isRejected) {
     status = "Pending";
+  }
+
+  if (paidTo && (paidTo) < new Date()) {
+    status = 'Expired';
   }
 
   const handleClick = (link: string) => {

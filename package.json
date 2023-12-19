@@ -28,6 +28,7 @@
     "@nextui-org/theme": "^2.1.17",
     "@prisma/client": "^5.7.1",
     "@prisma/extension-accelerate": "^0.6.2",
+    "@radix-ui/react-alert-dialog": "^1.0.5",
     "@radix-ui/react-aspect-ratio": "^1.0.3",
     "@radix-ui/react-avatar": "^1.0.4",
     "@radix-ui/react-dialog": "^1.0.5",
