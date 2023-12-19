@@ -74,7 +74,6 @@ if (user.email) {
         where: { Owner: user?.email },
         data: {
           toolName,
-          toolUrl,
           slogan,
           description,
           imageURL,
