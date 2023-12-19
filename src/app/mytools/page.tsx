@@ -76,6 +76,7 @@ let status = '';
                <span style={{
                   backgroundColor: getStatusColor(status),
                   fontWeight: "18px",
+                  color:'black',
                   padding: '2px 15px 2px 15px',
                   borderRadius: '50px',
                 }}>
@@ -123,7 +124,7 @@ let status = '';
 function getStatusColor(status : any) {
   switch (status) {
     case 'Accepted':
-      return '#248624';
+      return '#8be54d';
     case 'Rejected':
       return 'red';
     case 'In Review':

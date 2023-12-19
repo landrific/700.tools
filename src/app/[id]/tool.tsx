@@ -72,6 +72,7 @@ const toolUrl = tool?.toolUrl;
 {tool.Owner === user.email && (
                 <span style={{
                   backgroundColor: getStatusColor(status),
+                  color:'black',
                   fontWeight: "18px",
                   padding: '2px 15px 2px 15px',
                   borderRadius: '50px',
@@ -158,7 +159,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
 function getStatusColor(status : any) {
   switch (status) {
     case 'Accepted':
-      return '#248624';
+      return '#8be54d';
     case 'Rejected':
       return 'red';
     case 'In Review':
