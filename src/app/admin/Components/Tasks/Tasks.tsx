@@ -47,6 +47,7 @@ function Tasks({ title, tasks }: Props) {
             slogan={task.slogan}
             imageURL={task.imageURL}
             twitter={task.twitter}
+            paidTo={task.paidTo}
             description={task.description}
             createdAt={task.createdAt}
             isAccepted={task.isAccepted}
