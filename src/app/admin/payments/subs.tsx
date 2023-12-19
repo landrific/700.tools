@@ -16,7 +16,9 @@ export default function Subs({ subscriptions }: Props) {
 
     {subscriptions && (
             subscriptions.map((produc: any) => (
-              {produc.name}
+              <div key={produc.id}>
+                {produc.name}
+              </div>
 
 ))
     )}
