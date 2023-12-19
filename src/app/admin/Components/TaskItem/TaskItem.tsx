@@ -40,9 +40,7 @@ status = 'Accepted';
     status = "Rejected";
   } else if (!isAccepted && !isRejected) {
     status = "Pending";
-  }
-
-  if (paidTo && (paidTo) < new Date()) {
+  } else if (paidTo && (paidTo) < new Date()) {
     status = 'Expired';
   }
 
