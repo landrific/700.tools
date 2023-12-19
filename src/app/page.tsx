@@ -90,7 +90,7 @@ const BlogsPage1 = async () => {
             style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}
 
           >
-            <PlusCircle /> Submit Tool
+            <PlusCircle /> Add Tool
           </Button>
 
           

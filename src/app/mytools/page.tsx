@@ -5,13 +5,14 @@ import { differenceInDays, parse } from 'date-fns';
 import React from 'react';
 import styles from './CardLayout.module.css';
 import Image from 'next/image';
-import { Chip } from "@nextui-org/react";
+import { Button, Chip } from "@nextui-org/react";
 
 import "../style.css"
 import '../ProductCard.css';
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
+import { PlusCircle } from 'lucide-react';
 
 
 export default async function MyTools() {
@@ -43,11 +44,14 @@ const MAX_ITEMS = 700; // Maximum number of items to display
   return (
     <>
     <div className="w-full justify-center items-center" style={{ marginTop: '10px' }}>
-    <p>Click on tool to Edit</p> <br />
+    
 
     
     
     {mytools ? (
+      <>
+      <p>Click on tool to Edit</p> <br />
+
         <Link className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + mytools.toolUrl} >
      
  
@@ -71,8 +75,21 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 
 
  </Link>
+
+ </>
     ) : (
         <div className="no-items-found">
+<Link key="create" href={'/add'}>
+          <Button
+            radius="full"
+            style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}
+
+          >
+            <PlusCircle /> Add Tool
+          </Button>
+
+          
+        </Link>
 
     <Image src="/nop.png" alt='no-product' height={320} width={320} />
   </div>
