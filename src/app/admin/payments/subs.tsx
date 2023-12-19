@@ -1,0 +1,39 @@
+
+import React from "react";
+import {Table, TableHeader, TableColumn, TableBody, TableRow, TableCell} from "@nextui-org/react";
+
+interface Props {
+
+  subscriptions: any[];
+}
+
+export default function Subs({ subscriptions }: Props) {
+  
+
+  return (
+    <Table aria-label="Example static collection table">
+      <TableHeader>
+        <TableColumn>NAME</TableColumn>
+        <TableColumn>ROLE</TableColumn>
+        <TableColumn>STATUS</TableColumn>
+      </TableHeader>
+      <TableBody>
+        
+        
+        {subscriptions.length > 0 ? (
+            subscriptions.map((product) => (
+              <TableRow key={product.id}>
+              <TableCell> {product.name} </TableCell>
+              <TableCell> {product.email} </TableCell>
+              <TableCell> {product.status} </TableCell>
+            </TableRow>
+
+))
+) : (
+  <TableBody emptyContent={"No rows to display."}>{[]}</TableBody>
+)}
+
+      </TableBody>
+    </Table>
+  );
+}
