@@ -21,7 +21,7 @@ export default function Subs({ subscriptions }: Props) {
       <TableBody>
         
         
-        {subscriptions.length > 0 ? (
+        {subscriptions ? (
             subscriptions.map((product) => (
               <TableRow key={product.id}>
               <TableCell> {product.name} </TableCell>
