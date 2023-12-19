@@ -128,6 +128,8 @@ function getStatusColor(status : any) {
       return 'red';
     case 'In Review':
       return 'orange';
+      case 'Expired':
+      return '#b6b713';
     default:
       return 'black'; // Default color for other statuses
   }
