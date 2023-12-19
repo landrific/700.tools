@@ -216,7 +216,7 @@ let currentProgress = 0;
        }
        
      } catch (error) {
-      toast.success("Uh, Error Please Try Again.");
+      toast.error("Uh, Error Please Try Again.");
       setisLoad(false);
        
        console.log(error);
@@ -245,7 +245,7 @@ let currentProgress = 0;
         width={200}
         height={200}
         
-        value={file}
+        value={file ? file : imageURL}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
