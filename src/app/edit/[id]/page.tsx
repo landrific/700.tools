@@ -3,6 +3,7 @@ import prisma from '@/src/lib/prisma';
 
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
+import { redirect } from "next/navigation";
 
 export default async function  Edit({ params }: { params: { id: any } }) {
     const session = await getServerSession(authOptions);
@@ -16,12 +17,17 @@ export default async function  Edit({ params }: { params: { id: any } }) {
     },
   });
 
-
+if (!tool) {
+  redirect("/mytools");
+}
 
     return (
         <>
+
+        {tool &&
        <Submit user={user} tool={tool} />
-       
+        }
+
         </>
     )
 }
