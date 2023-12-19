@@ -3,7 +3,7 @@
 import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 import Link from 'next/link';
 import { Button, Chip } from '@nextui-org/react';
-import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, XCircle } from 'lucide-react';
+import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, Trash2, XCircle } from 'lucide-react';
 import Error from './404';
 import { useState } from 'react';
 import axios from "axios";
@@ -217,7 +217,7 @@ Twitter:
   className="delete"
   onClick={handleDelete}   >
  
-  Delete
+ <Trash2 /> Delete
 </Button>
 )}
       
