@@ -27,23 +27,27 @@ export default async function MyTools() {
     }
   })
 
-// Function to check if a product is new
-const isNewProduct = (createdAt: Date): boolean => {
-  const currentDate = new Date();
-  const differenceInMilliseconds = currentDate.getTime() - createdAt.getTime();
-  const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24);
-  return differenceInDays < 3;
-};
 
 
 
-const MAX_ITEMS = 700; // Maximum number of items to display
+let status = '';
 
+  if (user.email === mytools?.Owner) {
+    if (mytools?.isAccepted) {
+      status = 'Accepted';
+    } else if (mytools?.isRejected) {
+      status = 'Rejected';
+    } else {
+      status = 'In Review';
+    } else if (mytools?.paidTo > new Date()) {
+      status = 'Expired';
+    }
+  } 
 
 
   return (
     <>
-    <div className="w-full justify-center items-center" style={{ marginTop: '10px' }}>
+    <div className="items-center justify-center w-full" style={{ marginTop: '10px' }}>
     
 
     
@@ -67,6 +71,8 @@ const MAX_ITEMS = 700; // Maximum number of items to display
                <h2 className="product-title">{mytools.toolName}</h2>
                
                <p className="product-slogan">{mytools.slogan}</p>
+
+               <p className="product-slogan">{status}</p>
  
              </div>
 

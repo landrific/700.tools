@@ -40,16 +40,6 @@ export default function Subs({ subscriptions }: Props) {
           <TableBody emptyContent={"No rows to display."}>{[]}</TableBody>
         )}
 
-<TableRow key="1">
-          <TableCell>Tony Reichert</TableCell>
-          <TableCell>CEO</TableCell>
-          <TableCell>Active</TableCell>
-        </TableRow>
-        <TableRow key="2">
-          <TableCell>Zoey Lang</TableCell>
-          <TableCell>Technical Lead</TableCell>
-          <TableCell>Paused</TableCell>
-        </TableRow>
       </TableBody>
     </Table>
 
