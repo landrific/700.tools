@@ -174,7 +174,7 @@ let currentProgress = 0;
       }
     }, 100);
 
-   
+    setimageURL(res.url);
     
   }
 }
@@ -362,7 +362,7 @@ let currentProgress = 0;
       value={website}
       placeholder="700.tools"
       isRequired
-      disabled={isLOAD}
+      disabled
       name="website"
             onChange={handleChange("website")}
 
