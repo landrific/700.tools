@@ -8,6 +8,7 @@ import Error from './404';
 import { useState } from 'react';
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 interface Props {
   user: any;
@@ -17,7 +18,7 @@ interface Props {
  }
 
 function ReviewID({ tool, user, founder, admins }: Props) {
-
+const router = useRouter();
  
 
  const [copied, setCopied] = useState(false);
@@ -106,6 +107,18 @@ function ReviewID({ tool, user, founder, admins }: Props) {
       
         
         console.log(error);
+      }
+    };
+
+    const handleDelete = async () => {
+      try {
+        const res = await axios.delete(`/api/admin/${tool.toolUrl}`);
+        toast.success("Task deleted");
+  
+        router.refresh();
+      } catch (error) {
+        console.log(error);
+        toast.error("Something went wrong");
       }
     };
 
@@ -198,6 +211,16 @@ Twitter:
          
           <CheckCircle color="#67b551" /> Accept
         </Button>
+
+{user.email === "digi.vcc@gmail.com" && (
+  <Button
+  className="delete"
+  onClick={handleDelete}   >
+ 
+  Delete
+</Button>
+)}
+      
 
    </div>
 
