@@ -209,7 +209,7 @@ let currentProgress = 0;
         toast.success("Task created successfully.");
         
          setisLoad(false);
-         router.push('/'+toolUrl);
+         router.push('/mytools');
         
          
          
