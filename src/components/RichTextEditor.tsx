@@ -20,9 +20,11 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
   const modules = {
     toolbar: {
       container: [
-        [{ 'header': [1, 2, false] }],
+        [{ 'header': [1, 2, 3, false] }],
         ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+        
         [{ 'color': [] }, { 'background': [] }],
+        [{ align: '' }, { align: 'center' }, { align: 'right' }, { align: 'justify' }],
         [{ 'list': 'ordered' }, { 'list': 'bullet' }],
         ['link', 'image'],
       ],
