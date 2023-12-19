@@ -37,7 +37,7 @@ let status = '';
       status = 'Accepted';
     } else if (mytools?.isRejected) {
       status = 'Rejected';
-    } else if (mytools?.paidTo && (mytools?.paidTo) > new Date()) {
+    } else if (mytools?.paidTo && (mytools?.paidTo) < new Date()) {
       status = 'Expired';
     } else {
       status = 'In Review';

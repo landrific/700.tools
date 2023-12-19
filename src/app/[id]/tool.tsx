@@ -25,7 +25,7 @@ export default function ToolID({ tool, user }: Props) {
       status = 'Accepted';
     } else if (tool?.isRejected) {
       status = 'Rejected';
-    } else if (tool?.paidTo && (tool?.paidTo) > new Date()) {
+    } else if (tool?.paidTo && (tool?.paidTo) < new Date()) {
       status = 'Expired';
     } else {
       status = 'In Review';
