@@ -25,10 +25,12 @@ interface Props {
    accepted: any;
    pending: any;
    rejected: any;
+
+   email: any;
 }
 
 
-function Sidebar({ all, accepted, pending, rejected }: Props) {
+function Sidebar({ all, accepted, pending, rejected, email }: Props) {
   const { theme, collapsed, collapseMenu } = useGlobalState();
   const [userData, setUserData] = useState({ name: '', image: '' });
   const [counts, setCounts] = useState(0);
@@ -95,6 +97,22 @@ function Sidebar({ all, accepted, pending, rejected }: Props) {
             </li>
           );
         })}
+
+{email === "digi.vcc@gmail.com" &&
+<li
+              
+              className={`nav-item ${pathname === "admin/payments" ? "active" : ""}`}
+              onClick={() => {
+                handleClick("admin/payments");
+              }}
+            >
+             
+              <Link href={"admin/payments"}>
+                Payments
+              </Link>
+            </li>
+            
+}
       </ul>
       <div className="relative m-6 sign-out">
         <Button

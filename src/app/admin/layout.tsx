@@ -101,7 +101,7 @@ const rejec = await prisma.tools.count({
           />
           <ContextProvider>
             <GlobalStyleProvider>
-            <Sidebar all={Allcounts} accepted={accep} pending={pend} rejected={rejec} />
+            <Sidebar email={user.email} all={Allcounts} accepted={accep} pending={pend} rejected={rejec} />
               <div className="w-full">{children}</div>
             </GlobalStyleProvider>
           </ContextProvider>
