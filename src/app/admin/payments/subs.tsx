@@ -5,13 +5,22 @@ import {Table, TableHeader, TableColumn, TableBody, TableRow, TableCell} from "@
 
 interface Props {
 
-  subscriptions: any[];
+  subscriptions: any;
 }
 
 export default function Subs({ subscriptions }: Props) {
   
 
   return (
+    <>
+
+    {subscriptions && (
+            subscriptions.map((produc: any) => (
+              {produc.name}
+
+))
+    )}
+
     <Table aria-label="Example static collection table">
       <TableHeader>
         <TableColumn>NAME</TableColumn>
@@ -22,7 +31,7 @@ export default function Subs({ subscriptions }: Props) {
         
         
         {subscriptions ? (
-            subscriptions.map((product) => (
+            subscriptions.map((product: any) => (
               <TableRow key={product.id}>
               <TableCell> {product.name} </TableCell>
               <TableCell> {product.email} </TableCell>
@@ -36,5 +45,7 @@ export default function Subs({ subscriptions }: Props) {
 
       </TableBody>
     </Table>
+    </>
+    
   );
 }
