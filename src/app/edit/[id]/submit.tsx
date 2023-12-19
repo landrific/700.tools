@@ -504,6 +504,7 @@ Description:
 
   <Button  type="submit" isLoading={isLOAD}
           value="Add Tool">Update</Button>
+          <center style={{fontSize:'10px'}}>To Update Website URL, contact us at support@700.tools</center>
 </div>
 </form>
 
