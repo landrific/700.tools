@@ -115,7 +115,7 @@ const router = useRouter();
         const res = await axios.delete(`/api/admin/${tool.toolUrl}`);
         toast.success("Task deleted");
   
-        router.refresh();
+        router.push("/mytools")
       } catch (error) {
         console.log(error);
         toast.error("Something went wrong");
