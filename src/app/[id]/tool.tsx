@@ -113,7 +113,7 @@ const toolUrl = tool?.toolUrl;
      {/* Button */}
 
 
-     <Link href={"https://"+tool?.website} target='_blank'>
+     <Link href={"https://"+tool?.website + "/?ref=700.tools"} target='_blank'>
      <Button onClick={() => { const task = { toolUrl }; updateTask(task); }} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
 Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
