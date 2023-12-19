@@ -72,7 +72,14 @@ let status = '';
                
                <p className="product-slogan">{mytools.slogan}</p>
 
-               <p className="product-slogan">{status}</p>
+               <span style={{
+                  backgroundColor: getStatusColor(status),
+                  fontWeight: "18px",
+                  padding: '2px 15px 2px 15px',
+                  borderRadius: '50px',
+                }}>
+                  {status}
+                </span>
  
              </div>
 
@@ -112,3 +119,15 @@ let status = '';
   );
 };
 
+function getStatusColor(status : any) {
+  switch (status) {
+    case 'Accepted':
+      return '#248624';
+    case 'Rejected':
+      return 'red';
+    case 'In Review':
+      return 'orange';
+    default:
+      return 'black'; // Default color for other statuses
+  }
+}
