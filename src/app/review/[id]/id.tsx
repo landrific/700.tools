@@ -1,6 +1,6 @@
 "use client";
 
-import { useGlobalState } from "@/src/app/admin/context/globalProvider";
+
 import Link from 'next/link';
 import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, Trash2, XCircle } from 'lucide-react';
