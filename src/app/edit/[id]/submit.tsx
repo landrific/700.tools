@@ -156,6 +156,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 const router = useRouter()
 
 const handleUpload = async (file: any) => {
+  
   if (file) {
 
     const res = await edgestore.myPublicImages.upload({
