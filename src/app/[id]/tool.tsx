@@ -25,11 +25,13 @@ export default function ToolID({ tool, user }: Props) {
       status = 'Accepted';
     } else if (tool?.isRejected) {
       status = 'Rejected';
+    } else if (tool?.paidTo && (tool?.paidTo) > new Date()) {
+      status = 'Expired';
     } else {
       status = 'In Review';
     }
   } 
- 
+
 const toolUrl = tool?.toolUrl;
 
   return (
@@ -37,16 +39,16 @@ const toolUrl = tool?.toolUrl;
     
 
     {(tool && tool?.isAccepted) || (tool && tool?.Owner === user.email) ? (
- <div className='w-full'>
+<div className='w-full'>
 
 
 
  {/* Left side */}
- <div style={{ alignItems: 'center' }}>
-   <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
+<div style={{ alignItems: 'center' }}>
+<div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
      {/* Circular Image */}
-     <img
+<img
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}
