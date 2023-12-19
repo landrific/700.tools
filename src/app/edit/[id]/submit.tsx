@@ -128,8 +128,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
     switch (name) {
       case "toolName":
         setToolName(e.target.value);
-        const urlTool = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
-    setToolUrl(urlTool);
+        
         break;
       case "slogan":
         setSlogan(e.target.value);
@@ -186,7 +185,7 @@ let currentProgress = 0;
  
      const task = {
        toolName,
-       toolUrl,
+      
        slogan,
        imageURL,
        description,
@@ -210,7 +209,7 @@ let currentProgress = 0;
         toast.success("Task created successfully.");
         
          setisLoad(false);
-         router.push('/'+toolUrl);
+         router.push('/mytools');
         
          
          
@@ -504,7 +503,7 @@ Description:
 
 
   <Button  type="submit" isLoading={isLOAD}
-          value="Add Tool">Create</Button>
+          value="Add Tool">Update</Button>
 </div>
 </form>
 
