@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 
 import { Menu } from "@/src/components/Account";
 import prisma from "@/src/lib/prisma";
+import { CircleDollarSign } from "lucide-react";
 
 
 interface Props {
@@ -106,12 +107,12 @@ function Sidebar({ all, accepted, pending, rejected, email }: Props) {
                 handleClick("admin/payments");
               }}
             >
-             
+             <CircleDollarSign />
               <Link href={"admin/payments"}>
                 Payments
               </Link>
             </li>
-            
+
 }
       </ul>
       <div className="relative m-6 sign-out">
