@@ -27,6 +27,9 @@ export default function Subs({ subscriptions }: Props) {
     });
   };
 
+  const totalAmount = subscriptions.reduce((total, subscription) => total + subscription.price / 100, 0);
+
+  
   return (
     <>
       <Table>
@@ -50,13 +53,19 @@ export default function Subs({ subscriptions }: Props) {
               <TableCell>{subscription.email}</TableCell>
               <TableCell>{subscription.status}</TableCell>
               <TableCell>{subscription.plan || "N/A"}</TableCell>
-              <TableCell>${subscription.price / 100}</TableCell>
+              <TableCell className="text-right">${subscription.price / 100}</TableCell>
               <TableCell className="text-right">
                 {formattedRenewsAt(subscription.renewsAt)}
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
+        <TableFooter>
+        <TableRow>
+          <TableCell colSpan={5}>Total</TableCell>
+          <TableCell className="text-right">${totalAmount.toFixed(2)}</TableCell>
+        </TableRow>
+      </TableFooter>
       </Table>
     </>
   );
