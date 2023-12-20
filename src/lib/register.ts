@@ -20,7 +20,7 @@ export const register = async () => {
   
     let role: any = "USER";
 
-    if (user.email === "digi.vcc@gmail.com" || user.email === "jihan4lahmar@gmail.com" || user.email === "") {
+    if (user.email === "digi.vcc@gmail.com" || user.email === "jihan4lahmar@gmail.com" || user.email === "atlaghrl1@gmail.com") {
       role = "ADMIN";
     }
 
