@@ -11,20 +11,10 @@ import {
   TableRow,
 } from "@/src/components/ui/table";
 
-interface Subscription {
-  id: number;
-  orderId: number;
-  name: string;
-  email: string;
-  status: string;
-  plan: string;
-  price: number;
-  renewsAt: string;
+interface Props {
+  subscriptions: any;
 }
 
-interface Props {
-  subscriptions: Subscription[];
-}
 
 export default function Subs({ subscriptions }: Props) {
   return (
@@ -43,7 +33,7 @@ export default function Subs({ subscriptions }: Props) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {subscriptions.map((subscription) => {
+          {subscriptions.map((subscription: any) => {
             let price = 0;
 
             if (subscription.plan === "1 month") {
