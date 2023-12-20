@@ -31,6 +31,13 @@ const attributes = data['data']['attributes'];
 
 const order_name = data['meta']['event_name'];
 
+let price = 0;
+
+if (attributes['product_name'] === "1 month") {
+price = 4.99;
+}
+
+
 if (order_name.startsWith('subscription_')) {
 
   const test = await prisma.subscription.upsert({
@@ -45,6 +52,7 @@ if (order_name.startsWith('subscription_')) {
       status: attributes['status'],
       renewsAt: attributes['renews_at'],
       plan: attributes['product_name'],
+      price: price,
         
         
 
@@ -57,6 +65,7 @@ if (order_name.startsWith('subscription_')) {
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
         plan: attributes['product_name'],
+        price: price,
     },
 
    
