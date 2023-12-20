@@ -39,11 +39,13 @@ price = "499";
       <TableCaption>A list of your recent subscriptions.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Name</TableHead>
+        <TableHead >OrderID</TableHead>
+          <TableHead >Name</TableHead>
           <TableHead>Email</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Plan</TableHead>
           <TableHead className="text-right">Amount</TableHead>
+          <TableHead >RenewsAt</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -59,12 +61,7 @@ price = "499";
           </TableRow>
         ))}
       </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className="text-right">${price}</TableCell>
-        </TableRow>
-      </TableFooter>
+      
     </Table>
 
     </>
