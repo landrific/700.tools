@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-
 import {
   Table,
   TableBody,
@@ -14,44 +11,53 @@ import {
 } from "@/src/components/ui/table";
 
 interface Props {
-  subscriptions: any;
+  subscriptions: any[];
 }
 
 export default function Subs({ subscriptions }: Props) {
-
-  
-  
+  const formattedRenewsAt = (renewsAt: string) => {
+    return new Date(renewsAt).toLocaleString("en-US", {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+      timeZoneName: "short",
+    });
+  };
 
   return (
-
     <>
-
-<Table>
-      <TableCaption>A list of your recent subscriptions.</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Plan</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {subscriptions.map((subscription: any) => (
-          <TableRow key={subscription.id}>
-            <TableCell>{subscription.name}</TableCell>
-            <TableCell>{subscription.email}</TableCell>
-            <TableCell>{subscription.status}</TableCell>
-            <TableCell>{subscription.plan || "N/A"}</TableCell>
-            <TableCell className="text-right">${subscription.price / 100}</TableCell>
-            
+      <Table>
+        <TableCaption>A list of your recent subscriptions.</TableCaption>
+        <TableHeader>
+          <TableRow>
+          <TableHead>orderId</TableHead>
+            <TableHead>Name</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Plan</TableHead>
+            <TableHead>Amount</TableHead>
+            <TableHead className="text-right">Expire</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    
-    </Table>
-
+        </TableHeader>
+        <TableBody>
+          {subscriptions.map((subscription) => (
+            <TableRow key={subscription.id}>
+              <TableCell>{subscription.orderId}</TableCell>
+              <TableCell>{subscription.name}</TableCell>
+              <TableCell>{subscription.email}</TableCell>
+              <TableCell>{subscription.status}</TableCell>
+              <TableCell>{subscription.plan || "N/A"}</TableCell>
+              <TableCell>${subscription.price / 100}</TableCell>
+              <TableCell className="text-right">
+                {formattedRenewsAt(subscription.renewsAt)}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </>
   );
 }
