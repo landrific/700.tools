@@ -51,7 +51,7 @@ export default function Subs({ subscriptions }: Props) {
             <TableCell>{subscription.email}</TableCell>
             <TableCell>{subscription.status}</TableCell>
             <TableCell>{subscription.plan || "N/A"}</TableCell>
-            <TableCell>${subscription.price}</TableCell>
+            <TableCell>${subscription.price / 100}</TableCell>
             <TableCell>{subscription.renewsAt}</TableCell>
             
           </TableRow>

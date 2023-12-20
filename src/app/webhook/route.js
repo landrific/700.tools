@@ -34,8 +34,12 @@ const order_name = data['meta']['event_name'];
 let price = 0;
 
 if (attributes['product_name'] === "1 month") {
-price = 4.99;
-}
+price = 499;
+} else if (attributes['product_name'] === "1 year") {
+  price = 3499;
+  } else if (attributes['product_name'] === "One Time") {
+    price = 3999;
+    }
 
 
 if (order_name.startsWith('subscription_')) {
