@@ -21,15 +21,6 @@ export default function Subs({ subscriptions }: Props) {
 
   
   
-  let price = '';
-
-  if (subscriptions.plan === "1 month") {
-price = "499";
-  } else if (subscriptions.plan === "1 year") {
-    price = "3499";
-  }else if (subscriptions.plan === "One Time") {
-    price = "3999";
-  } 
 
   return (
 
@@ -43,7 +34,8 @@ price = "499";
           <TableHead>Email</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Plan</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead>Amount</TableHead>
+          <TableHead className="text-right">Expire On</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -53,7 +45,8 @@ price = "499";
             <TableCell>{subscription.email}</TableCell>
             <TableCell>{subscription.status}</TableCell>
             <TableCell>{subscription.plan || "N/A"}</TableCell>
-            
+            <TableCell >${subscription.price / 100}</TableCell>
+            <TableCell className="text-right">{subscription.renewsAt || "N/A"}</TableCell>
           </TableRow>
         ))}
       </TableBody>
