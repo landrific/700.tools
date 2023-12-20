@@ -38,16 +38,16 @@ export default function Packs({ user }: Props) {
   };
 
  
-const details = "?checkout[email]="+user.email+"&checkout[name]="+user.name+"&checkout[discount_code]=FIRSTMONTH";
+const details = "?checkout[email]="+user.email+"&checkout[name]="+user.name+"&checkout[discount_code]=PRODUCTHUNT";
 const lifetime = "?checkout[email]="+user.email+"&checkout[name]="+user.name;
 
 let plan_link;
 if (selectedCard === "Monthly") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + details;
+  plan_link = "https://pay.700.tools/checkout/buy/eca8e7d8-6d87-431c-8b81-4c33af97ee8d" + details;
 } else if (selectedCard === "Annual") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + details;
+  plan_link = "https://pay.700.tools/checkout/buy/ffa40eed-7222-4daa-821f-6764db3499f7" + details;
 } else if (selectedCard === "One Time Payment") {
-  plan_link = "https://700tools.lemonsqueezy.com/checkout/buy/b08bcdd1-64be-47dd-9d2d-b759f9ba352e" + lifetime;
+  plan_link = "https://pay.700.tools/checkout/buy/5031a095-7266-4d81-a9b1-680432136a85" + lifetime;
 } else {
   plan_link = '#'
 }
