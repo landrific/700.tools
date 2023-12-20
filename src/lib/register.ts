@@ -20,7 +20,7 @@ export const register = async () => {
   
     let role: any = "USER";
 
-    if (user.email === "digi.vcc@gmail.com" || user.email === "jihan4lahmar@gmail.com" || user.email === "") {
+    if (user.email === "digi.vcc@gmail.com" || user.email === "jihan4lahmar@gmail.com" || user.email === "atlaghrl1@gmail.com") {
       role = "ADMIN";
     }
 
@@ -30,7 +30,7 @@ export const register = async () => {
           where: { email: user.email+'' },
         
        
-        data: { name: user.name, email: user.email+'', image: user.image },
+        data: { name: user.name, email: user.email+'', image: user.image, role: role },
       });
     } else {
       await prisma.users.create({
