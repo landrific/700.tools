@@ -2,46 +2,80 @@
 
 import React from "react";
 
-import {Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue} from "@nextui-org/react";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/src/components/ui/table";
 
 interface Props {
-  subscriptions: any[];
+  subscriptions: any;
 }
 
 export default function Subs({ subscriptions }: Props) {
+
+  
+  
+  
+
+  let totalAmount = 0;
+  
+  
+
   return (
 
     <>
 
-
-<Table aria-label="Example static collection table">
-      <TableHeader>
-        <TableColumn>ID</TableColumn>
-        <TableColumn>ORDER ID</TableColumn>
-        <TableColumn>NAME</TableColumn>
-        <TableColumn>EMAIL</TableColumn>
-        <TableColumn>STATUS</TableColumn>
-        <TableColumn>RENEWS AT</TableColumn>
-        <TableColumn>PLAN</TableColumn>
-        <TableColumn>CREATED AT</TableColumn>
-        <TableColumn>UPDATED AT</TableColumn>
-      </TableHeader>
-      <TableBody>
-        {subscriptions.map(subscription => (
-          <TableRow key={subscription.id}>
-            <TableCell>{subscription.id}</TableCell>
-            <TableCell>{subscription.orderId}</TableCell>
-            <TableCell>{subscription.name || "N/A"}</TableCell>
-            <TableCell>{subscription.email}</TableCell>
-            <TableCell>{subscription.status}</TableCell>
-            <TableCell>{subscription.renewsAt.toString()}</TableCell>
-            <TableCell>{subscription.plan || "N/A"}</TableCell>
-            <TableCell>{subscription.createdAt.toString()}</TableCell>
-            <TableCell>{subscription.updatedAt.toString()}</TableCell>
+<Table>
+        <TableCaption>A list of your recent subscriptions.</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>OrderID</TableHead>
+            <TableHead>Name</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Plan</TableHead>
+            <TableHead>RenewsAt</TableHead>
+            <TableHead className="text-right">Amount</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {subscriptions.map((subscription: any) => {
+            let price = '';
+
+            if (subscription.plan === "1 month") {
+              price = "4.99";
+            } else if (subscription.plan === "1 year") {
+              price = "34.99";
+            }
+
+            totalAmount += parseFloat(price);
+
+            return (
+              <TableRow key={subscription.id}>
+                <TableCell>{subscription.orderId}</TableCell>
+                <TableCell>{subscription.name}</TableCell>
+                <TableCell>{subscription.email}</TableCell>
+                <TableCell>{subscription.status}</TableCell>
+                <TableCell>{subscription.plan || "N/A"}</TableCell>
+                <TableCell>${price}</TableCell>
+                <TableCell>{subscription.renewsAt}</TableCell>
+              </TableRow>
+            );
+          })}
+        </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TableCell colSpan={3}>Total</TableCell>
+            <TableCell className="text-right">${totalAmount.toFixed(2)}</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
 
     </>
   );
