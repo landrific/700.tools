@@ -21,15 +21,7 @@ export default function Subs({ subscriptions }: Props) {
 
   
   
-  let price = '';
 
-  let totalAmount = 0;
-  
-  if (subscriptions.plan === "1 month") {
-price = "4.99";
-  } else if (subscriptions.plan === "1 year") {
-    price = "34.99";
-  }
 
   
 
@@ -65,12 +57,7 @@ price = "4.99";
           </TableRow>
         ))}
       </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className="text-right">${totalAmount.toFixed(2)}</TableCell>
-        </TableRow>
-      </TableFooter>
+      
     </Table>
 
     </>
