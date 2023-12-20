@@ -55,7 +55,7 @@ model Subscription {
     status    String
     renewsAt  DateTime
     plan      String?
-    price     String?
+    price     Int?     @default(0)
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt
 }

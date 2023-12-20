@@ -52,7 +52,7 @@ if (order_name.startsWith('subscription_')) {
       status: attributes['status'],
       renewsAt: attributes['renews_at'],
       plan: attributes['product_name'],
-      price: price,
+      price: price || 0,
         
         
 
@@ -65,7 +65,7 @@ if (order_name.startsWith('subscription_')) {
         status: attributes['status'],
         renewsAt: attributes['renews_at'],
         plan: attributes['product_name'],
-        price: price,
+        price: price || 0,
     },
 
    
