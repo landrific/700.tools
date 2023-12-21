@@ -32,15 +32,6 @@ export default async function Review({ params }: { params: { id: any } }) {
     },
   });
   
-  if (tool && tool.isAccepted) {
-    
-    await prisma.tools.update({
-      where: { toolUrl: params.id },
-      data: {
-        views: (tool?.views ?? 0) + 1,
-      },
-    });
-  }
 
   return (
     <>

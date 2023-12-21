@@ -1,6 +1,5 @@
 "use client";
 
-
 import Link from 'next/link';
 import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, Trash2, XCircle } from 'lucide-react';
@@ -89,6 +88,7 @@ const router = useRouter();
          
          console.log(error);
        }
+       router.refresh();
      };
 
      const handleReject = async () => {
@@ -121,6 +121,7 @@ const router = useRouter();
         
         console.log(error);
       }
+      router.refresh();
     };
 
     const handleDelete = async () => {
@@ -133,8 +134,40 @@ const router = useRouter();
         console.log(error);
         toast.error("Something went wrong");
       }
+      router.refresh();
     };
 
+    const handlePromoted = async () => {
+      
+      const task = {
+        
+        toolUrl,
+        isPromoted: !tool.isPromoted,
+        
+      };
+  
+      try {
+        const res = await axios.put(`/api/admin`, task);
+  
+        if (res.data.error) {
+          
+         toast.error(res.data.error);
+         
+        }
+  
+        if (!res.data.error) {
+         toast.success("Tool Accepted.");
+         
+        }
+        
+      } catch (error) {
+       toast.success("Uh, Error Please Try Again.");
+      
+        
+        console.log(error);
+      }
+      router.refresh();
+    };
   return (
     <>
     
@@ -210,7 +243,7 @@ Twitter:
     </div>
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
-    Promoted: {tool.isPromoted ? "Yes" : "No"} <br />
+    Promoted: {tool.isPromoted ? "Yes" : "No"} <br /> <Button onClick={handlePromoted}>Disable</Button>
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
 
     <Button
