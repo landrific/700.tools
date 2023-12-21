@@ -37,7 +37,7 @@ export default function Packs({ user }: Props) {
     
   };
 
- 
+
 const wdiscount = "?checkout[email]="+user.email+"&checkout[name]="+user.name+"&checkout[discount_code]=PRODUCTHUNT";
 const nodiscount = "?checkout[email]="+user.email+"&checkout[name]="+user.name;
 

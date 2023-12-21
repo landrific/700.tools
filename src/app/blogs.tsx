@@ -111,67 +111,76 @@ const filteredPosts = limitedPosts.filter((post) =>
         }
       />
 
-    <div className="card-container" style={{marginTop:'10px'}}>
-    
-    {filteredPosts.length > 0 ? (
-            filteredPosts.map((product) => (
-      <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
-        
+{limitedPosts.length > 0 ? (
+  <div className="card-container" style={{marginTop:'10px'}}>
+ 
 
-<div className="promoted-badge">
-{isNewProduct(product.createdAt) ? (
-  <Chip
-    size="sm"
-    variant="shadow"
-    classNames={{
-      base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-      content: "drop-shadow shadow-black text-white",
-    }}
-  >
-    New
-  </Chip>
-) : null}
-
-                  {product.isPromoted ? (
-                    
-                      <Chip size="sm" >Ad</Chip>
-                    
-
-                  ): null}
-
-                  <div>
-                  </div>
-
-
-                  </div>
-
-            <div className="products">
-            <img
-              src={product.imageURL}
-              alt={product.toolName}
-              height={80}
-              width={80}
-            />
-            <div className="card-content">
-            
-              <h2 className="product-title">{product.toolName}</h2>
-              
-              <p className="product-slogan">{product.slogan}</p>
-
-            </div>
-          </div>
-
-
-         </Link>
-         ))
-         ) : (
+  {filteredPosts.length > 0 ? (
+             filteredPosts.map((product) => (
+       <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
+         
+ 
+ <div className="promoted-badge">
+ {isNewProduct(product.createdAt) ? (
+   <Chip
+     size="sm"
+     variant="shadow"
+     classNames={{
+       base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
+       content: "drop-shadow shadow-black text-white",
+     }}
+   >
+     New
+   </Chip>
+ ) : null}
+ 
+                   {product.isPromoted ? (
+                     
+                       <Chip size="sm" >Ad</Chip>
+                     
+ 
+                   ): null}
+ 
+                   <div>
+                   </div>
+ 
+ 
+                   </div>
+ 
+             <div className="products">
+             <img
+               src={product.imageURL}
+               alt={product.toolName}
+               height={80}
+               width={80}
+             />
+             <div className="card-content">
+             
+               <h2 className="product-title">{product.toolName}</h2>
+               
+               <p className="product-slogan">{product.slogan}</p>
+ 
+             </div>
+           </div>
+ 
+ 
+          </Link>
+          ))
+          ) : (
+   <div className="no-items-found">
+ 
+     <Image src="/nop.png" alt='no-product' height={320} width={320} />
+   </div>
+ )}
+ 
+        </div>
+) : (
   <div className="no-items-found">
-
-    <Image src="/nop.png" alt='no-product' height={320} width={320} />
-  </div>
+ 
+     <Image src="/logo.png" alt='no-product' height={320} width={320} />
+   </div>
 )}
-
-       </div>
+    
 
   
 
