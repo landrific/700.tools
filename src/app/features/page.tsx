@@ -13,6 +13,7 @@ import {
   BadgeCheck,
   MessagesSquare,
   Trophy,
+  Newspaper,
 } from "lucide-react";
 
 export default function Contact() {
@@ -20,6 +21,16 @@ export default function Contact() {
     <>
       <div className="w-full flex justify-center items-center" style={{ marginTop: '10px' }}>
         <div className="w-full max-w-md">
+        <div style={{marginBottom:'8px'}}>
+            <Alert>
+            <Newspaper className="h-4 w-4" />
+              <AlertTitle>Newsletter</AlertTitle>
+              <AlertDescription>
+                {"Maximize Visibility: Feature Your Tool in Our Weekly Newsletter!"}
+              </AlertDescription>
+            </Alert>
+          </div>
+
           <div style={{marginBottom:'8px'}}>
             <Alert>
               <BarChart3 className="h-4 w-4" />
