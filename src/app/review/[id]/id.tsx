@@ -182,7 +182,7 @@ const router = useRouter();
    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
      {/* Circular Image */}
-     <img
+     <Image
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}

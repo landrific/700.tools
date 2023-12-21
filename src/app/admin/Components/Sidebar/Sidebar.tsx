@@ -74,7 +74,7 @@ function Sidebar({ all, accepted, pending, rejected, email }: Props) {
       </button>
       <div className="profile">
         <div className="image">
-          <img src={userData.image} alt={userData.name} width={70} height={70} />
+          <Image src={userData.image} alt={userData.name} width={70} height={70} />
         </div>
         <h1>{userData.name}</h1>
       </div>
@@ -83,7 +83,7 @@ function Sidebar({ all, accepted, pending, rejected, email }: Props) {
           const link = item.link;
           
           return (
-           
+          
             <li
               key={item.id}
               className={`nav-item ${pathname === link ? "active" : ""}`}

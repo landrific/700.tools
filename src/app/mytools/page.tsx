@@ -61,7 +61,7 @@ let status = '';
      
  
              <div className="products">
-             <img
+             <Image
                src={mytools.imageURL}
                alt={mytools.toolName}
                height={80}
