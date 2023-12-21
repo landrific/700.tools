@@ -175,7 +175,7 @@ const filteredPosts = limitedPosts.filter((post) =>
  
         </div>
 ) : (
-  <div className="no-items-found">
+  <div className="no-items-found" style={{marginTop:'15px'}}>
  
      <Image src="/welcome.png" alt='no-product' height={320} width={320} />
    </div>
