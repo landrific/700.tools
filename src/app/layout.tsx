@@ -5,7 +5,7 @@ import { cn } from "@/src/lib/utils"
 import { getPageTitle } from './utils'
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from '@vercel/analytics/react';
-
+import { CrispProvider } from '@/src/components/crisp-provider'
 import GlobalStyleProvider from "./providers/GlobalStyleProvider";
 import ContextProvider from "./providers/ContextProvider";
 import {NextUIProvider} from "@nextui-org/react";
@@ -58,7 +58,7 @@ export default function RootLayout({
   <meta name="twitter:title" content={metadata.title} />
   <meta name="twitter:description" content={metadata.description} />
   <meta name="twitter:image" content={metadata.image} />
-      
+  <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
       </head>
       <body
