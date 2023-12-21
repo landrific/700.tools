@@ -39,7 +39,9 @@ price = 499;
   price = 3499;
   } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
     price = 3999;
-    }
+    } else if (attributes['product_name'] === "1 month") {
+      price = 499;
+      }
 
 
 if (order_name.startsWith('subscription_')) {
