@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
-
+import Image from "next/image";
 
 
 interface Props {
@@ -46,23 +46,22 @@ const toolUrl = tool?.toolUrl;
 
 
 
- {/* Left side */}
+
 <div style={{ alignItems: 'center' }}>
 <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
-     {/* Circular Image */}
+    
 <Image
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}
      />
 
-    {/* Title, Status, and Twitter */}
+    
     <div style={{ marginLeft: '12px' }}>
               
               
-       {/* Title */}
-
+     
       
 
        <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName} </strong>
