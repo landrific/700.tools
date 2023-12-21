@@ -239,11 +239,12 @@ Twitter:
 
    <div style={{ marginLeft: 'auto'}}>
    <div style={{ display: 'flex', alignItems: 'center' }}>
-      Owner: {founder?.name} | Email: {tool?.Owner} {" "} <ClipboardCopy style={{cursor:'pointer'}} onClick={handleButtonClick} /> {" "} {copied ? "Copied!" : ''}
+      Owner: {founder?.name} <br />
+      Email: {tool?.Owner} {" "} <ClipboardCopy style={{cursor:'pointer'}} onClick={handleButtonClick} /> {" "} {copied ? "Copied!" : ''}
     </div>
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
-    Promoted: {tool.isPromoted ? "Yes" : "No"} <br /> <Button onClick={handlePromoted}>Disable</Button>
+    Promoted: {tool.isPromoted ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handlePromoted}>Disable</Button> }  <br />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
 
     <Button
