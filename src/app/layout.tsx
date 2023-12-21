@@ -20,18 +20,12 @@ import "./style.css"
 import { EdgeStoreProvider } from '@/src/lib/edgestore'
 import { Suspense } from 'react';
 
+import Script from 'next/script'
 
 export const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
 })
-
-export const metadata2: Metadata = {
-  title: '700.tools - List and Grow Your Tools',
-  description: "700.tools is a dynamic platform that empowers tool owners to effortlessly list their services, expand their reach, and maximize growth potential. Join our community of tool enthusiasts and enthusiasts alike, and experience the ultimate hub for tool sharing and discovery. Whether you're a professional offering your services or a user in need, 700.tools is your go-to destination for connecting and thriving in the world of tools.",
-  icons: "/favicon.png",
-  
-}
 
 
 
@@ -63,6 +57,7 @@ export default function RootLayout({
   <meta name="twitter:description" content={metadata.description} />
   <meta name="twitter:image" content={metadata.image} />
       
+  <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
       </head>
       <body
         className={cn(
