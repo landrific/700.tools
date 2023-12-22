@@ -33,7 +33,7 @@ export default async function App() {
   const description = 'Experience the enchantment of coding with CodeMancer Pro';
   
   const twitter = '@CodeMancerPro';
-  const website = 'https://www.codemancerpro.com';
+  const website = 'https://www.'+toolUrls+'.com';
   const imageURL =
     'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/d37e74f2-fd0b-44f1-bf51-6178912ba869.jpg';
   const isAccepted = true;

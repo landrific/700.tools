@@ -29,8 +29,8 @@ export const register = async () => {
         
           where: { email: user.email+'' },
         
-       
-        data: { name: user.name, email: user.email+'', image: user.image, role: role },
+      
+        data: { name: user.name, email: user.email+'', image: user.image },
       });
     } else {
       await prisma.users.create({
