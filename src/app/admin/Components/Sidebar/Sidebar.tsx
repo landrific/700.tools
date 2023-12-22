@@ -18,7 +18,7 @@ import { useEffect, useState } from "react";
 
 import { Menu } from "@/src/components/Account";
 import prisma from "@/src/lib/prisma";
-import { CircleDollarSign } from "lucide-react";
+import { CircleDollarSign, User } from "lucide-react";
 
 
 interface Props {
@@ -100,6 +100,8 @@ function Sidebar({ all, accepted, pending, rejected, email }: Props) {
         })}
 
 {email === "digi.vcc@gmail.com" &&
+(
+  <>
 <li
               
               className={`nav-item ${pathname === "admin/payments" ? "active" : ""}`}
@@ -112,6 +114,21 @@ function Sidebar({ all, accepted, pending, rejected, email }: Props) {
                 Payments
               </Link>
             </li>
+
+<li
+              
+className={`nav-item ${pathname === "admin/users" ? "active" : ""}`}
+onClick={() => {
+  handleClick("admin/users");
+}}
+>
+<User />
+<Link href={"admin/users"}>
+  Payments
+</Link>
+</li>
+</>
+)
 
 }
       </ul>
