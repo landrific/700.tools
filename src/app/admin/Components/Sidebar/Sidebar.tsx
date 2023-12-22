@@ -104,27 +104,25 @@ function Sidebar({ all, accepted, pending, rejected, email }: Props) {
   <>
 <li
               
-              className={`nav-item ${pathname === "admin/payments" ? "active" : ""}`}
+              className={`nav-item ${pathname === "/admin/payments" ? "active" : ""}`}
               onClick={() => {
-                handleClick("admin/payments");
+                handleClick("/admin/payments");
               }}
             >
-             <CircleDollarSign />
-              <Link href={"admin/payments"}>
+            <CircleDollarSign />
+              <Link href={"/admin/payments"}>
                 Payments
               </Link>
             </li>
 
 <li
               
-className={`nav-item ${pathname === "admin/users" ? "active" : ""}`}
-onClick={() => {
-  handleClick("admin/users");
-}}
+className={`nav-item ${pathname === "/admin/users" ? "active" : ""}`}
+
 >
 <User />
-<Link href={"admin/users"}>
-  Payments
+<Link href={"/admin/users"}>
+  Users
 </Link>
 </li>
 </>
