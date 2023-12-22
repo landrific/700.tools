@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { UserRole as UserRoleEnum } from '@prisma/client';
 
 import {
   Table,
@@ -40,7 +39,7 @@ export default function Subs({ users }: Props) {
   };
 
   const handleChange = async (e: React.ChangeEvent<HTMLSelectElement>, email: string) => {
-    const role = e.target.value as UserRoleEnum;
+    const role = e.target.value;
 
     const task = {
       email,
@@ -86,8 +85,8 @@ export default function Subs({ users }: Props) {
                   value={user.role}
                   style={{ backgroundColor: 'transparent', color: 'white' }}
                 >
-                  <option style={{ color: 'white' }} value={UserRoleEnum.ADMIN}>Admin</option>
-                  <option style={{ color: 'white' }} value={UserRoleEnum.USER}>User</option>
+                  <option style={{ color: 'white' }} value="ADMIN">Admin</option>
+                  <option style={{ color: 'white' }} value="USER">User</option>
                 </select>
               </TableCell>
               <TableCell>{user.toolName || "N/A"}</TableCell>
