@@ -82,6 +82,7 @@ let status = '';
                <span style={{
                   backgroundColor: getStatusColor(status),
                   fontWeight: "18px",
+                  width: 'fit-content',
                   color:'black',
                   padding: '2px 15px 2px 15px',
                   borderRadius: '50px',
@@ -153,6 +154,7 @@ let status = '';
       <span style={{
           backgroundColor: getStatusColor(status),
           fontWeight: "18px",
+          width: 'fit-content',
           color:'black',
           padding: '2px 15px 2px 15px',
           borderRadius: '50px',
