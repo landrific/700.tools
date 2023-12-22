@@ -27,12 +27,18 @@ export default async function MyTools() {
     }
   })
 
+  const allTools = await prisma.tools.findMany();
 
+  const admins = await prisma.users.findUnique({
+    where: {
+        email: user.email || '',
+    }
+  })
 
 
 let status = '';
 
-  if (user.email === mytools?.Owner) {
+ 
     if (mytools?.isAccepted) {
       status = 'Accepted';
     } else if (mytools?.isRejected) {
@@ -40,7 +46,7 @@ let status = '';
     } else {
       status = 'In Review';
     } 
-  } 
+  
 
   if (mytools?.paidTo && (mytools?.paidTo) < new Date()) {
     status = 'Expired';
@@ -109,13 +115,68 @@ let status = '';
     <Image src="/nop.png" alt='no-product' height={320} width={320} />
   </div>
     )}
-     
+    
+    <hr />
 
-       </div>
+    {admins?.role === "ADMIN" && allTools.length > 0 ? (
+        allTools
+          .filter(tool => tool.toolUrl !== mytools?.toolUrl) // Exclude mytools from allTools
+          .map((product) => (
+            <>
+            <div className="relative" style={{ marginTop:'20px', marginBottom:'10px'}}>
+        <div className="absolute inset-0 flex items-center">
+          <span className="w-full border-t" />
+        </div>
+        <div className="relative flex justify-center text-xs uppercase">
+          <span className="px-2 bg-background text-muted-foreground">
+            ALL TOOLS
+          </span>
+        </div>
+        </div>
+
+<Link key={product.toolUrl} className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + product.toolUrl} >
+    
+
+    <div className="products">
+    <Image
+      src={product.imageURL}
+      alt={product.toolName}
+      height={80}
+      width={80}
+    />
+    <div className="card-content">
+    
+    <h2 className="product-title">{product.toolName}</h2>
+  
+      <p className="product-slogan">{product.slogan}</p>
+
+      <span style={{
+          backgroundColor: getStatusColor(status),
+          fontWeight: "18px",
+          color:'black',
+          padding: '2px 15px 2px 15px',
+          borderRadius: '50px',
+        }}>
+          {status}
+        </span>
+
+    </div>
+
+    
+  </div>
+
+
+</Link>
+</>
+            ))
+            ) : ''}
+
+  
+      </div>
 
   
 
-   
+  
 
     </>
   );

@@ -85,7 +85,7 @@ const router = useRouter();
          }
          
        } catch (error) {
-        toast.success("Uh, Error Please Try Again.");
+        toast.error("Uh, Error Please Try Again.");
        
          
          console.log(error);
@@ -118,7 +118,7 @@ const router = useRouter();
         }
         
       } catch (error) {
-       toast.success("Uh, Error Please Try Again.");
+       toast.error("Uh, Error Please Try Again.");
       
         
         console.log(error);
@@ -163,7 +163,7 @@ const router = useRouter();
         }
         
       } catch (error) {
-       toast.success("Uh, Error Please Try Again.");
+       toast.error("Uh, Error Please Try Again.");
       
         
         console.log(error);
