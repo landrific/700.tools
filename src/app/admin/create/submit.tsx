@@ -14,7 +14,7 @@ import RichTextEditor from '@/src/components/RichTextEditor';
 
 import './styles.css'
 
-
+import { format, addMonths } from 'date-fns';
 
 import { add, plus } from "@/src/app/utils/Icons";
 
@@ -155,6 +155,12 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
 const router = useRouter()
 
+const currentDate = new Date();
+
+  // Add 6 months to the current date
+  const paidTo = addMonths(currentDate, 6);
+
+
 const handleUpload = async (file: any) => {
   if (file) {
 
@@ -192,11 +198,12 @@ let currentProgress = 0;
        website,
        twitter,
        plans,
+       paidTo,
        
      };
  
      try {
-       const res = await axios.post("/api/tasks", task);
+       const res = await axios.post("/api/free", task);
  
        if (res.data.error) {
          
@@ -208,7 +215,7 @@ let currentProgress = 0;
         toast.success("Task created successfully.");
         
          setisLoad(false);
-         router.push('/mytools');
+         
         
          
          
