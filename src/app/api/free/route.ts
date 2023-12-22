@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     
 if (user.email) {
   const tasks = await prisma.tools.findUnique({
-    where: { Owner: user.email},
+    where: { toolUrl: toolUrl},
   });
  
   
@@ -78,7 +78,7 @@ if (user.email) {
           twitter,
           plans,
           website,
-          paidTo,
+          paidTo: "2024-05-23T03:52:42.000Z",
           
         
         },
