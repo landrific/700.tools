@@ -198,7 +198,7 @@ let currentProgress = 0;
        website,
        twitter,
        plans,
-       paidTo,
+      
        
      };
  

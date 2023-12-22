@@ -97,7 +97,7 @@ if (user.email) {
           twitter,
           plans,
           website,
-          paidTo,
+          paidTo: "2024-05-23T03:52:42.000Z",
 
           },
       });
