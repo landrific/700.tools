@@ -147,7 +147,7 @@ export async function GET(req: Request) {
 
     const tasks = await prisma.tools.findMany({
       where: {
-        Owner: user.email,
+        Owner: user.email || '',
       },
     });
 

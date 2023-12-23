@@ -125,7 +125,7 @@ export async function GET(req: Request) {
 
     const tasks = await prisma.tools.findMany({
       where: {
-        Owner: user.email,
+        
       },
     });
 
@@ -139,7 +139,7 @@ export async function GET(req: Request) {
 
 export async function PUT(req: Request) {
   try {
-   
+  
     const { isAccepted, isRejected, toolName,toolUrl, id } = await req.json();
 
     const session = await getServerSession(authOptions);
