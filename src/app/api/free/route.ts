@@ -14,15 +14,13 @@ export async function POST(req: Request) {
 
     const user = session?.user || {};
 
-    const getUser = await prisma.subscription.findUnique({
-      where: { email: user.email || '' },
-    });
+ 
 
     if (!session) {
       return NextResponse.json({ error: "Unauthorized", status: 401 });
     }
 
-    const { toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, paidTo } = await req.json();
+    const { Owner, toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, paidTo } = await req.json();
 
     if (!toolName) {
       return NextResponse.json({
@@ -71,6 +69,7 @@ if (user.email) {
       await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
+          Owner,
           toolName,
           slogan,
           description,
@@ -89,6 +88,7 @@ if (user.email) {
     } else {
       await prisma.tools.create({
         data: {
+          Owner,
           toolName,
           toolUrl,
           slogan,

@@ -49,14 +49,14 @@ export const Submit = () => {
  
   const { edgestore } = useEdgeStore();
 
- 
+  const [Owner, setOwner] = useState("");
   const [toolName, setToolName] = useState("");
   const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(localStorage.getItem('website'));
   const [twitter, setTwitter] = useState("");
-  const [Owner, setOwner] = useState("");
+ 
  
   const [imageURL, setimageURL] = useState("");
  
@@ -126,6 +126,11 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
     const { value } = e.target;
 
     switch (name) {
+      case "Owner":
+        setOwner(e.target.value);
+        
+        break;
+
       case "toolName":
         setToolName(e.target.value);
         const urlTool = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
@@ -190,6 +195,7 @@ let currentProgress = 0;
    
  
      const task = {
+      Owner,
        toolName,
        toolUrl,
        slogan,
@@ -276,6 +282,19 @@ let currentProgress = 0;
 
     <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 ">
      
+    <Input
+        type="text"
+        id="Owner"
+        label="Email Owner"
+        isRequired
+        disabled={isLOAD}
+        placeholder="..@..."
+        
+        name="Owner"
+            onChange={handleChange("Owner")}
+           
+      />
+
     <Input
         type="text"
         id="toolName"
