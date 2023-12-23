@@ -169,14 +169,14 @@ let status = '';
       <p className="product-slogan">{product.slogan}</p>
 
       <span style={{
-          backgroundColor: getStatusColor(product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review')),
+          backgroundColor: getStatusColor(new Date(product.paidTo) < new Date() ? 'Expired' : (product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review'))),
           fontWeight: "18px",
           width: 'fit-content',
           color:'black',
           padding: '2px 15px 2px 15px',
           borderRadius: '50px',
         }}>
-          {product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review')}
+          {new Date(product.paidTo) < new Date() ? 'Expired' : (product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review'))}
         </span>
 
     </div>
