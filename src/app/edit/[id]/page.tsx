@@ -10,6 +10,13 @@ export default async function  Edit({ params }: { params: { id: any } }) {
 
   const user = session?.user || {};
 
+  const admin = await prisma.users.findUnique({
+    where: {
+      email: user.email || '',
+  
+    },
+  });
+
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
@@ -17,7 +24,7 @@ export default async function  Edit({ params }: { params: { id: any } }) {
     },
   });
 
-  if (user.email !== tool?.Owner || !tool) {
+  if (admin?.role !== "ADMIN" && user.email !== tool?.Owner || !tool) {
     redirect("/");
   } 
 
