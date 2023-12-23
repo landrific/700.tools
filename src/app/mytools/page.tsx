@@ -29,25 +29,17 @@ export default async function MyTools() {
 
   const allTools = await prisma.tools.findMany();
 
-  let status2 = '';
-
-  allTools.map((tool) => {
-    
-
+  const checkstatus = (tool: any) => {
+    // Your logic to determine the status based on the tool URL
+    // Replace this with your actual logic
     if (tool.isAccepted) {
-      status2 = 'Accepted';
-    } else if (tool.isRejected) {
-      status2 = 'Rejected';
+      return 'Accepted';
+    } else if (tool.Rejected) {
+      return 'Rejected';
     } else {
-      status2 = 'In Review';
+      return 'In Review';
     }
-
-    if (tool.paidTo && new Date(tool.paidTo) < new Date()) {
-      status2 = 'Expired';
-    }
-
-    
-  });
+  };
 
   
 
@@ -177,14 +169,14 @@ let status = '';
       <p className="product-slogan">{product.slogan}</p>
 
       <span style={{
-          backgroundColor: getStatusColor(status2),
+          backgroundColor: getStatusColor(product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review')),
           fontWeight: "18px",
           width: 'fit-content',
           color:'black',
           padding: '2px 15px 2px 15px',
           borderRadius: '50px',
         }}>
-          {status2}
+          {product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review')}
         </span>
 
     </div>
