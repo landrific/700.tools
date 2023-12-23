@@ -185,7 +185,7 @@ let currentProgress = 0;
  
      const task = {
        toolName,
-      
+      toolUrl,
        slogan,
        imageURL,
        description,

@@ -65,13 +65,13 @@ export async function POST(req: Request) {
     
 if (user.email) {
   const tasks = await prisma.tools.findUnique({
-    where: { Owner: user.email},
+    where: { toolUrl: toolUrl},
   });
  
   
     if (tasks) {
       await prisma.tools.update({
-        where: { Owner: user?.email },
+        where: { toolUrl: toolUrl },
         data: {
           toolName,
           slogan,
@@ -88,7 +88,7 @@ if (user.email) {
       });
 
       await prisma.users.update({
-        where: { email: user?.email },
+        where: { email: tasks.Owner || '' },
         data: {
           toolName,
         },
