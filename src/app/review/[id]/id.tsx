@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button, Chip } from '@nextui-org/react';
-import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, Pen, Trash2, XCircle } from 'lucide-react';
+import { ArrowRightCircle, CheckCircle, ChevronLeftCircle, ChevronRightCircle, ClipboardCopy, ExternalLink, FileEdit, Pen, Trash2, XCircle } from 'lucide-react';
 import Error from './404';
 import { useState } from 'react';
 import axios from "axios";
@@ -267,7 +267,7 @@ Twitter:
           className="edit"
            >
          
-          <Pen color="#67b551" /> Edit
+         <FileEdit /> Edit
         </Button>
         </Link>
       
