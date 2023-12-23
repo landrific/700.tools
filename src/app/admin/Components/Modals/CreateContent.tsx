@@ -22,7 +22,7 @@ function CreateContent() {
     switch (name) {
       case "toolName":
         setToolName(e.target.value);
-        const urlTool = e.target.value.replace(/\s+/g, '-'); // Replace spaces with hyphens
+        const urlTool = e.target.value.replace(/\b\s+\b/g, '-'); // Replace spaces with hyphens
     setToolUrl(urlTool);
         break;
         
