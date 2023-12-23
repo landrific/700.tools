@@ -178,6 +178,13 @@ let currentProgress = 0;
     
   }
 }
+const currentDate = new Date();
+
+  // Calculate the date 30 days from now
+  const futureDate = new Date();
+  futureDate.setDate(currentDate.getDate() + 30);
+  
+
   const handleSubmit = async (e: any) => {
     setisLoad(true);
      e.preventDefault();
@@ -193,11 +200,12 @@ let currentProgress = 0;
        Owner,
        twitter,
        plans,
+       paidTo: futureDate,
        
      };
  
      try {
-       const res = await axios.post("/api/tasks", task);
+       const res = await axios.post("/api/invite", task);
  
        if (res.data.error) {
          
