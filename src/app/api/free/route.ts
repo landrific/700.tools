@@ -69,7 +69,7 @@ if (user.email) {
       await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
-          Owner,
+          
           toolName,
           slogan,
           description,
@@ -78,7 +78,7 @@ if (user.email) {
           plans,
           website,
           paidTo: "2024-05-23T03:52:42.000Z",
-          
+          Owner,
         
         },
       });
@@ -88,7 +88,7 @@ if (user.email) {
     } else {
       await prisma.tools.create({
         data: {
-          Owner,
+          
           toolName,
           toolUrl,
           slogan,
@@ -98,6 +98,7 @@ if (user.email) {
           plans,
           website,
           paidTo: "2024-05-23T03:52:42.000Z",
+          Owner,
 
           },
       });

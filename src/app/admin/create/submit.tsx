@@ -195,7 +195,7 @@ let currentProgress = 0;
    
  
      const task = {
-      Owner,
+      
        toolName,
        toolUrl,
        slogan,
@@ -204,6 +204,7 @@ let currentProgress = 0;
        website,
        twitter,
        plans,
+       Owner,
       
        
      };
