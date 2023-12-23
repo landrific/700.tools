@@ -134,7 +134,7 @@ let status = '';
   </div>
     )}
     
-    {allTools.length > 0 && (
+    {admins?.role === "ADMIN" && (
       <div className="relative" style={{ marginTop:'20px', marginBottom:'10px'}}>
       <div className="absolute inset-0 flex items-center">
         <span className="w-full border-t" />
