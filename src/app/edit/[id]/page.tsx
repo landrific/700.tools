@@ -17,11 +17,9 @@ export default async function  Edit({ params }: { params: { id: any } }) {
     },
   });
 
-  if (user.email !== tool?.Owner) {
+  if (user.email !== tool?.Owner || !tool) {
     redirect("/");
-  } else if (!tool) {
-  redirect("/mytools");
-}
+  } 
 
 
 
