@@ -40,8 +40,11 @@ interface Plan {
 }
 
 
+interface Props {
+  reffer: any;
+ }
 
-export const Submit = () => {
+export const Submit = ({ reffer }: Props) => {
 
 
   const [file, setFile] = useState<File>();
@@ -201,6 +204,7 @@ const currentDate = new Date();
        twitter,
        plans,
        paidTo: futureDate,
+       reffer: reffer,
        
      };
  

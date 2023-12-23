@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized", status: 401 });
     }
 
-    const { toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, paidTo } = await req.json();
+    const { toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, paidTo, reffer } = await req.json();
 
     if (!toolName) {
       return NextResponse.json({
@@ -81,6 +81,7 @@ if (user.email) {
           twitter,
           plans,
           website,
+          reffer,
           
           
         
@@ -108,6 +109,7 @@ if (user.email) {
           plans,
           website,
           paidTo,
+          reffer,
 
           },
       });

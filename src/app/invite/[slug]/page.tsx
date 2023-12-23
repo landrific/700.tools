@@ -7,7 +7,8 @@ import { Router } from "express";
 import { redirect } from "next/navigation";
 
 
-export default async function Create () {
+export default async function Invite ({ params }: { params: { slug: any } }) {
+
     const session = await getServerSession(authOptions);
 
   const user = session?.user || {};
@@ -16,7 +17,7 @@ export default async function Create () {
 
     return (
         <>
-        <Submit />
+        <Submit reffer={params.slug} />
        
         </>
     )

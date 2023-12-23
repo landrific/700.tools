@@ -39,6 +39,7 @@ model Tools {
     views       Int?     @default(0)
     Clicks      Int?     @default(0)
     category    String?
+    reffer      String?
     acceptedBy  String?
     isPromoted  Boolean  @default(false)
     isAccepted  Boolean  @default(false)
