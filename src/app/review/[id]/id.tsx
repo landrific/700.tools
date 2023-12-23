@@ -65,8 +65,8 @@ const router = useRouter();
        const task = {
          
          toolUrl,
-         isAccepted: true,
-         isRejected: false,
+         isAccepted: !tool.isAccepted,
+        
          
        };
    
@@ -98,8 +98,8 @@ const router = useRouter();
       const task = {
         
         toolUrl,
-        isAccepted: false,
-        isRejected: true,
+        
+        isRejected: !tool.isRejected,
         
       };
   
