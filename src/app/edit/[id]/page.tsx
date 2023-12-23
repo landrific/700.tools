@@ -21,6 +21,10 @@ if (!tool) {
   redirect("/mytools");
 }
 
+if (user.email !== tool.Owner) {
+  redirect("/");
+}
+
     return (
         <>
 
