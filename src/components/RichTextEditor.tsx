@@ -28,10 +28,10 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         [{ list: 'ordered' }, { list: 'bullet' }],
         ['link', 'image'],
         ['clean'],
-        [{htmlEditButton: {}}],
+        
         
       ],
-      htmlEditButton: {}
+      
     },
   };
 
