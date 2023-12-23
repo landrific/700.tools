@@ -17,13 +17,13 @@ export default async function  Edit({ params }: { params: { id: any } }) {
     },
   });
 
-if (!tool) {
+  if (user.email !== tool?.Owner) {
+    redirect("/");
+  } else if (!tool) {
   redirect("/mytools");
 }
 
-if (user.email !== tool.Owner) {
-  redirect("/");
-}
+
 
     return (
         <>

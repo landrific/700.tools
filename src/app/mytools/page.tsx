@@ -134,23 +134,26 @@ let status = '';
   </div>
     )}
     
-    <hr />
+    {allTools.length > 0 && (
+      <div className="relative" style={{ marginTop:'20px', marginBottom:'10px'}}>
+      <div className="absolute inset-0 flex items-center">
+        <span className="w-full border-t" />
+      </div>
+      <div className="relative flex justify-center text-xs uppercase">
+        <span className="px-2 bg-background text-muted-foreground">
+          ALL TOOLS
+        </span>
+      </div>
+      </div>
+    )}
+
 
     {admins?.role === "ADMIN" && allTools.length > 0 ? (
         allTools
           .filter(tool => tool.toolUrl !== mytools?.toolUrl) // Exclude mytools from allTools
           .map((product) => (
             <>
-            <div className="relative" style={{ marginTop:'20px', marginBottom:'10px'}}>
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="px-2 bg-background text-muted-foreground">
-            ALL TOOLS
-          </span>
-        </div>
-        </div>
+            
 
 <Link key={product.toolUrl} className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + product.toolUrl} >
     
