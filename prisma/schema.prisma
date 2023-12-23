@@ -30,14 +30,14 @@ model Tools {
     Owner       String?  @unique
     toolName    String
     toolUrl     String   @unique
+    views       Int?     @default(0)
+    Clicks      Int?     @default(0)
     slogan      String?
     imageURL    String
     description String   @db.LongText
     twitter     String?
     plans       String?
     website     String   @unique
-    views       Int?     @default(0)
-    Clicks      Int?     @default(0)
     category    String?
     reffer      String?
     acceptedBy  String?
