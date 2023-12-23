@@ -52,6 +52,23 @@ let status = '';
     status = 'Expired';
   }
 
+
+  let status2 = '';
+
+ 
+    if (allTools?.isAccepted) {
+      status2 = 'Accepted';
+    } else if (allTools?.isRejected) {
+      status2 = 'Rejected';
+    } else {
+      status2 = 'In Review';
+    } 
+  
+
+  if (allTools?.paidTo && (allTools?.paidTo) < new Date()) {
+    status2 = 'Expired';
+  }
+
   return (
     <>
     <div className="items-center justify-center w-full" style={{ marginTop: '10px' }}>
@@ -152,14 +169,14 @@ let status = '';
       <p className="product-slogan">{product.slogan}</p>
 
       <span style={{
-          backgroundColor: getStatusColor(status),
+          backgroundColor: getStatusColor(status2),
           fontWeight: "18px",
           width: 'fit-content',
           color:'black',
           padding: '2px 15px 2px 15px',
           borderRadius: '50px',
         }}>
-          {status}
+          {status2}
         </span>
 
     </div>
