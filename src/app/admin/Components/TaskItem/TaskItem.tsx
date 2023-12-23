@@ -90,7 +90,7 @@ status = 'Accepted';
               id,
               toolUrl,
               isAccepted: false,
-              isRejected: true,
+              isRejected: !isRejected,
             };
 
             updateTask(task);
@@ -105,7 +105,7 @@ status = 'Accepted';
             const task = {
               id,
               toolUrl,
-              isAccepted: true,
+              isAccepted: !isAccepted,
               isRejected: false,
               
             };
