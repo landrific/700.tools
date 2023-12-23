@@ -286,7 +286,7 @@ let currentProgress = 0;
         type="text"
         id="Owner"
         label="Email Owner"
-        isRequired
+        
         disabled={isLOAD}
         placeholder="..@..."
         
