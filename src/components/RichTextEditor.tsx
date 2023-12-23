@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css'; // Import the styles
-import { htmlEditButton } from 'quill-html-edit-button';
 
 interface RichTextEditorProps {
   value: string;
@@ -27,7 +26,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
         [{ align: '' }, { align: 'center' }, { align: 'right' }, { align: 'justify' }],
         [{ list: 'ordered' }, { list: 'bullet' }],
         ['link', 'image'],
-        ['clean'],
+        
         
         
       ],
@@ -42,6 +41,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
       value={editorValue}
       onChange={handleChange}
       modules={modules}
+      placeholder="Type your description here..."
       
     />
   );

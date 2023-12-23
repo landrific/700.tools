@@ -4,22 +4,15 @@ import { useGlobalState } from "@/src/app/create/context/globalProvider";
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
-import styled from "styled-components";
-import Link from "next/link";
+
 
 import { PlusCircle, XCircle } from "lucide-react";
 
 import RichTextEditor from '@/src/components/RichTextEditor';
+import {Tabs, Tab, Textarea} from "@nextui-org/react"; 
 
 
 import './styles.css'
-
-
-
-import { add, plus } from "@/src/app/utils/Icons";
-
-import {Checkbox} from "@nextui-org/react";
-import {Switch} from "@nextui-org/react";
 
 
 import {Button, Input} from "@nextui-org/react";
@@ -30,8 +23,7 @@ import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/rea
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { useRouter } from 'next/navigation'
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+
 import {CircularProgress} from "@nextui-org/react";
 
 interface Plan {
@@ -53,7 +45,8 @@ export const Submit = () => {
   const [toolName, setToolName] = useState("");
   const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
-  const [description, setDescription] = useState<string>("");
+  const [description, setDescription] = useState("");
+  const [description2, setDescription2] = useState("");
   const [website, setWebsite] = useState(localStorage.getItem('website'));
   const [twitter, setTwitter] = useState("");
   const [Owner, setOwner] = useState("");
@@ -222,7 +215,6 @@ let currentProgress = 0;
        console.log(error);
      }
    };
-
 
  
 
@@ -492,8 +484,36 @@ let currentProgress = 0;
       </div>
     
 
-Description:
-    <RichTextEditor value={description} onChange={handleEditorChange} />
+
+<div className="flex flex-col w-full">
+  <center>
+      <Tabs 
+        aria-label="Options"         
+        
+        
+      >
+        <Tab key="text" title="Text" >
+
+        <RichTextEditor value={description} onChange={handleEditorChange} />
+        
+        </Tab>
+        <Tab key="html" title="HTML" >
+        <Textarea
+      value={description}
+      onValueChange={handleEditorChange}
+      height={500}
+      
+      width={"100%"}
+      placeholder="Enter your HTML description"
+      
+      
+    />
+        </Tab>
+        
+      </Tabs>
+      </center>
+    </div>  
+    
    
 
 

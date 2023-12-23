@@ -9,6 +9,8 @@ import Link from "next/link";
 
 import { PlusCircle, XCircle } from "lucide-react";
 
+import {Tabs, Tab, Textarea} from "@nextui-org/react"; 
+
 import RichTextEditor from '@/src/components/RichTextEditor';
 
 
@@ -503,10 +505,34 @@ const currentDate = new Date();
     
       </div>
     
+      <div className="flex flex-col w-full">
+  <center>
+      <Tabs 
+        aria-label="Options"         
+        
+        
+      >
+        <Tab key="text" title="Text" >
 
-Description:
-    <RichTextEditor value={description} onChange={handleEditorChange} />
-   
+        <RichTextEditor value={description} onChange={handleEditorChange} />
+        
+        </Tab>
+        <Tab key="html" title="HTML" >
+        <Textarea
+      value={description}
+      onValueChange={handleEditorChange}
+      height={500}
+      
+      width={"100%"}
+      placeholder="Enter your HTML description"
+      
+      
+    />
+        </Tab>
+        
+      </Tabs>
+      </center>
+    </div>  
 
 
 
