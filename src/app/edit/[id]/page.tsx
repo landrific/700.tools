@@ -24,7 +24,7 @@ if (!tool) {
     return (
         <>
 
-        {tool &&
+        {user.email === tool.Owner && tool &&
        <Submit user={user} tool={tool} />
         }
 

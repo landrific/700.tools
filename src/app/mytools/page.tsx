@@ -29,6 +29,28 @@ export default async function MyTools() {
 
   const allTools = await prisma.tools.findMany();
 
+  let status2 = '';
+
+  allTools.map((tool) => {
+    
+
+    if (tool.isAccepted) {
+      status2 = 'Accepted';
+    } else if (tool.isRejected) {
+      status2 = 'Rejected';
+    } else {
+      status2 = 'In Review';
+    }
+
+    if (tool.paidTo && new Date(tool.paidTo) < new Date()) {
+      status2 = 'Expired';
+    }
+
+    
+  });
+
+  
+
   const admins = await prisma.users.findUnique({
     where: {
         email: user.email || '',
@@ -53,21 +75,7 @@ let status = '';
   }
 
 
-  let status2 = '';
-
- 
-    if (allTools?.isAccepted) {
-      status2 = 'Accepted';
-    } else if (allTools?.isRejected) {
-      status2 = 'Rejected';
-    } else {
-      status2 = 'In Review';
-    } 
   
-
-  if (allTools?.paidTo && (allTools?.paidTo) < new Date()) {
-    status2 = 'Expired';
-  }
 
   return (
     <>
