@@ -36,7 +36,7 @@ const isNewProduct = (createdAt: Date): boolean => {
   const currentDate = new Date();
   const differenceInMilliseconds = currentDate.getTime() - createdAt.getTime();
   const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24);
-  return differenceInDays < 3;
+  return differenceInDays < 2;
 };
 
 // Shuffle all posts randomly
