@@ -33,8 +33,12 @@ export default async function  Edit({ params }: { params: { id: any } }) {
     return (
         <>
 
-        {admin?.role === "ADMIN" || user.email === tool.Owner && tool &&
-       <Submit user={user} tool={tool} />
+        {admin?.role === "ADMIN" || user.email === tool.Owner && tool ? (
+          <Submit user={user} tool={tool} />
+        ) : (
+        ''
+        )
+       
         }
 
         </>
