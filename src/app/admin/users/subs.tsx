@@ -105,7 +105,7 @@ export default function Subs({ users }: Props) {
         </TableBody>
         <TableFooter>
           <TableRow>
-            <TableCell colSpan={3}>Total</TableCell>
+            <TableCell colSpan={2}>Total</TableCell>
             <TableCell className="text-right">{users.length}</TableCell>
           </TableRow>
         </TableFooter>
