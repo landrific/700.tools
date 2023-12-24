@@ -1,6 +1,5 @@
 "use client"
 
-import { useGlobalState } from "@/src/app/admin/create/context/globalProvider";
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
@@ -36,7 +35,6 @@ interface Plan {
 
 
 export const Submit = () => {
-  const { theme, allTasks, closeModal } = useGlobalState();
 
   const [file, setFile] = useState<File>();
   const [progress, setProgress] = useState(0);
@@ -152,7 +150,6 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
     }
   };
 
-const router = useRouter()
 
 const currentDate = new Date();
 
@@ -234,8 +231,8 @@ let currentProgress = 0;
  
 
   return (
-    <TaskStyled theme={theme}>
-    <CreateContentStyled theme={theme}>
+    <TaskStyled>
+    <CreateContentStyled>
     <form onSubmit={handleSubmit} >
     <div className="flex flex-col gap-4">
   <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 md:flex-nowrap" style={{ justifyContent: 'center', alignItems: 'center', marginTop: '10px', marginBottom: '10px'}}>
