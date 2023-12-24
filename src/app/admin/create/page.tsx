@@ -13,20 +13,15 @@ export default async function Create () {
   const user = session?.user || {};
 
 
-  const subscription = await prisma.subscription.findUnique({
+  const admin = await prisma.users.findUnique({
     where: {
       email: user.email || '',
-      status: 'active',
-      renewsAt: {
-        // Use 'gt' (greater than) to filter for future dates
-        gt: new Date(),
-      },
-    
+      role: "ADMIN",
     },
   });
 
-  if (!subscription) {
-    redirect("/plans");
+  if (!admin) {
+    redirect("/");
   }
 
   
@@ -34,7 +29,7 @@ export default async function Create () {
     return (
         <>
         
-        {subscription ? <Submit /> : ''}
+        {admin ? <Submit /> : ''}
 
         
        
