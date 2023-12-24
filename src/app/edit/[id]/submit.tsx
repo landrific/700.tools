@@ -183,11 +183,11 @@ let currentProgress = 0;
   const handleSubmit = async (e: any) => {
     setisLoad(true);
      e.preventDefault();
-   
+   alert(website+ Owner+twitter+ plans);
  
      const task = {
        toolName,
-      toolUrl,
+       toolUrl,
        slogan,
        imageURL,
        description,
@@ -239,15 +239,14 @@ let currentProgress = 0;
       
     
       <div className="flex flex-col items-center gap-2">
+        {toolUrl}
       Logo: 
      
       <div className="container">
-    
       <SingleImageDropzone
         width={200}
         height={200}
-        
-        value={file ? file : imageURL}
+        value={file}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
@@ -257,6 +256,7 @@ let currentProgress = 0;
           handleUpload(file);
         }}
       />
+      
       {file && progress < 100 && (
         <div className="overlay">
           

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized", status: 401 });
     }
 
-    const { toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, } = await req.json();
+    const { toolName, toolUrl, slogan, imageURL, description, twitter, website, plans, } = await req.json();
 
     if (!toolName) {
       return NextResponse.json({
@@ -77,7 +77,7 @@ if (user.email) {
           slogan,
           description,
           imageURL,
-          Owner: user.email,
+        
           twitter,
           plans,
           website,
@@ -87,12 +87,6 @@ if (user.email) {
         },
       });
 
-      await prisma.users.update({
-        where: { email: tasks.Owner || '' },
-        data: {
-          toolName,
-        },
-      });
       
       
     } else {
@@ -109,7 +103,7 @@ if (user.email) {
           website,
           paidTo: getUser?.renewsAt || '',
 
-           },
+          },
       });
 
       await prisma.users.create({
