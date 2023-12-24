@@ -511,7 +511,7 @@ let currentProgress = 0;
       </div>
     
       <div className="flex flex-col w-full">
-  <center>
+  
       <Tabs 
         aria-label="Options"         
         
@@ -536,7 +536,7 @@ let currentProgress = 0;
         </Tab>
         
       </Tabs>
-      </center>
+      
     </div>  
 
 
