@@ -5,8 +5,6 @@ import axios from "axios";
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import styled from "styled-components";
-import Link from "next/link";
-
 
 import { PlusCircle, XCircle } from "lucide-react";
 
@@ -19,12 +17,6 @@ import './styles.css'
 
 import { format, addMonths } from 'date-fns';
 
-import { add, plus } from "@/src/app/utils/Icons";
-
-import {Checkbox} from "@nextui-org/react";
-import {Switch} from "@nextui-org/react";
-
-
 import {Button, Input} from "@nextui-org/react";
 import { SingleImageDropzone } from "@/src/components/single-image-dropzone";
 import { useEdgeStore } from "@/src/lib/edgestore";
@@ -33,8 +25,7 @@ import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/rea
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { useRouter } from 'next/navigation'
-import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+
 import {CircularProgress} from "@nextui-org/react";
 
 interface Plan {
