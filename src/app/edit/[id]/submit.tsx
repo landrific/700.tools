@@ -246,7 +246,8 @@ let currentProgress = 0;
       <SingleImageDropzone
         width={200}
         height={200}
-        value={file}
+        
+        value={file ? file : imageURL}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
