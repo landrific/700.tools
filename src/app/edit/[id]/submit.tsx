@@ -238,7 +238,7 @@ let currentProgress = 0;
       
     
       <div className="flex flex-col items-center gap-2">
-        {toolUrl}
+       
       Logo: 
      
       <div className="container">
