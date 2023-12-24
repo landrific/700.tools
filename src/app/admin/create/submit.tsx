@@ -195,7 +195,7 @@ let currentProgress = 0;
        website,
        twitter,
        plans,
-       Owner,
+       Owner: Owner || null,
       
        
      };
