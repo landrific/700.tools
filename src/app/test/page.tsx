@@ -7,8 +7,10 @@ export default async function Data() {
     return (
         <>
 
-        {images.map((item) => (
-            <p key={item.id}> {item.imageURL} </p>
+        {images.map((item) => ( <>
+            <p key={item.id}> {item.imageURL.replace("https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public", "")} </p> <br />
+        
+        </>
         ))}
         
         </>
