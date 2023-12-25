@@ -32,9 +32,11 @@ interface Plan {
   price: string | null;
 }
 
+interface Props {
+  admins: any;
+ }
 
-
-export const Submit = () => {
+export const Submit = ({ admins }: Props) => {
 
   const [file, setFile] = useState<File>();
   const [progress, setProgress] = useState(0);
@@ -266,7 +268,9 @@ let currentProgress = 0;
         </div>
       )}
     </div>
-    
+    {admins.email === "digi.vcc@gmail.com" && (
+      <p>{imageURL}</p>
+    )}
      
     </div>
     </div>

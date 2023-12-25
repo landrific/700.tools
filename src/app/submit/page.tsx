@@ -29,7 +29,7 @@ export default async function Create () {
     return (
         <>
         
-        {admin ? <Submit /> : ''}
+        {admin ? <Submit admins={user} /> : ''}
 
         
        
