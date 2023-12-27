@@ -43,6 +43,7 @@
     "@tiptap/pm": "^2.1.12",
     "@tiptap/react": "^2.1.12",
     "@tiptap/starter-kit": "^2.1.12",
+    "@tremor/react": "^3.12.1",
     "@types/express": "^4.17.21",
     "@types/node": "20.2.4",
     "@types/quill": "^2.0.14",
