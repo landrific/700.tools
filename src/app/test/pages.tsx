@@ -16,7 +16,7 @@ export default async function Test() {
       {tool && (
         <div>
           <p>Username: {tool.Owner}</p>
-          <p>Email: {tool.email}</p>
+          
           <p>Plans:</p>
           <ul>
             {/* Parse the JSON string into an array of objects */}
