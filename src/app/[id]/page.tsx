@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 import ToolID from "./tool";
 import Error from "./404";
+import RootLayout from "../layout";
 
 const metadata = {
   title: '700.tools - List and Grow Your Tools',
@@ -44,13 +45,14 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
+    <RootLayout title={tool?.toolName} image={tool?.imageURL}>
 {tool ? (
  <ToolID user={user} tool={tool} />
 ) : (
   <Error />
 )
 }
-    
+</RootLayout>
     </>
    
   )
