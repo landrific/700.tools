@@ -1,4 +1,6 @@
 "use client"
+import { useGlobalState } from "@/src/app/admin/context/globalProvider";
+
 
 import { Card, AreaChart, Title, Text, Flex, Grid, Col, Metric } from '@tremor/react';
 import { Tabs, Tab } from "@nextui-org/react";
@@ -15,8 +17,14 @@ interface Props {
 }
 
 export default function Example({ tool }: Props) {
+
+  const { analytics } = useGlobalState();
+  const { getAnalytics} = useGlobalState();
+
   const [selected, setSelected] = useState('day1');
   const [filteredData, setFilteredData] = useState<DataItem[]>([]);
+
+
 
  const handleSelectionChange = (key: any) => {
     setSelected(key);

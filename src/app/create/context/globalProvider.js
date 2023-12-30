@@ -20,6 +20,7 @@ const router = useRouter();
   const [collapsed, setCollapsed] = useState(true);
 
   const [tasks, setTasks] = useState([]);
+  const [analytics, setAnalytics] = useState([]);
 
   const theme = themes[selectedTheme];
 
@@ -57,6 +58,27 @@ const router = useRouter();
     router.refresh();
   };
 
+  const getAnalytics = async () => {
+    
+    try {
+      const res = await axios.get("/api/analytics");
+
+      const sorted = res.data.sort((a, b) => {
+        return (
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      });
+
+      setAnalytics(sorted);
+
+      
+      
+    } catch (error) {
+      console.log(error);
+    }
+    
+  };
+
   
   const updateTask = async (task) => {
     try {
@@ -80,6 +102,7 @@ const router = useRouter();
       value={{
         theme,
         tasks,
+        analytics,
         
         isLoading,
         completedTasks,
@@ -90,6 +113,7 @@ const router = useRouter();
         openModal,
         closeModal,
         allTasks,
+        getAnalytics,
         collapsed,
         collapseMenu,
       }}
