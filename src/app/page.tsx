@@ -24,7 +24,11 @@ import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDis
 import Newslett from "./subscribe";
 import { PlusCircle } from "lucide-react";
 
-
+const metadata = {
+  title: '700.tools - List and Grow Your Tools',
+  description: "700.tools is a dynamic platform that empowers tool owners to effortlessly list their services, expand their reach, and maximize growth potential. Join our community of tool enthusiasts and enthusiasts alike, and experience the ultimate hub for tool sharing and discovery. Whether you're a professional offering your services or a user in need, 700.tools is your go-to destination for connecting and thriving in the world of tools.",
+  image: 'https://cdn.700.tools/feature.jpg',
+};
 
 const BlogsPage1 = async () => {
  
@@ -44,7 +48,21 @@ const BlogsPage1 = async () => {
 
 
   return (
-
+<html lang="en">
+      <head>
+      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
+    <title>{metadata.title}</title>
+  <meta name="description" content={metadata.description} />
+  <meta property="og:title" content={metadata.title} />
+  <meta property="og:description" content={metadata.description} />
+  <meta property="og:image" content={metadata.image} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={metadata.title} />
+  <meta name="twitter:description" content={metadata.description} />
+  <meta name="twitter:image" content={metadata.image} />
+  </head>
+  <body>
    <div className="w-full">
 
 <div className="card-container">
@@ -111,6 +129,8 @@ const BlogsPage1 = async () => {
     <BlogsPage posts={tools} />
 
     </div>
+    </body>
+    </html>
    
     
   );
