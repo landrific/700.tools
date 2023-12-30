@@ -12,6 +12,7 @@ import Image from "next/image";
 import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
 import { useState } from "react";
 import { Card, Metric, Text } from "@tremor/react";
+import Head from "next/head";
 
 
 interface Props {
@@ -27,8 +28,12 @@ interface Props {
 
 
 
+
 export default function ToolID({ tool, user }: Props) {
 
+  
+
+  
   const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
 
 
@@ -55,7 +60,9 @@ const toolUrl = tool?.toolUrl;
 
   return (
     <>
-    
+    <Head>
+        <title>{tool?.toolName || 'Default Title'}</title>
+      </Head>
 
     {(tool && tool?.isAccepted) || (tool && tool?.Owner === user.email) ? (
 <div className='w-full'>
