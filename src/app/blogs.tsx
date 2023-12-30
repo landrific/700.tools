@@ -157,7 +157,7 @@ const filteredPosts = limitedPosts.filter((post) =>
                    </div>
  
              <div className="products">
-             <Image
+             <img
                src={product.imageURL}
                alt={product.toolName}
                height={80}
