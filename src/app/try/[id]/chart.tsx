@@ -131,7 +131,7 @@ export default function Chart({ tool }: Props) {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-end',
-          marginLeft: '16px',
+          marginBottom: '10px',
         }}
       >
         <Tabs
