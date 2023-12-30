@@ -60,9 +60,6 @@ const toolUrl = tool?.toolUrl;
 
   return (
     <>
-    <Head>
-        <title>{tool?.toolName || 'Default Title'}</title>
-      </Head>
 
     {(tool && tool?.isAccepted) || (tool && tool?.Owner === user.email) ? (
 <div className='w-full'>
