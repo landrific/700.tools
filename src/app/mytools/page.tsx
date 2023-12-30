@@ -66,7 +66,13 @@ let status = '';
     status = 'Expired';
   }
 
-
+  const limitToolName = (toolName: string): string => {
+    const words = toolName.split(' ');
+    if (words.length > 3) {
+      return words.slice(0, 3).join(' ') + '...';
+    }
+    return toolName;
+  };
   
 
   return (
@@ -167,7 +173,7 @@ let status = '';
     />
     <div className="card-content">
     
-    <h2 className="product-title">{product.toolName}</h2>
+    <h2 className="product-title">{limitToolName(product.toolName)}</h2>
   
       <p className="product-slogan">{product.slogan}</p>
 
