@@ -89,7 +89,7 @@ let status = '';
         <Link className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + mytools.toolUrl} >
      
  
-             <div className="products">
+             
              <Image
                src={mytools.imageURL}
                alt={mytools.toolName}
@@ -116,8 +116,6 @@ let status = '';
              </div>
 
             
-           </div>
-
 
  </Link>
 
