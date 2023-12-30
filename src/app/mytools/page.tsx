@@ -164,7 +164,7 @@ let status = '';
 <Link key={product.toolUrl} className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/review/" + product.toolUrl} >
     
 
-    <div className="products">
+    
     <Image
       src={product.imageURL}
       alt={product.toolName}
@@ -190,8 +190,6 @@ let status = '';
 
     </div>
 
-    
-  </div>
 
 
 </Link>
