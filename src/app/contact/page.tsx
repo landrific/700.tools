@@ -13,21 +13,7 @@ const metadata = {
 export default function Contact() {
 
     return (
-      <html lang="en">
-      <head>
-      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
-    <title>{"Contact - " + metadata.title}</title>
-  <meta name="description" content={metadata.description} />
-  <meta property="og:title" content={metadata.title} />
-  <meta property="og:description" content={metadata.description} />
-  <meta property="og:image" content={metadata.image} />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={metadata.title} />
-  <meta name="twitter:description" content={metadata.description} />
-  <meta name="twitter:image" content={metadata.image} />
-  </head>
-  <body>
+      
         <div className="w-full" style={{ display: 'flex', paddingTop: '20px', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
 
 <Alert style={{paddingTop:'20px', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
@@ -57,8 +43,5 @@ export default function Contact() {
       </AlertDescription>
 </Alert>
         </div>
-
-        </body>
-    </html>
     )
 }

@@ -38,21 +38,7 @@ export default async function  Edit({ params }: { params: { id: any } }) {
 
     return (
         <>
-     <html lang="en">
-      <head>
-      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
-    <title>{"Edit - " + metadata.title}</title>
-  <meta name="description" content={metadata.description} />
-  <meta property="og:title" content={metadata.title} />
-  <meta property="og:description" content={metadata.description} />
-  <meta property="og:image" content={metadata.image} />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={metadata.title} />
-  <meta name="twitter:description" content={metadata.description} />
-  <meta name="twitter:image" content={metadata.image} />
-  </head>
-  <body>
+
         {admin?.role === "ADMIN" || user.email === tool.Owner && tool ? (
           <Submit user={user} tool={tool} />
         ) : (
@@ -61,8 +47,6 @@ export default async function  Edit({ params }: { params: { id: any } }) {
        
         }
 
-</body>
-    </html>
         </>
     )
 }

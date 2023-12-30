@@ -4,6 +4,11 @@ import { authOptions } from "@/src/lib/auth";
 import ToolID from "./tool";
 import Error from "./404";
 
+const metadata = {
+  title: '700.tools - List and Grow Your Tools',
+  description: "700.tools is a dynamic platform that empowers tool owners to effortlessly list their services, expand their reach, and maximize growth potential. Join our community of tool enthusiasts and enthusiasts alike, and experience the ultimate hub for tool sharing and discovery. Whether you're a professional offering your services or a user in need, 700.tools is your go-to destination for connecting and thriving in the world of tools.",
+  image: 'https://cdn.700.tools/feature.jpg',
+};
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
@@ -39,31 +44,12 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
-    <html lang="en">
-      <head>
-      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
-
-<title>{tool?.toolName + " - 700.tools"}</title>
-
-  <meta name="description" content={tool?.description} />
-  <meta property="og:title" content={tool?.toolName + " - 700.tools"} />
-  <meta property="og:description" content={tool?.description} />
-  <meta property="og:image" content={tool?.imageURL} />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={tool?.toolName + " - 700.tools"} />
-  <meta name="twitter:description" content={tool?.description} />
-  <meta name="twitter:image" content={tool?.imageURL} />
-  </head>
-  <body>
 {tool ? (
  <ToolID user={user} tool={tool} />
 ) : (
   <Error />
 )
 }
-</body>
-</html>
     
     </>
    
