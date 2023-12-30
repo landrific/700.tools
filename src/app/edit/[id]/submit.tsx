@@ -114,7 +114,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
     }
   };
   
-  router.refresh();
+ 
   
   const handleEditorChange = (value:any) => {
     setDescription(value);
@@ -206,7 +206,7 @@ let currentProgress = 0;
        if (!res.data.error) {
         toast.success("Task created successfully.");
         
-        router.refresh();
+        
          setisLoad(false);
          router.push('/mytools');
         
