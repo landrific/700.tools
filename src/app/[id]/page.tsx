@@ -39,12 +39,31 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
+    <html lang="en">
+      <head>
+      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
+
+<title>{tool?.toolName + " - 700.tools"}</title>
+
+  <meta name="description" content={tool?.description} />
+  <meta property="og:title" content={tool?.toolName + " - 700.tools"} />
+  <meta property="og:description" content={tool?.description} />
+  <meta property="og:image" content={tool?.imageURL} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={tool?.toolName + " - 700.tools"} />
+  <meta name="twitter:description" content={tool?.description} />
+  <meta name="twitter:image" content={tool?.imageURL} />
+  </head>
+  <body>
 {tool ? (
  <ToolID user={user} tool={tool} />
 ) : (
   <Error />
 )
 }
+</body>
+</html>
     
     </>
    
