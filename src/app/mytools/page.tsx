@@ -86,38 +86,40 @@ let status = '';
       <>
       <p>Click on tool to Edit</p> <br />
 
-        <Link className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + mytools.toolUrl} >
-     
- 
-             
-             <Image
-               src={mytools.imageURL}
-               alt={mytools.toolName}
-               height={80}
-               width={80}
-             />
-             <div className="card-content">
-             
-               <h2 className="product-title">{mytools.toolName}</h2>
-               
-               <p className="product-slogan">{mytools.slogan}</p>
+      <Link key={mytools.toolUrl} className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + mytools.toolUrl} >
+    
 
-               <span style={{
-                  backgroundColor: getStatusColor(status),
-                  fontWeight: "18px",
-                  width: 'fit-content',
-                  color:'black',
-                  padding: '2px 15px 2px 15px',
-                  borderRadius: '50px',
-                }}>
-                  {status}
-                </span>
- 
-            </div>
+    <div className="products">
+    <Image
+      src={mytools.imageURL}
+      alt={mytools.toolName}
+      height={80}
+      width={80}
+    />
+    <div className="card-content">
+    
+    <h2 className="product-title">{limitToolName(mytools.toolName)}</h2>
+  
+      <p className="product-slogan">{mytools.slogan}</p>
 
-            
+      <span style={{
+          backgroundColor: getStatusColor(new Date(mytools.paidTo) < new Date() ? 'Expired' : (mytools.isAccepted ? 'Accepted' : (mytools.isRejected ? 'Rejected' : 'In Review'))),
+          fontWeight: "18px",
+          width: 'fit-content',
+          color:'black',
+          padding: '2px 15px 2px 15px',
+          borderRadius: '50px',
+        }}>
+          {new Date(mytools.paidTo) < new Date() ? 'Expired' : (mytools.isAccepted ? 'Accepted' : (mytools.isRejected ? 'Rejected' : 'In Review'))}
+        </span>
 
- </Link>
+    </div>
+
+    
+  </div>
+
+
+</Link>
 
  </>
     ) : (
