@@ -16,14 +16,6 @@ import Image from "next/image";
 
 import './styles.css'
 
-
-
-import { add, plus } from "@/src/app/utils/Icons";
-
-import {Checkbox} from "@nextui-org/react";
-import {Switch} from "@nextui-org/react";
-
-
 import {Button, Input} from "@nextui-org/react";
 import { SingleImageDropzone } from "@/src/components/single-image-dropzone";
 import { useEdgeStore } from "@/src/lib/edgestore";
@@ -47,8 +39,10 @@ interface Props {
  }
 
 
-export const Submit = ({ tool, user }: Props) => {
 
+export const Submit = ({ tool, user }: Props) => {
+  const router = useRouter();
+  
 
   const [file, setFile] = useState<File>();
   const [progress, setProgress] = useState(0);
@@ -71,10 +65,12 @@ export const Submit = ({ tool, user }: Props) => {
 
  
   const [plans, setPlans] = useState("");
+
+  
   const maxPlans = 4;
-  const minPlans = 1;
+
  
-  const [allplans, setAllPlans] = useState<Plan[]>([{ name: '', price: '' }]);
+  const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
 
   const handleRemovePlan = (index: number): void => {
     setAllPlans((prevPlans) => {
@@ -118,6 +114,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
     }
   };
   
+  router.refresh();
   
   const handleEditorChange = (value:any) => {
     setDescription(value);
@@ -154,7 +151,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
     }
   };
 
-const router = useRouter()
+
 
 const handleUpload = async (file: any) => {
   
@@ -209,6 +206,7 @@ let currentProgress = 0;
        if (!res.data.error) {
         toast.success("Task created successfully.");
         
+        router.refresh();
          setisLoad(false);
          router.push('/mytools');
         
@@ -449,23 +447,24 @@ let currentProgress = 0;
   }
   placeholder="700tools"
 />
-         
+        
     </div>
   </div>
 
- 
+
     
   <div>
         
       <Button radius="full" size="sm" onClick={handleAddPlan}><PlusCircle /> Add Plan</Button>
+        
       {allplans.map((plan, index) => (
         <div key={index} className="flex flex-wrap gap-2 mb-6 md:mb-0 md:flex-nowrap">
-         <Input
+        <Input
       type="text"
       label="Plan Name"
       placeholder="Premium"
 
-      
+      value={plan.name || ''}
       disabled={isLOAD}
             onChange={(e) => handlePlanChange(index, 'name', e.target.value)}
             
@@ -476,8 +475,8 @@ let currentProgress = 0;
       type="number"
       label="Plan Price"
       placeholder="0.00"
-      
-               endContent={
+      value={plan.price || ''}
+              endContent={
             <div className="flex items-center pointer-events-none">
               <span className="text-default-400 text-small">$</span>
             </div>

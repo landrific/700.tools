@@ -10,6 +10,8 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
  
 import Image from 'next/image';
+import { Card, Metric, Text } from "@tremor/react";
+import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
 
 import {
   AlertDialog,
@@ -31,9 +33,17 @@ interface Props {
    admins: any;
  }
 
+ interface Plan {
+  name: string | null;
+  price: string | null;
+}
+
 function ReviewID({ tool, user, founder, admins }: Props) {
 const router = useRouter();
  
+const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
+
+
 
  const [copied, setCopied] = useState(false);
 
@@ -184,9 +194,10 @@ const router = useRouter();
    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
      {/* Circular Image */}
-     <Image
+     <img
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
+       width={90} height={90}
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}
      />
 
@@ -320,7 +331,33 @@ Visit {tool?.toolName} <ExternalLink size={18} />
    <hr />
  </div>
 
+ {allplans.some(plan => plan.name) ? (
+  <>
+  <div className="flex items-center justify-center" >
+  <ScrollArea className="border rounded-md w-96 whitespace-nowrap">
+    <div className="flex p-4 space-x-4 w-max">
+      {allplans.map((plan, index) => (
+        plan.name ? (
+          <figure key={plan.name} className="border rounded-md w-50 whitespace-nowrap shrink-0">
+            <div className="overflow-hidden rounded-md">
+              <Card className="max-w-xs mx-auto" decoration="top" style={{ borderRadius: '20' }} decorationColor="indigo">
+                <Text style={{ textTransform: 'uppercase' }}>{plan.name}</Text>
+                <Metric>$ {plan.name && plan.price ? plan.price : "0"}</Metric>
+              </Card>
+            </div>
+          </figure>
 
+        ) : null
+      ))}
+    </div>
+    <ScrollBar orientation="horizontal" />
+  </ScrollArea>
+  </div>
+  <div style={{ width: '100%', margin: '16px 0' }}>
+  <hr />
+</div>
+</>
+) : null}
  
           {/* desc with "Previous" and "Next" links */}
           <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>

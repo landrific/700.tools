@@ -177,6 +177,16 @@ export async function PUT(req: Request) {
       },
     });
 
+    await prisma.analytics.create({
+      data: {
+        
+        Owner: tool?.Owner,
+        toolUrl: toolUrl,
+        Clicks: 1,
+        
+      },
+    });
+
     return NextResponse.json(task);
   } catch (error) {
     console.log("ERROR UPDATING TASK: ", error);
