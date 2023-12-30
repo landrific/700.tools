@@ -139,13 +139,13 @@ export async function GET(req: Request) {
 
     const user = session?.user || {};
 
-    const tasks = await prisma.tools.findMany({
+    const analytics = await prisma.analytics.findMany({
       where: {
         Owner: user.email || '',
       },
     });
 
-    return NextResponse.json(tasks);
+    return NextResponse.json(analytics);
   } catch (error) {
     console.log("ERROR GETTING TASKS: ", error);
     return NextResponse.json({ error: "Error updating task", status: 500 });

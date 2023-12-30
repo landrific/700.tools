@@ -16,10 +16,9 @@ interface Props {
   tool: any[];
 }
 
-export default function Example({ tool }: Props) {
+export default function Chart({ tool }: Props) {
 
-  const { analytics } = useGlobalState();
-  const { getAnalytics} = useGlobalState();
+ 
 
   const [selected, setSelected] = useState('day1');
   const [filteredData, setFilteredData] = useState<DataItem[]>([]);
