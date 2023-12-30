@@ -93,6 +93,43 @@ if (order_name.startsWith('subscription_')) {
 
 } 
 
+const currentDate = new Date();
+const futureDate = new Date();
+  futureDate.setFullYear(currentDate.getFullYear() + 100);
+
+if (order_name.startsWith('order_')) {
+
+  const test = await prisma.subscription.upsert({
+    where: {
+      email: attributes['user_email'],
+    },
+    update: {        
+      orderId: attributes['order_number'],
+      name: attributes['user_name'],
+      email: attributes['user_email'],
+      status: attributes['status'],
+      
+      plan: attributes['first_order_item']['product_name'],
+      price: attributes['total'],
+    },
+
+    create: {
+      orderId: attributes['order_number'],
+        name: attributes['user_name'],
+        email: attributes['user_email'],
+        status: attributes['status'],
+        renewsAt: futureDate,
+        plan: attributes['first_order_item']['product_name'],
+        price: attributes['total'],
+
+    },
+
+  
+  });
+
+  
+} 
+
   // Process the event
   // This could be done out of the main thread
 

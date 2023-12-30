@@ -51,7 +51,7 @@ model Tools {
 
 model Subscription {
     id        Int      @id @default(autoincrement())
-    orderId   Int      @unique
+    orderId   Int?
     name      String?
     email     String   @unique
     status    String

@@ -16,7 +16,9 @@ export default async function Create () {
   const subscription = await prisma.subscription.findUnique({
     where: {
       email: user.email || '',
-      status: 'active',
+      status: {
+        in: ['active', 'paid'],
+      },
       renewsAt: {
         // Use 'gt' (greater than) to filter for future dates
         gt: new Date(),
