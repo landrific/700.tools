@@ -27,7 +27,14 @@ export default async function checkSubscription({ params }: { params: { id: any 
   
 
   if (tool && tool.isAccepted) {
-    
+    await prisma.tools.update({
+      where: {toolUrl: params.id},
+
+      data: {
+        
+        views: (tool.views ?? 0) + 1,
+      }
+    }),
     await prisma.analytics.create({
       data: {
         Owner: tool?.Owner,
