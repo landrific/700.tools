@@ -41,14 +41,14 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
-    <RootLayout title={tool?.toolName} image={tool?.imageURL}>
+    
 {tool ? (
  <ToolID user={user} tool={tool} />
 ) : (
   <Error />
 )
 }
-</RootLayout>
+
     </>
    
   )
