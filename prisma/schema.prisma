@@ -36,7 +36,7 @@ model Tools {
     imageURL    String
     description String   @db.LongText
     twitter     String?
-    plans       String?
+    plans       String?  @db.LongText
     website     String   @unique
     category    String?
     reffer      String?
@@ -58,6 +58,16 @@ model Subscription {
     renewsAt  DateTime
     plan      String?
     price     Int?     @default(0)
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt
+}
+
+model Analytics {
+    id        Int      @id @default(autoincrement())
+    Owner     String?
+    toolUrl   String
+    views     Int?     @default(0)
+    Clicks    Int?     @default(0)
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt
 }

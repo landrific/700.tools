@@ -1,20 +1,36 @@
 "use client";
+
 import { useGlobalState } from "@/src/app/create/context/globalProvider";
 
 
+
 import Link from 'next/link';
-import { Button, Chip } from '@nextui-org/react';
+import { Badge, Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 import Image from "next/image";
+import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
+import { useState } from "react";
+import { Card, Metric, Text } from "@tremor/react";
 
 
 interface Props {
- user: any;
-  tool: any;
+  user: any;
+   tool: any;
+ }
+
+ 
+ interface Plan {
+  name: string | null;
+  price: string | null;
 }
 
+
+
 export default function ToolID({ tool, user }: Props) {
+
+  const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
+
 
   const { updateTask } = useGlobalState();
   
@@ -51,9 +67,10 @@ const toolUrl = tool?.toolUrl;
 <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
     
-<Image
+<img
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
+       width={90} height={90}
        style={{ width: '90px', height: '90px', borderRadius: '10%' }}
      />
 
@@ -128,8 +145,50 @@ Visit {tool?.toolName} <ExternalLink size={18} />
    <hr />
  </div>
 
-
  
+ 
+  
+
+      
+       
+ {allplans.some(plan => plan.name) ? (
+  <>
+  <div className="flex items-center justify-center" >
+  <ScrollArea className="border rounded-md w-96 whitespace-nowrap">
+    <div className="flex p-4 space-x-4 w-max">
+      {allplans.map((plan, index) => (
+        plan.name ? (
+          <figure key={plan.name} className="border rounded-md w-50 whitespace-nowrap shrink-0">
+            <div className="overflow-hidden rounded-md">
+              <Card className="max-w-xs mx-auto" decoration="top" style={{ borderRadius: '20' }} decorationColor="indigo">
+                <Text style={{ textTransform: 'uppercase' }}>{plan.name}</Text>
+                <Metric>$ {plan.name && plan.price ? plan.price : "0"}</Metric>
+              </Card>
+            </div>
+          </figure>
+
+        ) : null
+      ))}
+    </div>
+    <ScrollBar orientation="horizontal" />
+  </ScrollArea>
+  </div>
+  <div style={{ width: '100%', margin: '16px 0' }}>
+  <hr />
+</div>
+</>
+) : null}
+
+      
+        
+      
+    
+
+
+
+      
+
+
           {/* desc with "Previous" and "Next" links */}
           <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
             {/* <Link href={"/" + url}><ChevronLeftCircle /></Link> */}

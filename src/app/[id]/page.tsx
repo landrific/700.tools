@@ -2,6 +2,7 @@ import prisma from "@/src/lib/prisma";
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
 import ToolID from "./tool";
+import Error from "./404";
 
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
@@ -22,20 +23,28 @@ export default async function checkSubscription({ params }: { params: { id: any 
     },
   });
   
+
   if (tool && tool.isAccepted) {
     
-    await prisma.tools.update({
-      where: { toolUrl: params.id },
+    await prisma.analytics.create({
       data: {
-        views: (tool?.views ?? 0) + 1,
-      },
-    });
-  }
+        Owner: tool?.Owner,
+        toolUrl: params.id,
+        views: 1,
+      }
+    })
+  } 
+
+
 
   return (
     <>
-
-<ToolID user={user} tool={tool} />
+{tool ? (
+ <ToolID user={user} tool={tool} />
+) : (
+  <Error />
+)
+}
     
     </>
    
