@@ -129,7 +129,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         break;
         case "website":
       // Remove "http://" and "https://" from the input value
-      const webst = value.replace(/https?:\/\//g, '').replace(/\/$/, '');
+      const webst = value.replace(/https?:\/\//g, '');
 
       setWebsite(webst);
       break;
@@ -137,11 +137,21 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         setDescription(e.target.value);
         break;
         case "twitter":
-      // Remove "@" character from the input value
-      const twtr = value.replace(/^(https?:\/\/)?(www\.)?(twitter\.com| x\.com)\/?|@/g, '');
-
-      setTwitter(twtr);
-      break;
+      
+        // Remove "http://" or "https://"
+  const step1 = value.replace(/^(https?:\/\/)/, '');
+  
+  // Remove "www."
+  const step2 = step1.replace(/www\./, '');
+  
+  // Remove domain patterns like "twitter.com/" or "x.com/"
+  const step3 = step2.replace(/(twitter\.com|x\.com)\//g, '');
+  
+  // Remove "@" symbol
+  const twtr = step3.replace(/@/g, '');
+        
+        setTwitter(twtr);
+        break;
         
       default:
         break;
