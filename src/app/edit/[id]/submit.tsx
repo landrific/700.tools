@@ -36,14 +36,20 @@ interface Plan {
 interface Props {
   user: any;
    tool: any;
+   admin: any;
  }
 
 
 
-export const Submit = ({ tool, user }: Props) => {
+export const Submit = ({ tool, user, admin }: Props) => {
   const router = useRouter();
   
+  const [disableURL, setDisableURL] = useState(true);
 
+  if (admin.role === "ADMIN") {
+    setDisableURL(false);
+  }
+  
   const [file, setFile] = useState<File>();
   const [progress, setProgress] = useState(0);
  
@@ -361,7 +367,7 @@ let currentProgress = 0;
       value={website}
       placeholder="700.tools"
       isRequired
-      disabled
+      disabled={disableURL}
       name="website"
             onChange={handleChange("website")}
 
