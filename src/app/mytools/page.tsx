@@ -170,6 +170,7 @@ let status = '';
       alt={product.toolName}
       height={80}
       width={80}
+      placeholder='blur'
     />
     <div className="card-content">
     
