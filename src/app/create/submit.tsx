@@ -129,7 +129,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         break;
         case "website":
       // Remove "http://" and "https://" from the input value
-      const webst = value.replace(/https?:\/\//g, '').replace(/\/$/, '');;
+      const webst = value.replace(/https?:\/\//g, '').replace(/\/$/, '');
       setWebsite(webst);
       break;
       case "description":
