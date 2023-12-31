@@ -37,7 +37,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ value, onChange }) => {
   return (
     <ReactQuill
       theme="snow"
-      style={{backgroundColor:'white', color:'black'}}
+      style={{backgroundColor:'black'}}
       value={editorValue}
       onChange={handleChange}
       modules={modules}
