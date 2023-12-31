@@ -187,7 +187,7 @@ let currentProgress = 0;
   const handleSubmit = async (e: any) => {
     setisLoad(true);
      e.preventDefault();
-   alert(twitter);
+
  
      const task = {
        toolName,

@@ -294,7 +294,7 @@ const currentDate = new Date();
    
 
     <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 ">
-     {toolName}
+   
     <Input
         type="text"
         id="toolName"
