@@ -33,7 +33,7 @@ export default function DatePage() {
     localStorage.setItem("website", url);
     
     
-    router.push("/create");
+    router.push("/invite/new-year");
     
   };
 
