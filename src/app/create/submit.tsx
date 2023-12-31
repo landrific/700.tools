@@ -183,7 +183,7 @@ let currentProgress = 0;
     setimageURL(res.url);
     
   }
-}
+} 
   const handleSubmit = async (e: any) => {
     setisLoad(true);
      e.preventDefault();
