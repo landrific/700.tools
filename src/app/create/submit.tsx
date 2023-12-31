@@ -138,7 +138,8 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         break;
         case "twitter":
       // Remove "@" character from the input value
-      const twtr = value.replace('@', '');
+      const twtr = value.replace(/^(https?:\/\/)?(www\.)?(twitter\.com| x\.com)\/?|@/g, '');
+
       setTwitter(twtr);
       break;
         
@@ -175,7 +176,7 @@ let currentProgress = 0;
   const handleSubmit = async (e: any) => {
     setisLoad(true);
      e.preventDefault();
-   
+   alert(twitter);
  
      const task = {
        toolName,
@@ -390,6 +391,7 @@ let currentProgress = 0;
         </div>
       }
     />
+  
   
     <Input
   type="text"
