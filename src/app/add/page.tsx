@@ -28,8 +28,8 @@ export default function DatePage() {
     setLoad(true);
 
     
-    const cleanedUrl = url.replace(/^https?:\/\//, '');
-    // Your form submission logic here
+    const cleanedUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    
     localStorage.setItem("website", cleanedUrl);
     
     setUrl(cleanedUrl);
