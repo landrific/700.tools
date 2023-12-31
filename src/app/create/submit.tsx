@@ -41,15 +41,13 @@ export const Submit = () => {
  
   const { edgestore } = useEdgeStore();
 
-  const storedWebsite = localStorage.getItem('website');
-  const cleanedWebsite = storedWebsite ? storedWebsite.replace(/^(https?:\/\/)?/i, '') : '';
-
+ 
   const [toolName, setToolName] = useState("");
   const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState("");
   const [description2, setDescription2] = useState("");
-  const [website, setWebsite] = useState(cleanedWebsite);
+  const [website, setWebsite] = useState(localStorage.getItem('website'));
   const [twitter, setTwitter] = useState("");
   const [Owner, setOwner] = useState("");
  

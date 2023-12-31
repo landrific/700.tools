@@ -28,10 +28,11 @@ export default function DatePage() {
     setLoad(true);
 
     
-
+    const cleanedUrl = url.replace(/^https?:\/\//, '');
     // Your form submission logic here
-    localStorage.setItem("website", url);
+    localStorage.setItem("website", cleanedUrl);
     
+    setUrl(cleanedUrl);
     
     router.push("/invite/new-year");
     
@@ -65,6 +66,7 @@ export default function DatePage() {
             )}
           </Button>
         </div>
+        
       </form>
 
       
