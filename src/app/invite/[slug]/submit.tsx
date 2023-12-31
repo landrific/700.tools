@@ -132,8 +132,8 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
     switch (name) {
       case "toolName":
-        setToolName(e.target.value);
-        const urlTool = e.target.value.replace(/\b\s+\b/g, '-'); // Replace spaces with hyphens
+        setToolName(e.target.value.replace(/^( )+/, ''));
+        const urlTool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
     setToolUrl(urlTool);
         break;
       case "slogan":
@@ -294,7 +294,7 @@ const currentDate = new Date();
    
 
     <div className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 ">
-     
+     {toolName}
     <Input
         type="text"
         id="toolName"

@@ -120,8 +120,9 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
     switch (name) {
       case "toolName":
-        setToolName(e.target.value);
-        const urlTool = e.target.value.replace(/\b\s+\b/g, '-'); // Replace spaces with hyphens
+        setToolName(e.target.value.trim());
+        const urlTool = e.target.value.trim().replace(/\s+/g, '-');
+ 
     setToolUrl(urlTool);
         break;
       case "slogan":
