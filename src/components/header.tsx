@@ -46,7 +46,7 @@ export async function Header() {
 
       <Link href="/">
        
-        <Image style={{cursor:'pointer', maxHeight:'50px'}} src="/logo.png" height={50} width={100} alt="700.tools" />
+        <img style={{cursor:'pointer', maxHeight:'50px'}} src="/logo.png" height={50} width={100} alt="700.tools" />
       
       </Link>
       <NavbarContent className="hidden gap-4 sm:flex" justify="center">
