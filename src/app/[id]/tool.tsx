@@ -17,11 +17,11 @@ import Head from "next/head";
 
 interface Props {
   user: any;
-   tool: any;
- }
+  tool: any;
+}
 
- 
- interface Plan {
+
+interface Plan {
   name: string | null;
   price: string | null;
 }
