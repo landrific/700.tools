@@ -34,7 +34,7 @@ export default function DatePage() {
     
     setUrl(cleanedUrl);
     
-    router.push("/invite/new-year");
+    router.push("/create");
     
   };
 

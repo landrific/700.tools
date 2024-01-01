@@ -4,6 +4,7 @@ import { authOptions } from "@/src/lib/auth";
 import ToolID from "./tool";
 import Error from "./404";
 import RootLayout from "../layout";
+import Head from "next/head";
 
 
 
@@ -48,13 +49,15 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
   return (
     <>
-    
-{tool ? (
+   
+    {tool ? (
  <ToolID user={user} tool={tool} />
 ) : (
   <Error />
 )
 }
+
+
 
     </>
    

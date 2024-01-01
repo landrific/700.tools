@@ -16,7 +16,7 @@ export default async function PlaygroundPage({ params }: { params: { id: any } }
   const user = session?.user || {};
 
   const analytics  = await prisma.analytics.findMany({
-    where: {Owner: user.email},
+    
   })
   
 
