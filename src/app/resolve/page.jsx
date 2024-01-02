@@ -32,17 +32,9 @@ export default async function UpdateRecordsPage() {
       });
     }
 
-  
-
-
-
-      
-    
-
-
   return (
     <div>
-      <button>Update Records</button>
+      FIX THIS:
 
       {updatedFields?.website}
     </div>
