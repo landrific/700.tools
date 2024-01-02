@@ -7,13 +7,29 @@ export default async function UpdateRecordsPage() {
   
 
   
-      const updatedFields = await prisma.tools.findMany({
+      const updatedFields = await prisma.tools.findFirst({
         where: {
-          reffer: {
+          website: {
             startsWith: 'https://',
           },
         },
       });
+
+      const web = updatedFields.website;
+
+      await prisma.tools.update({
+        where: {
+          website: web,
+        },
+        data: {
+            website: web.replace(/^https:\/\//, ''),
+        }
+      });
+      
+
+      const webbb = web.replace(/^https:\/\//, '');
+
+
 
       
     
@@ -23,16 +39,7 @@ export default async function UpdateRecordsPage() {
     <div>
       <button>Update Records</button>
 
-      {updatedFields.length > 0 && (
-        <div>
-          <h2>Updated Fields:</h2>
-          <ul>
-            {updatedFields.map((field, index) => (
-              <li key={index}>{field}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {updatedFields.website} / {webbb}
     </div>
   );
 }
