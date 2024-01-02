@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 export default async function UpdateRecordsPage() {
   
 
-          const updatedRecord = await prisma.tools.update({
+          const updatedRecord = await prisma.tools.findFirst({
             where: {
                 reffer: {
                   startsWith: 'https://',
@@ -20,7 +20,7 @@ export default async function UpdateRecordsPage() {
 
   return (
     <div>
-      <button onClick={handleUpdateRecords}>Update Records</button>
+      <button>Update Records</button>
 
       {updatedField}
     </div>
