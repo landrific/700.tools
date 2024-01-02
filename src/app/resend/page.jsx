@@ -21,7 +21,7 @@ export default async function UpdateRecordsPage() {
 
   return (
     <div>
-      <button onClick={handleUpdateRecords}>Update Records</button>
+      <button>Update Records</button>
 
       {updatedFields.length > 0 && (
         <div>
