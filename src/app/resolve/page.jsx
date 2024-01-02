@@ -15,7 +15,12 @@ export default async function UpdateRecordsPage() {
         },
       });
 
-      const web = updatedFields.website;
+      
+
+      console.log(web);
+
+      if (updatedFields) {
+        const web = updatedFields.website;
 
       await prisma.tools.update({
         where: {
@@ -25,9 +30,9 @@ export default async function UpdateRecordsPage() {
             website: web.replace(/^https:\/\//, ''),
         }
       });
-      
+    }
 
-      const webbb = web.replace(/^https:\/\//, '');
+  
 
 
 
@@ -39,7 +44,7 @@ export default async function UpdateRecordsPage() {
     <div>
       <button>Update Records</button>
 
-      {updatedFields.website} / {webbb}
+      {updatedFields?.website}
     </div>
   );
 }
