@@ -10,7 +10,7 @@ export default async function UpdateRecordsPage() {
       const updatedFields = await prisma.tools.findFirst({
         where: {
           website: {
-            startsWith: 'http://',
+            startsWith: 'http',
           },
         },
       });
@@ -27,7 +27,7 @@ export default async function UpdateRecordsPage() {
           website: web,
         },
         data: {
-            website: web.replace(/^http:\/\//, ''),
+            website: web.replace(/^https?:\/\//i, ''),
         }
       });
     }
