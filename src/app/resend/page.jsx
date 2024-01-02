@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 export default async function UpdateRecordsPage() {
   
 
-          const updatedRecord = await prisma.tools.findFirst({
+          const updatedRecord = await prisma.tools.findMany({
             where: {
                 reffer: {
                   startsWith: 'https://',
