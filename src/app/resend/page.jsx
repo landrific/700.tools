@@ -9,8 +9,7 @@ export default function UpdateRecordsPage() {
   const [updatedFields, setUpdatedFields] = useState([]);
 
   const handleUpdateRecords = async () => {
-    try {
-      // Fetch records that start with "https://"
+
       const recordsToUpdate = await prisma.tools.findMany({
         where: {
           reffer: {
@@ -19,28 +18,10 @@ export default function UpdateRecordsPage() {
         },
       });
 
-      // Update the records
-      const updatedFields = await Promise.all(
-        recordsToUpdate.map(async (record) => {
-          // Remove "https://" from the beginning of the URL
-          const updatedField = record.reffer.replace(/^https:\/\//, '');
+      
 
-          // Update the specific record
-          await prisma.tools.update({
-            where: { id: record.id },
-            data: {
-              reffer: updatedField,
-            },
-          });
-
-          return updatedField;
-        })
-      );
-
-      setUpdatedFields(updatedFields);
-    } catch (error) {
-      console.error('Error updating records:', error);
-    }
+      setUpdatedFields(recordsToUpdate);
+    
   };
 
   return (
