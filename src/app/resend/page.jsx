@@ -1,16 +1,13 @@
-"use client";
 
-import { useState } from 'react';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-export default function UpdateRecordsPage() {
-  const [updatedFields, setUpdatedFields] = useState([]);
+export default async function UpdateRecordsPage() {
+  
 
-  const handleUpdateRecords = async () => {
-
-      const recordsToUpdate = await prisma.tools.findMany({
+  
+      const updatedFields = await prisma.tools.findMany({
         where: {
           reffer: {
             startsWith: 'https://',
@@ -19,10 +16,8 @@ export default function UpdateRecordsPage() {
       });
 
       
-
-      setUpdatedFields(recordsToUpdate);
     
-  };
+
 
   return (
     <div>
