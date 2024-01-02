@@ -1,28 +1,62 @@
+"use client";
 
+import { useState } from 'react';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-export default async function UpdateRecordsPage() {
-  
+export default function UpdateRecordsPage() {
+  const [updatedFields, setUpdatedFields] = useState([]);
 
-          const updatedRecord = await prisma.tools.findMany({
-            where: {
-                reffer: {
-                  startsWith: 'https://',
-                },
-              },
-            
+  const handleUpdateRecords = async () => {
+    try {
+      // Fetch records that start with "https://"
+      const recordsToUpdate = await prisma.tools.findMany({
+        where: {
+          reffer: {
+            startsWith: 'https://',
+          },
+        },
+      });
+
+      // Update the records
+      const updatedFields = await Promise.all(
+        recordsToUpdate.map(async (record) => {
+          // Remove "https://" from the beginning of the URL
+          const updatedField = record.reffer.replace(/^https:\/\//, '');
+
+          // Update the specific record
+          await prisma.tools.update({
+            where: { id: record.id },
+            data: {
+              reffer: updatedField,
+            },
           });
-          const updatedField = updatedRecord.reffer.replace(/^https:\/\//, '');
-     
 
+          return updatedField;
+        })
+      );
+
+      setUpdatedFields(updatedFields);
+    } catch (error) {
+      console.error('Error updating records:', error);
+    }
+  };
 
   return (
     <div>
-      <button>Update Records</button>
+      <button onClick={handleUpdateRecords}>Update Records</button>
 
-      {updatedField}
+      {updatedFields.length > 0 && (
+        <div>
+          <h2>Updated Fields:</h2>
+          <ul>
+            {updatedFields.map((field, index) => (
+              <li key={index}>{field}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
