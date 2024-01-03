@@ -52,6 +52,12 @@ export default function DatePage() {
             onChange={(event) => setUrl(event.target.value)}
             id="websiteInput"
             type="text"
+
+            startContent={
+              <div className="flex items-center pointer-events-none">
+                <span className="text-default-400 text-small">https://</span>
+              </div>
+            }
             
             placeholder="eg. 700.tools"
             disabled={isLoad}
