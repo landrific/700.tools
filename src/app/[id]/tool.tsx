@@ -207,10 +207,10 @@ Visit {tool?.toolName} <ExternalLink size={18} />
           </div>
         </div>
     ) : (
-      <div className='w-full'>
+      
         
         <Error />
-      </div>
+     
     )
   }
     </>
