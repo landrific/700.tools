@@ -47,7 +47,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
       <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
-      <meta charset="UTF-8">
+      <meta charSet="UTF-8" />
 
   <meta name="description" content={metadata.description} />
   <meta property="og:title" content={metadata.title} />
