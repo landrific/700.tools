@@ -16,7 +16,7 @@ export default async function Review({ params }: { params: { id: any } }) {
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
-           
+          
     },
   });
 
