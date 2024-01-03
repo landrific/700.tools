@@ -8,7 +8,7 @@ import { differenceInDays, parse } from 'date-fns';
 import React from 'react';
 import styles from './CardLayout.module.css';
 import Image from 'next/image';
-import { Chip } from "@nextui-org/react";
+import { Chip } from "@nextui-org/chip";
 import formatDate from './formatDate';
 import "./style.css"
 import './ProductCard.css';

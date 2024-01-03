@@ -17,7 +17,7 @@ import { RocketIcon } from "@radix-ui/react-icons"
 import "./style.css"
 import './ProductCard.css';
 
-import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure} from "@nextui-org/react";
+import {Button} from "@nextui-org/button";
 
 
 

@@ -3,7 +3,9 @@ import prisma from '@/src/lib/prisma';
 
 import { signIn, signOut } from 'next-auth/react'
 
-import {Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Button} from "@nextui-org/react";
+
+import { Button } from '@nextui-org/button';
+
 import { ExternalLink, LogOut, Sparkles } from 'lucide-react';
 import { DropdownMenuItem } from '../components/ui/dropdown-menu';
 

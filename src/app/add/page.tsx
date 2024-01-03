@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@nextui-org/react";
-import { Input } from "@nextui-org/react";
+import { Button } from "@nextui-org/button";
+import { Input } from "@nextui-org/input";
 import { CheckCircle, Loader2 } from "lucide-react";
 
 import { redirect, useRouter } from "next/navigation";
@@ -58,7 +58,7 @@ export default function DatePage() {
                 <span className="text-default-400 text-small">https://</span>
               </div>
             }
-            
+
             placeholder="eg. 700.tools"
             disabled={isLoad}
           />

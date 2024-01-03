@@ -1,6 +1,6 @@
 import Link from "next/link"
 import "./ProductCard.css"
-import {Button} from "@nextui-org/react";
+import {Button} from "@nextui-org/button";
 
 export default function NotFound() {
   return (
