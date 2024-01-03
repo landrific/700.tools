@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 
-import prisma from '@/src/lib/prisma';
+
 import Link from 'next/link';
-import { differenceInDays, parse } from 'date-fns';
+
 import React from 'react';
-import styles from './CardLayout.module.css';
+
 import Image from 'next/image';
 import { Chip } from "@nextui-org/chip";
-import formatDate from './formatDate';
+
 import "./style.css"
 import './ProductCard.css';
 import { Input } from '@nextui-org/react';
