@@ -22,6 +22,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/test/newtodo.js", "app/api/auth/[...nextauth]/route.ts", "components/header.tsx", "app/signin/page.js", "app/id/page.tsx", "components/Editor.js", "app/plans/page.jsx", "app/billing/page.tsx", "lib/auth.js", "app/api/checkouts/route.js", "app/create/submit.tsx", "app/test/page.tsx", "src/app/webhook/route.js", "src/app/api/try/route.js", "src/app/api/visitor/route.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/test/newtodo.js", "app/api/auth/[...nextauth]/route.ts", "components/header.tsx", "app/signin/page.js", "app/id/page.tsx", "components/Editor.js", "app/plans/page.jsx", "app/billing/page.tsx", "lib/auth.js", "app/api/checkouts/route.js", "app/create/submit.tsx", "app/test/page.tsx", "src/app/webhook/route.js", "src/app/api/try/route.js", "src/app/api/visitor/route.js", "src/app/try/[id]/chart.jsx"],
   "exclude": ["node_modules"]
 }
