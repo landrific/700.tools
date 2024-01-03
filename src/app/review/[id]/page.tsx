@@ -22,13 +22,13 @@ export default async function Review({ params }: { params: { id: any } }) {
 
   const founder = await prisma.users.findUnique({
     where: {
-      email: tool?.Owner,           
+      email: tool?.Owner || '',           
     },
   });
 
   const admins = await prisma.users.findUnique({
     where: {
-      email: user.email,           
+      email: user.email || '',           
     },
   });
   
