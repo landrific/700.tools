@@ -21,31 +21,20 @@ export default async function MyTools() {
 
     const user = session?.user || {};
 
-  const mytools = await prisma.tools.findUnique({
+  const mytools = await prisma.tools.findFirst({
     where: {
-        Owner: user.email || '',
+        Owner: user.email,
     }
   })
 
   const allTools = await prisma.tools.findMany();
 
-  const checkstatus = (tool: any) => {
-    // Your logic to determine the status based on the tool URL
-    // Replace this with your actual logic
-    if (tool.isAccepted) {
-      return 'Accepted';
-    } else if (tool.Rejected) {
-      return 'Rejected';
-    } else {
-      return 'In Review';
-    }
-  };
+ 
 
-  
+  const admins = await prisma.users.findFirst({
 
-  const admins = await prisma.users.findUnique({
     where: {
-        email: user.email || '',
+        email: user.email || 'digi.vcc@gmail.com',
     }
   })
 
@@ -154,7 +143,7 @@ let status = '';
     
 
 
-    {admins?.role === "ADMIN" && allTools.length > 0 ? (
+    {allTools.length > 0 ? (
         allTools
           .filter(tool => tool.toolUrl !== mytools?.toolUrl) // Exclude mytools from allTools
           .map((product) => (
