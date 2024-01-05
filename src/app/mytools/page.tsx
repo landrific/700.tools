@@ -103,7 +103,11 @@ let status = '';
     />
     <div className="card-content">
     
-    <h2 className="product-title">{limitToolName(mytools.toolName)}</h2>
+    <h2 className="product-title" style={{ display: 'inline-block' }}>
+      {limitToolName(mytools.toolName)} 
+      {mytools.isPromoted || mytools.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
+     : "" } </h2>
+  
   
       <p className="product-slogan">{mytools.slogan}</p>
 

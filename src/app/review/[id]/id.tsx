@@ -242,7 +242,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
       
 
-       ToolName: <h1  style={{ fontSize:'24px', display: 'inline-block' }}>
+       ToolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
        <strong>{tool?.toolName} </strong>
       {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
      : "" } </h1>
