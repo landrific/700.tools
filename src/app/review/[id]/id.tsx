@@ -229,9 +229,9 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
      <Image
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
-       width={90} height={90}
+       width={80} height={80}
        placeholder='blur'
-       style={{ width: '90px', height: '90px', borderRadius: '10%' }}
+       style={{ width: '80px', height: '80px', borderRadius: '10%' }}
      />
 
     {/* Title, Status, and Twitter */}
