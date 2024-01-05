@@ -180,6 +180,38 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       }
       router.refresh();
     };
+
+    const handleVerified = async () => {
+      
+      const task = {
+        
+        toolUrl,
+        isVerified: !tool.isVerified,
+        
+      };
+  
+      try {
+        const res = await axios.put(`/api/admin`, task);
+  
+        if (res.data.error) {
+          
+         toast.error(res.data.error);
+         
+        }
+  
+        if (!res.data.error) {
+         toast.success("Tool Verified.");
+         
+        }
+        
+      } catch (error) {
+       toast.error("Uh, Error Please Try Again.");
+      
+        
+        console.log(error);
+      }
+      router.refresh();
+    };
   return (
     <>
     
@@ -259,6 +291,8 @@ Twitter:
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
     Promoted: {tool.isPromoted ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handlePromoted}> {tool.isPromoted ? "Disable" : "Enable"} </Button> }  <br />
+    <hr />
+    Verified: {tool.isVerified ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handleVerified}> {tool.isVerified ? "Disable" : "Enable"} </Button> }  <br /><hr />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
 
     <Button

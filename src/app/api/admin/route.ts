@@ -25,7 +25,7 @@ export async function GET(req: Request) {
 export async function PUT(req: Request) {
   try {
    
-    const { isAccepted, isRejected, isPromoted ,toolUrl, id } = await req.json();
+    const { isAccepted, isRejected, isPromoted ,toolUrl, isVerified } = await req.json();
 
     const session = await getServerSession(authOptions);
 
@@ -40,6 +40,7 @@ export async function PUT(req: Request) {
         isRejected,
         acceptedBy: user.name,
         isPromoted,
+        isVerified,
         
       },
     });
