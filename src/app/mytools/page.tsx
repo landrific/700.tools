@@ -12,7 +12,7 @@ import '../ProductCard.css';
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
-import { PlusCircle } from 'lucide-react';
+import { BadgeCheck, PlusCircle } from 'lucide-react';
 
 
 export default async function MyTools() {
@@ -27,7 +27,12 @@ export default async function MyTools() {
     }
   })
 
-  const allTools = await prisma.tools.findMany();
+  const allTools = await prisma.tools.findMany({
+    orderBy: {
+      createdAt: 'asc', // or 'desc' for descending order
+    },
+  });
+  
 
   const checkstatus = (tool: any) => {
     // Your logic to determine the status based on the tool URL
@@ -176,8 +181,7 @@ let status = '';
     
     <h2 className="product-title" style={{ display: 'inline-block' }}>
       {limitToolName(product.toolName)} 
-      {product.isPromoted ? <><Image src={"/verified.png"} alt='verified' width={20} height={20} />
-      </> : "" } </h2>
+      {product.isPromoted ? <BadgeCheck size={28} color="#2f8fca" strokeWidth={3} /> : "" } </h2>
   
       <p className="product-slogan">{product.slogan}</p>
 
