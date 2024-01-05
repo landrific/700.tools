@@ -29,7 +29,7 @@ export default async function MyTools() {
 
   const allTools = await prisma.tools.findMany({
     orderBy: {
-      createdAt: 'asc', // or 'desc' for descending order
+      createdAt: 'desc', // or 'desc' for descending order
     },
   });
   
