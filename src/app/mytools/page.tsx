@@ -7,12 +7,12 @@ import styles from './CardLayout.module.css';
 import Image from 'next/image';
 import { Button, Chip } from "@nextui-org/react";
 
-import "../style.css"
-import '../ProductCard.css';
+import "./style.css"
+import './ProductCard.css';
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
-import { BadgeCheck, PlusCircle } from 'lucide-react';
+import { PlusCircle } from 'lucide-react';
 
 
 export default async function MyTools() {
@@ -181,7 +181,8 @@ let status = '';
     
     <h2 className="product-title" style={{ display: 'inline-block' }}>
       {limitToolName(product.toolName)} 
-      {product.isPromoted ? <BadgeCheck size={28} color="#2f8fca" strokeWidth={3} /> : "" } </h2>
+      {product.isPromoted ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
+     : "" } </h2>
   
       <p className="product-slogan">{product.slogan}</p>
 
