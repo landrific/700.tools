@@ -170,11 +170,11 @@ let status = '';
       alt={product.toolName}
       height={80}
       width={80}
-      placeholder='blur'
+      
     />
     <div className="card-content">
     
-    <h2 className="product-title">{limitToolName(product.toolName)}</h2>
+    <h2 className="product-title">{limitToolName(product.toolName)} {product.isPromoted ? <><Image src={"/verified.png"} alt='verified' width={30} height={30} /></> : "" } </h2>
   
       <p className="product-slogan">{product.slogan}</p>
 
