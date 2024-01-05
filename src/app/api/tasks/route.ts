@@ -101,6 +101,7 @@ if (user.email) {
           twitter,
           plans,
           website,
+          reffer: "PAID",
           paidTo: getUser?.renewsAt || '',
 
           },
