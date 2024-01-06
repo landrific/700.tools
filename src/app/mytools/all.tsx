@@ -16,6 +16,7 @@ export default function AllTools({ allTools, mytools}: Props) {
 
     const [selected, setSelected] = React.useState('all');
 
+
     const limitToolName = (toolName: string): string => {
         const words = toolName.split(' ');
         if (words.length > 3) {
@@ -28,6 +29,23 @@ export default function AllTools({ allTools, mytools}: Props) {
         setSelected(key);
       };
 
+      const countToolsByColumn = (columnName: string, columnValue: boolean) => {
+        return allTools.filter((tool) => tool[columnName] === columnValue).length;
+      };
+
+      const countToolsByReffer = (refferValue: any) => {
+        return allTools.filter((tool) => tool.reffer === refferValue).length;
+      };
+
+      const countToolsByConditions = (...conditions: [string, any][]) => {
+        return allTools.filter((tool) =>
+          conditions.every(([columnName, columnValue]) => tool[columnName] === columnValue)
+        ).length;
+      };
+    
+      const notAcceptedNotRejectedCount = countToolsByConditions(['isAccepted', false], ['isRejected', false]);
+
+      
     return (
         <>
        
@@ -38,13 +56,13 @@ export default function AllTools({ allTools, mytools}: Props) {
           
           onSelectionChange={handleSelectionChange}
         >
-          <Tab key="all" title="All"></Tab>
-          <Tab key="accepted" title="Accepted"></Tab>
-          <Tab key="pending" title="Pending"></Tab>
-          <Tab key="rejected" title="Rejected"></Tab>
-          <Tab key="promoted" title="Promoted"></Tab>
-          <Tab key="verified" title="Verified"></Tab>
-          <Tab key="paid" title="Paid"></Tab>
+          <Tab key="all" title={"All (" + allTools.length + ")"} ></Tab>
+          <Tab key="accepted" title={"Accepted (" + countToolsByColumn('isAccepted', true)  + ")" }></Tab>
+          <Tab key="pending" title={"Pending (" + notAcceptedNotRejectedCount  + ")" }></Tab>
+          <Tab key="rejected" title={"Rejected (" + countToolsByColumn('isRejected', true)  + ")" }></Tab>
+          <Tab key="promoted" title={"Promoted (" + countToolsByColumn('isPromoted', true)  + ")" }></Tab>
+          <Tab key="verified" title={"Verified ("  + countToolsByColumn('isVerified', true)  + ")" }></Tab>
+          <Tab key="paid" title={"Paid ("  + countToolsByReffer('PAID')  + ")" }></Tab>
         </Tabs>
 
         {allTools.length > 0 ? (
