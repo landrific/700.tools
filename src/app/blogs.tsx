@@ -166,7 +166,10 @@ const filteredPosts = limitedPosts.filter((post) =>
              />
              <div className="card-content">
              
-               <h2 className="product-title">{limitToolName(product.toolName)}</h2>
+               <h2 className="product-title">{limitToolName(product.toolName)}
+               {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
+     : "" }
+               </h2>
                
                <p className="product-slogan">{product.slogan}</p>
  

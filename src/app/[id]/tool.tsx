@@ -85,8 +85,12 @@ const toolUrl = tool?.toolUrl;
      
       
 
-       <h1 style={{fontSize:'24px'}}><strong>{tool?.toolName} </strong>
-       </h1> 
+       
+       <h1 className="product-title" style={{ fontSize:'24px', display: 'inline-block' }}>
+       <strong>{tool?.toolName} </strong>
+      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
+     : "" } </h1>
+      
 
        {/* Status */}
 {tool.Owner === user.email && (
