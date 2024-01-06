@@ -63,7 +63,7 @@ const toolUrl = tool?.toolUrl;
   return (
     <>
 
-    {(tool && tool?.isAccepted) || (tool && tool?.Owner === user.email) ? (
+    {(tool && tool?.isAccepted) || (tool && tool?.Owner === user.email) && (
 <div className='w-full'>
 
 
@@ -216,12 +216,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
           )}
           
         </div>
-    ) : (
-      
-        
-        <Error />
-     
-    )
+    ) 
   }
     </>
    

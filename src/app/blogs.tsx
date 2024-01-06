@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-
+import axios from "axios";
 
 import Link from 'next/link';
 
@@ -14,6 +14,7 @@ import "./style.css"
 import './ProductCard.css';
 import { Input } from '@nextui-org/react';
 import {SearchIcon} from "./SearchIcon";
+import { useGlobalState } from "@/src/app/create/context/globalProvider";
 
 
 interface Props {
@@ -49,26 +50,62 @@ const endADS = (endsPromoted: Date): boolean => {
 // Shuffle all posts randomly
 const shuffledPosts = [...posts].sort(() => Math.random() - 0.5);
 
-const sortedPosts = shuffledPosts.sort((a, b) => {
-  if (a.isPromoted && !b.isPromoted ) {
+const shuffledPostsP = [...posts].sort(() => Math.random() - 1);
+
+
+const sortedPostsP = shuffledPostsP.sort((a, b) => {
+  if (a.isPromoted && !b.isPromoted) {
     return -1; // Promoted items come first
   } else if (!a.isPromoted && b.isPromoted) {
     return 1; // Promoted items come first
   } else if (a.isPromoted && b.isPromoted) {
-    // Both items are promoted, no need to check further
-    return 0;
-  } else if (a.isVerified && !b.isVerified) {
-    return -1; // Verified items come next
-  } else if (!a.isVerified && b.isVerified) {
-    return 1; // Verified items come next
-  } else if (!isNewProduct(a.createdAt) && isNewProduct(b.createdAt)) {
-    return 1; // Non-new items come after new items
-  } else if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt)) {
-    return -1; // New items come first
+    return 0; // Both items are promoted, no change in order
   } else {
-    return 0; // No change in order
+    // Randomize the order for other cases
+    return Math.random() - 0.5;
   }
 });
+
+const sortedPosts = shuffledPosts.sort((a, b) => {
+  if (a.isVerified && !a.isPromoted && !b.isPromoted) {
+    return -1; // Verified and non-promoted items come first
+  } else if (b.isVerified && !b.isPromoted && !a.isPromoted) {
+    return 1; // Verified items come next
+  } else if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt) ) {
+    return -1; // New items come next
+  } else if (!isNewProduct(a.createdAt) && isNewProduct(b.createdAt) && a.isVerified && b.isVerified && !a.isPromoted && !b.isPromoted) {
+    return 1; // Non-new items come after new items
+  } else {
+    // Randomize the order for other cases
+    return Math.random() - 0.5;
+  }
+});
+
+
+
+
+const { updateTask } = useGlobalState();
+
+
+const handleClicks = async (toolUrl: any) => {
+
+   const task = {
+
+     toolUrl,    
+     
+   };
+
+   try {
+    const res = await axios.put(`/api/tasks`, task);
+
+     
+   } catch (error) {
+   
+   }
+   
+ };
+
+
 
 
 const XTWT = (
@@ -79,10 +116,14 @@ const XTWT = (
 const MAX_ITEMS = 700; // Maximum number of items to display
 
 
+
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
+const limitedPostsP = sortedPostsP.slice(0, MAX_ITEMS);
+const filteredPromotedTools = limitedPostsP.filter((tool) => tool.isPromoted);
+
 const filteredPosts = limitedPosts.filter((post) =>
-    post.isPromoted || // Always include promoted items
+    
     (post.toolName.toLowerCase().includes(searchQuery.toLowerCase()) ||
      post.slogan.toLowerCase().includes(searchQuery.toLowerCase()))
   );
@@ -136,7 +177,63 @@ const filteredPosts = limitedPosts.filter((post) =>
 
 {limitedPosts.length > 0 ? (
   <div className="card-container" style={{marginTop:'10px'}}>
+
+  {filteredPromotedTools.length > 0 ? (
+             filteredPromotedTools.map((product) => (
+              
+            
+
+       <Link target='_blank' onClick={() => handleClicks(product.toolUrl)} className="product-card-wrapper card" key={product.id} href={`https://${product.website}`}>
+         
  
+ <div className="promoted-badge">
+ 
+ 
+                   {product.isPromoted ? (
+                     
+                       <Chip size="sm" >Ad</Chip>
+                     
+ 
+                   ): null}
+ 
+                   <div>
+                   </div>
+ 
+ 
+                   </div>
+ 
+             <div className="products">
+             <Image
+               src={product.imageURL}
+               
+               alt={product.toolName}
+               height={80}
+               width={80}
+             />
+             <div className="card-content">
+             
+               <h2 className="product-title">{limitToolName(product.toolName)}
+               {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
+     : "" }
+               </h2>
+               
+               <p className="product-slogan">{product.slogan}</p>
+ 
+             </div>
+           </div>
+ 
+ 
+          </Link>
+
+      
+
+          ))
+          ) : (
+   <div className="no-items-found">
+ 
+     <Image src="/nop.png" alt='no-product' height={320} width={320} />
+   </div>
+ )}
 
   {filteredPosts.length > 0 ? (
              filteredPosts.map((product) => (
@@ -158,12 +255,7 @@ const filteredPosts = limitedPosts.filter((post) =>
    </Chip>
  ) : null}
  
-                   {product.isPromoted ? (
-                     
-                       <Chip size="sm" >Ad</Chip>
-                     
- 
-                   ): null}
+            
  
                    <div>
                    </div>
