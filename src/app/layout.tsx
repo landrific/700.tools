@@ -16,7 +16,7 @@ import { Header } from "@/src/components/header"
 import { Inter as FontSans } from "next/font/google"
 // layout.tsx
 import { Providers } from './providers'
-
+import Head from 'next/head';
 import "./style.css"
 
 import { EdgeStoreProvider } from '@/src/lib/edgestore'
