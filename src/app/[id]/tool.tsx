@@ -1,7 +1,7 @@
 "use client";
 
 import { useGlobalState } from "@/src/app/create/context/globalProvider";
-
+import ADS from './ads';
 
 
 import Link from 'next/link';
@@ -12,12 +12,14 @@ import Image from "next/image";
 import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
 import { useState } from "react";
 import { Card, Metric, Text } from "@tremor/react";
-import Head from "next/head";
+
+import {CardHeader, CardBody, CardFooter} from "@nextui-org/react";
 
 
 interface Props {
   user: any;
   tool: any;
+  ads: any;
 }
 
 
@@ -29,7 +31,7 @@ interface Plan {
 
 
 
-export default function ToolID({ tool, user }: Props) {
+export default function ToolID({ tool, user, ads }: Props) {
 
   
 
@@ -156,8 +158,8 @@ Visit {tool?.toolName} <ExternalLink size={18} />
  
  
   
-
-      
+ 
+ 
        
  {allplans.some(plan => plan.name) ? (
   <>
@@ -202,13 +204,14 @@ Visit {tool?.toolName} <ExternalLink size={18} />
             {/* <Link href={"/" + url}><ChevronLeftCircle /></Link> */}
 
             {/* Top description */}
-            <div>
+           
               
               <div style={{paddingLeft:'5px', paddingRight:'5px'}} dangerouslySetInnerHTML={{ __html: tool.description || '' }} />
-            </div>
+           
+          
 
-            {/* <Link href={"/" + website}><ChevronRightCircle /></Link> */}
-          </div>
+          </div><br />
+          <ADS ads={ads} />
         </div>
     ) : (
       

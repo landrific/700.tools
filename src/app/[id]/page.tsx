@@ -25,6 +25,18 @@ export default async function checkSubscription({ params }: { params: { id: any 
       }
     },
   });
+
+  
+
+  const ads = await prisma.tools.findMany({
+    where: {
+      isPromoted: true,
+
+      endsPromoted: {
+        gt: new Date(),
+      }
+    },
+  });
   
 
   if (tool && tool.isAccepted) {
@@ -51,7 +63,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
     <>
    
     {tool && (
- <ToolID user={user} tool={tool} />
+ <ToolID user={user} tool={tool} ads={ads} />
 
     )}
 
