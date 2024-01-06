@@ -76,8 +76,8 @@ const toolUrl = tool?.toolUrl;
 <Image
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
-       width={90} height={90}
-       style={{ width: '90px', height: '90px', borderRadius: '10%' }}
+       width={90} height={80}
+       style={{ width: '90px', height: 'auto', borderRadius: '10%' }}
      />
 
     

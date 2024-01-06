@@ -12,7 +12,7 @@ export default function ADS({ ads }: Props) {
     {ads.map((ad, index) => (
         <Link href={ad.toolUrl} key={index}>
       <Card shadow="sm"  isPressable onPress={() => console.log("ad pressed")}>
-        <CardBody style={{minHeight:'185', maxHeight:'185'}} className="overflow-visible p-0">
+        <CardBody style={{minHeight:'185', maxHeight:'185'}} className="p-0 overflow-visible">
           <Image
             shadow="sm"
             radius="lg"
@@ -22,7 +22,7 @@ export default function ADS({ ads }: Props) {
             src={ad.imageURL}
           />
         </CardBody>
-        <CardFooter className="text-small justify-between">
+        <CardFooter className="justify-between text-small">
           <b>{ad.toolName}</b>
           <p className="text-default-500">Ad</p>
         </CardFooter>
