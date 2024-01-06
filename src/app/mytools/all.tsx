@@ -52,9 +52,9 @@ export default function AllTools({ allTools, mytools}: Props) {
         <>
        
        <ScrollArea className="w-full border rounded-md whitespace-nowrap">
-    <div className="flex p-4 space-x-4 w-max">
+    <div className="flex p-2 space-x-4 w-max">
       
-          <figure className="border rounded-md w-50 whitespace-nowrap shrink-0">
+          <figure className="rounded-md w-50 whitespace-nowrap shrink-0">
             <div className="overflow-hidden rounded-md">
             <Tabs
           aria-label="Options"
