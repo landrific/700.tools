@@ -110,7 +110,7 @@ let status = '';
     
     <h2 className="product-title" style={{ display: 'inline-block' }}>
       {limitToolName(mytools.toolName)} 
-      {mytools.isPromoted || mytools.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={20} height={20} />
+      {mytools.isPromoted || mytools.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h2>
   
   

@@ -88,7 +88,7 @@ const toolUrl = tool?.toolUrl;
        
        <h1 className="product-title" style={{ fontSize:'24px', display: 'inline-block' }}>
        <strong>{tool?.toolName} </strong>
-      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'1px', display:'inline'}} alt='verified' width={20} height={20} />
+      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'1px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h1>
       
 
