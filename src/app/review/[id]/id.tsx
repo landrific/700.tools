@@ -230,7 +230,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
        src={tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
        width={80} height={80}
-       placeholder='blur'
+       
        style={{ width: '80px', height: '80px', borderRadius: '10%' }}
      />
 
