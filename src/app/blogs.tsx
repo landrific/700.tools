@@ -39,11 +39,18 @@ const isNewProduct = (createdAt: Date): boolean => {
   return differenceInDays < 2;
 };
 
+const endADS = (endsPromoted: Date): boolean => {
+  const currentDate = new Date();
+  const differenceInMilliseconds = currentDate.getTime() - endsPromoted.getTime();
+  const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24);
+  return differenceInDays < 2;
+};
+
 // Shuffle all posts randomly
 const shuffledPosts = [...posts].sort(() => Math.random() - 0.5);
 
 const sortedPosts = shuffledPosts.sort((a, b) => {
-  if (a.isPromoted && !b.isPromoted && a.endsPromoted > new Date()) {
+  if (a.isPromoted && !b.isPromoted ) {
     return -1; // Promoted items come first
   } else if (!a.isPromoted && b.isPromoted) {
     return 1; // Promoted items come first
