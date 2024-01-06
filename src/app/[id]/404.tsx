@@ -4,7 +4,7 @@ export default function Error() {
 
 
 return (
-<div className="wrapper">
+<div className="w-full wrapper">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
  
   <g id="Layer_12 yellow-back-fig" data-name="Layer 12">
