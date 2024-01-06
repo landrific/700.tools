@@ -5,7 +5,7 @@ import { differenceInDays, parse } from 'date-fns';
 import React from 'react';
 import styles from './CardLayout.module.css';
 import Image from 'next/image';
-import { Button, Chip } from "@nextui-org/react";
+import { Button, Chip, Tabs } from "@nextui-org/react";
 
 import "./style.css"
 import './ProductCard.css';
@@ -13,6 +13,8 @@ import './ProductCard.css';
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
 import { PlusCircle } from 'lucide-react';
+import { Tabs, Tab } from "@nextui-org/react";
+
 
 
 export default async function MyTools() {
@@ -162,6 +164,17 @@ let status = '';
       </div>
     )}
 
+<Tabs
+          aria-label="Options"
+          selectedKey={selected}
+          size="sm"
+          
+          onSelectionChange={handleSelectionChange}
+        >
+          <Tab key="day1" title="1 Day"></Tab>
+          <Tab key="days7" title="7 Days"></Tab>
+          <Tab key="days30" title="30 Days"></Tab>
+        </Tabs>
 
     {admins?.role === "ADMIN" && allTools.length > 0 ? (
         allTools
