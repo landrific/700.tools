@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Tabs, Tab } from "@nextui-org/react";
+import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
+
 
 
 interface Props {
@@ -49,7 +51,12 @@ export default function AllTools({ allTools, mytools}: Props) {
     return (
         <>
        
-       <Tabs
+       <ScrollArea className="w-full border rounded-md w-96 whitespace-nowrap">
+    <div className="flex p-4 space-x-4 w-max">
+      
+          <figure className="border rounded-md w-50 whitespace-nowrap shrink-0">
+            <div className="overflow-hidden rounded-md">
+            <Tabs
           aria-label="Options"
           selectedKey={selected}
           size="sm"
@@ -64,6 +71,14 @@ export default function AllTools({ allTools, mytools}: Props) {
           <Tab key="verified" title={"Verified ("  + countToolsByColumn('isVerified', true)  + ")" }></Tab>
           <Tab key="paid" title={"Paid ("  + countToolsByReffer('PAID')  + ")" }></Tab>
         </Tabs>
+            </div>
+          </figure>
+
+       
+    </div>
+    <ScrollBar orientation="horizontal" />
+  </ScrollArea>
+      
 
         {allTools.length > 0 ? (
         allTools
