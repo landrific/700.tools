@@ -62,11 +62,9 @@ export default async function checkSubscription({ params }: { params: { id: any 
   return (
     <>
    
-    {tool ? (
+    {tool && (
  <ToolID user={user} tool={tool} ads={ads} />
 
-    ) : (
-      <Error />
     )}
 
 
