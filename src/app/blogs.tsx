@@ -43,7 +43,7 @@ const isNewProduct = (createdAt: Date): boolean => {
 const shuffledPosts = [...posts].sort(() => Math.random() - 0.5);
 
 const sortedPosts = shuffledPosts.sort((a, b) => {
-  if (a.isPromoted && !b.isPromoted) {
+  if (a.isPromoted && !b.isPromoted && a.endsPromoted > new Date()) {
     return -1; // Promoted items come first
   } else if (!a.isPromoted && b.isPromoted) {
     return 1; // Promoted items come first
@@ -175,7 +175,7 @@ const filteredPosts = limitedPosts.filter((post) =>
              <div className="card-content">
              
                <h2 className="product-title">{limitToolName(product.toolName)}
-               {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
+               {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={20} height={20} />
      : "" }
                </h2>
                
