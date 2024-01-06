@@ -51,7 +51,7 @@ export default function AllTools({ allTools, mytools}: Props) {
     return (
         <>
        
-       <ScrollArea className="w-full border rounded-md w-96 whitespace-nowrap">
+       <ScrollArea className="w-full border rounded-md whitespace-nowrap">
     <div className="flex p-4 space-x-4 w-max">
       
           <figure className="border rounded-md w-50 whitespace-nowrap shrink-0">
