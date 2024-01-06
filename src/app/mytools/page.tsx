@@ -5,7 +5,7 @@ import { differenceInDays, parse } from 'date-fns';
 import React from 'react';
 import styles from './CardLayout.module.css';
 import Image from 'next/image';
-import { Button, Chip, Tabs } from "@nextui-org/react";
+import { Button, Chip } from "@nextui-org/react";
 
 import "./style.css"
 import './ProductCard.css';
@@ -22,6 +22,8 @@ export default async function MyTools() {
     const session = await getServerSession(authOptions);
 
     const user = session?.user || {};
+
+
 
   const mytools = await prisma.tools.findUnique({
     where: {
@@ -164,17 +166,7 @@ let status = '';
       </div>
     )}
 
-<Tabs
-          aria-label="Options"
-          selectedKey={selected}
-          size="sm"
-          
-          onSelectionChange={handleSelectionChange}
-        >
-          <Tab key="day1" title="1 Day"></Tab>
-          <Tab key="days7" title="7 Days"></Tab>
-          <Tab key="days30" title="30 Days"></Tab>
-        </Tabs>
+
 
     {admins?.role === "ADMIN" && allTools.length > 0 ? (
         allTools
