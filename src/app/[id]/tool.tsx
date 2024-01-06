@@ -211,7 +211,10 @@ Visit {tool?.toolName} <ExternalLink size={18} />
           
 
           </div><br />
-          <ADS ads={ads} />
+          {user.email === "digi.vcc@gmail.com" && (
+            <ADS ads={ads} />
+          )}
+          
         </div>
     ) : (
       
