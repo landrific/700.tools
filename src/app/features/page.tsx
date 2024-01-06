@@ -14,6 +14,8 @@ import {
   MessagesSquare,
   Trophy,
   Newspaper,
+  CheckCheck,
+  Gem,
 } from "lucide-react";
 
 export default function Contact() {
@@ -27,6 +29,26 @@ export default function Contact() {
               <AlertTitle>Newsletter</AlertTitle>
               <AlertDescription>
                 {"Maximize Visibility: Feature Your Tool in Our Weekly Newsletter!"}
+              </AlertDescription>
+            </Alert>
+          </div>
+
+          <div style={{marginBottom:'8px'}}>
+            <Alert>
+              <BadgeCheck className="h-4 w-4" />
+              <AlertTitle>Verified Badge</AlertTitle>
+              <AlertDescription>
+              {"Earn the trusted Verified Badge for founders with a proven track record."}
+              </AlertDescription>
+            </Alert>
+          </div>
+
+          <div style={{marginBottom:'8px'}}>
+            <Alert>
+            <Gem className="h-4 w-4" />
+              <AlertTitle>Promoted</AlertTitle>
+              <AlertDescription>
+              {"Advertise your tool and increase visibility with placements in various spaces."}
               </AlertDescription>
             </Alert>
           </div>
@@ -51,16 +73,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div style={{marginBottom:'8px'}}>
-            <Alert>
-              <BadgeCheck className="h-4 w-4" />
-              <AlertTitle>Verified Badge</AlertTitle>
-              <AlertDescription>
-              {"Earn the trusted Verified Badge for founders with a proven track record."}
-              </AlertDescription>
-            </Alert>
-          </div>
-
+          
           <div  style={{marginBottom:'8px'}}>
             <Alert>
               <MessagesSquare className="h-4 w-4" />
@@ -71,15 +84,7 @@ export default function Contact() {
             </Alert>
           </div>
 
-          <div style={{marginBottom:'8px'}}>
-            <Alert>
-              <Star className="h-4 w-4" />
-              <AlertTitle>Promoted</AlertTitle>
-              <AlertDescription>
-              {"Advertise your tool and increase visibility with placements in various spaces."}
-              </AlertDescription>
-            </Alert>
-          </div>
+        
 
           <div style={{marginBottom:'8px'}}>
             <Alert>

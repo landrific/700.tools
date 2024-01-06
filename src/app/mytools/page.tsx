@@ -14,6 +14,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
 import { PlusCircle } from 'lucide-react';
 import { Tabs, Tab } from "@nextui-org/react";
+import AllTools from './all';
 
 
 
@@ -167,56 +168,11 @@ let status = '';
     )}
 
 
+{admins?.role === "ADMIN" && (
+  <AllTools allTools={allTools} mytools={mytools} />
+)}
 
-    {admins?.role === "ADMIN" && allTools.length > 0 ? (
-        allTools
-          .filter(tool => tool.toolUrl !== mytools?.toolUrl) // Exclude mytools from allTools
-          .map((product) => (
-            <>
-            
-
-<Link key={product.toolUrl} className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/review/" + product.toolUrl} >
-    
-
-    <div className="products">
-    <Image
-      src={product.imageURL}
-      alt={product.toolName}
-      height={80}
-      width={80}
-      
-    />
-    <div className="card-content">
-    
-    <h2 className="product-title" style={{ display: 'inline-block' }}>
-      {limitToolName(product.toolName)} 
-      {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='verified' width={25} height={25} />
-     : "" } </h2>
   
-      <p className="product-slogan">{product.slogan}</p>
-
-      <span style={{
-          backgroundColor: getStatusColor(new Date(product.paidTo) < new Date() ? 'Expired' : (product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review'))),
-          fontWeight: "18px",
-          width: 'fit-content',
-          color:'black',
-          padding: '2px 15px 2px 15px',
-          borderRadius: '50px',
-        }}>
-          {new Date(product.paidTo) < new Date() ? 'Expired' : (product.isAccepted ? 'Accepted' : (product.isRejected ? 'Rejected' : 'In Review'))}
-        </span>
-
-    </div>
-
-    
-  </div>
-
-
-</Link>
-</>
-            ))
-            ) : ''}
-
   
       </div>
 
