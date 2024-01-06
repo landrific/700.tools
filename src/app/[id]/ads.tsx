@@ -8,7 +8,7 @@ interface Props {
 
 export default function ADS({ ads }: Props) {
   return (
-    <div className="grid-container gap-2 grid grid-cols-4 sm:grid-cols-4">
+    <div className="grid-container">
     {ads.map((ad, index) => (
         <Link href={ad.toolUrl} key={index}>
       <Card shadow="sm"  isPressable onPress={() => console.log("ad pressed")}>
