@@ -45,22 +45,23 @@ export default function RootLayout({
   return (
     <Suspense>
     <html lang="en">
-      <head>
-      <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
-      <meta charSet="UTF-8" />
+      <Head>
+        <link rel="icon" type="image/x-icon" href="/favicon.png" />
+        <meta charSet="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:image" content={metadata.image} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={metadata.image} />
+      </Head>
 
-   <meta name="viewport" content="width=device-width" />
-
-  <meta name="description" content={metadata.title} />
-  <meta name="description" content={metadata.description} />
-  <meta property="og:title" content={metadata.title} />
-  <meta property="og:description" content={metadata.description} />
-  <meta property="og:image" content={metadata.image} />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={metadata.title} />
-  <meta name="twitter:description" content={metadata.description} />
-  <meta name="twitter:image" content={metadata.image} />
   <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
       </head>
