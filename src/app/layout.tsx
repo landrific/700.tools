@@ -64,7 +64,7 @@ export default function RootLayout({
 
   <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
-      </head>
+      
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased body",
