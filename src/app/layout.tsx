@@ -49,6 +49,9 @@ export default function RootLayout({
       <link rel="icon" type="image/x-icon" href="/favicon.png" sizes="any" />
       <meta charSet="UTF-8" />
 
+   <meta name="viewport" content="width=device-width" />
+
+  <meta name="description" content={metadata.title} />
   <meta name="description" content={metadata.description} />
   <meta property="og:title" content={metadata.title} />
   <meta property="og:description" content={metadata.description} />
