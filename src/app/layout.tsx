@@ -45,7 +45,7 @@ export default function RootLayout({
   return (
     <Suspense>
     <html lang="en">
-      <Head>
+      <head>
         <link rel="icon" type="image/x-icon" href="/favicon.png" />
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -60,7 +60,7 @@ export default function RootLayout({
         <meta name="twitter:title" content={metadata.title} />
         <meta name="twitter:description" content={metadata.description} />
         <meta name="twitter:image" content={metadata.image} />
-      </Head>
+      </head>
 
   <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
