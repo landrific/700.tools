@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <Suspense>
+    
     <html lang="en">
       <head>
         <link rel="icon" type="image/x-icon" href="/favicon.png" />
@@ -97,6 +97,6 @@ export default function RootLayout({
         <SpeedInsights />
       </body>
     </html>
-    </Suspense>
+    
   )
 }
