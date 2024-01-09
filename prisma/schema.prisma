@@ -38,11 +38,11 @@ model Tools {
     views        Int?      @default(0)
     Clicks       Int?      @default(0)
     slogan       String?
-    imageURL     String?
-    description  String?   @db.LongText
+    imageURL     String
+    description  String    @db.LongText
     twitter      String?
     plans        String?   @db.LongText
-    website      String?   @unique
+    website      String    @unique
     category     String?
     reffer       String?
     acceptedBy   String?
@@ -51,7 +51,7 @@ model Tools {
     endsPromoted DateTime?
     isAccepted   Boolean   @default(false)
     isRejected   Boolean   @default(false)
-    paidTo       DateTime?
+    paidTo       DateTime
     createdAt    DateTime  @default(now()) @map("created_at")
     updatedAt    DateTime  @updatedAt
 
