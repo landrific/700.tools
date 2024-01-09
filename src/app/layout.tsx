@@ -59,6 +59,7 @@ export default function RootLayout({
         <meta name="twitter:description" content={metadata.description} />
         <meta name="twitter:image" content={metadata.image} />
 
+
 <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
 
@@ -75,6 +76,16 @@ export default function RootLayout({
         
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="mx-auto max-w-2xl-c" >
+<Script async src="https://www.googletagmanager.com/gtag/js?id=AW-11394849231" />
+        <script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-11394849231');
+          `}
+        </script>
+
             <Header />
             <main className="mb-12" style={{paddingTop: '10px'}}>
               
