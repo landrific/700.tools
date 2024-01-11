@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     images: 'https://cdn.700.tools/feature.jpg',
   },
 
-  
 };
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
