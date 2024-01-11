@@ -1,5 +1,8 @@
 "use client"
 
+import type { Metadata } from 'next'
+
+
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
