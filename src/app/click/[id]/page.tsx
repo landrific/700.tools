@@ -2,7 +2,22 @@ import prisma from "@/src/lib/prisma";
 
 import Error from "../../[id]/404";
 
+import { Metadata } from "next";
 import { redirect } from 'next/navigation';
+
+
+export const metadata: Metadata = {
+  title: 'Newsletter', 
+  description: 'Newsletter Page for users',
+  openGraph: {
+    images: 'https://cdn.700.tools/feature.jpg',
+  },
+  twitter: {
+    images: 'https://cdn.700.tools/feature.jpg',
+  },
+  
+};
+
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
