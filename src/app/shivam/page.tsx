@@ -5,6 +5,8 @@ import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import styled from "styled-components";
 
+import { useSearchParams, redirect } from 'next/navigation'
+
 import { PlusCircle, XCircle } from "lucide-react";
 
 import {Tabs, Tab, Textarea} from "@nextui-org/react"; 
@@ -36,21 +38,25 @@ interface Plan {
 
 const Submit = () => {
 
+  
+  const searchParams = useSearchParams()
+
+  
   const [file, setFile] = useState<File>();
   const [progress, setProgress] = useState(0);
  
   const { edgestore } = useEdgeStore();
 
-  const [Owner, setOwner] = useState("");
-  const [toolName, setToolName] = useState("");
+  const [Owner, setOwner] = useState(searchParams?.get('email') || '');
+  const [toolName, setToolName] = useState(searchParams?.get('toolName') || '');
   const [toolUrl, setToolUrl] = useState("");
-  const [slogan, setSlogan] = useState("");
+  const [slogan, setSlogan] = useState(searchParams?.get('slogan') || '');
   const [description, setDescription] = useState<string>("");
-  const [website, setWebsite] = useState(localStorage.getItem('website'));
-  const [twitter, setTwitter] = useState("");
+  const [website, setWebsite] = useState(searchParams?.get('website')?.replace(/https?:\/\//g, '') || '');
+  const [twitter, setTwitter] = useState(searchParams?.get('twitter')?.replace("@", '') || '');
  
  
-  const [imageURL, setimageURL] = useState("");
+  const [imageURL, setimageURL] = useState(searchParams?.get('imageUrl') || '');
  
   
   const [isLOAD, setisLoad] = useState(false);
@@ -260,7 +266,7 @@ let currentProgress = 0;
       <SingleImageDropzone
         width={200}
         height={200}
-        value={file}
+        value={file ? file : imageURL}
         
         dropzoneOptions={{
           maxSize: 1024 * 1024 * 2, // 1MB
@@ -291,7 +297,7 @@ let currentProgress = 0;
         type="text"
         id="Owner"
         label="Email Owner"
-        
+        value={Owner}
         disabled={isLOAD}
         placeholder="..@..."
         
@@ -304,6 +310,7 @@ let currentProgress = 0;
         type="text"
         id="toolName"
         label="Tool Name"
+        value={toolName}
         isRequired
         disabled={isLOAD}
         placeholder="700 Tools"
@@ -345,6 +352,7 @@ let currentProgress = 0;
       <Input
         type="text"
         label="Slogan"
+        value={slogan}
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -384,7 +392,7 @@ let currentProgress = 0;
       <Input
       type="text"
       label="Website"
-      value={website || ''}
+      value={website}
       placeholder="700.tools"
       isRequired
       disabled={isLOAD}
