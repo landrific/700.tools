@@ -27,28 +27,37 @@ export default async function checkSubscription({ params }: { params: { id: any 
   });
 
 
-  if (tool && tool.website) {
-    await prisma.tools.update({
-      where: {toolUrl: params.id},
+  try {
+    if (tool && tool.website) {
+      await prisma.tools.update({
+        where: {toolUrl: params.id},
+  
+        data: {
+          
+          Clicks: (tool.Clicks ?? 0) +1,
+          views: (tool.views ?? 0) + 1,
+        }
+      }),
+      await prisma.analytics.create({
+        data: {
+          Owner: tool?.Owner,
+          toolUrl: params.id,
+          views: 1,
+          Clicks: 1,
+        }
+      })
+  
+    
+    }  else {
+      return <Error />
+    }
+  } catch {
 
-      data: {
-        
-        views: (tool.views ?? 0) + 1,
-      }
-    }),
-    await prisma.analytics.create({
-      data: {
-        Owner: tool?.Owner,
-        toolUrl: params.id,
-        views: 1,
-      }
-    })
-
+  } finally {
     const url = tool?.website;
-  redirect("https://" + url +"/?ref=700.tools");
-  }  else {
-    return <Error />
+    redirect("https://" + url +"/?ref=700.tools");
   }
+  
 
 
 
