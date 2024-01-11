@@ -1,6 +1,5 @@
 import prisma from "@/src/lib/prisma";
 
-import Error from "./404";
 
 import { redirect } from 'next/navigation';
 
@@ -10,14 +9,10 @@ export default async function checkSubscription({ params }: { params: { id: any 
   const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
-      
-      paidTo: {
-        gt: new Date(),
-      }
     },
   });
 
-  if (tool && tool.isAccepted) {
+  if (tool && tool.website) {
     await prisma.tools.update({
       where: {toolUrl: params.id},
 
@@ -33,9 +28,11 @@ export default async function checkSubscription({ params }: { params: { id: any 
         views: 1,
       }
     })
+
+    const url = tool?.website;
+  redirect("https://" + url +"/?ref=700.tools");
   } 
 
-  redirect(tool.website);
 
 
   return (
