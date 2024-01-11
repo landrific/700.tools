@@ -14,12 +14,6 @@ export async function POST(req: Request) {
 
     const user = session?.user || {};
 
- 
-
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized", status: 401 });
-    }
-
     const { Owner, toolName,toolUrl, slogan, imageURL, description, twitter, website, plans, paidTo } = await req.json();
 
     if (!toolName) {
@@ -58,8 +52,7 @@ export async function POST(req: Request) {
       });
     }
 
-    
-if (user.email) {
+
   const Tools = await prisma.tools.findUnique({
     where: { toolUrl: toolUrl},
   });
@@ -71,6 +64,7 @@ if (user.email) {
         data: {
           
           toolName,
+          toolUrl,
           slogan,
           description,
           imageURL,
@@ -109,7 +103,7 @@ if (user.email) {
   
 
     return NextResponse.json(Tools);
-  }
+  
   } catch (error) {
     console.log("ERROR CREATING Tool: ", error);
     return NextResponse.json({ error: "Error creating Tool", status: 500 });
