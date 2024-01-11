@@ -1,11 +1,11 @@
 "use client";
 import React from "react";
 import { useGlobalState } from "@/src/app/admin/context/globalProvider";
-import Tasks from "../Components/Tasks/Tasks";
+import Tools from "../Components/Tools/Tools";
 
 function Page() {
-  const { incompleteTasks } = useGlobalState();
-  return <Tasks title="Pending Tools" tasks={incompleteTasks} />;
+  const { incompleteTools } = useGlobalState();
+  return <Tools title="Pending Tools" Tools={incompleteTools} />;
 }
 
 export default Page;

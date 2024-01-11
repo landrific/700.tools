@@ -27,8 +27,8 @@ interface Props {
   id: string;
 }
 
-function TaskItem({ toolName,toolUrl, slogan, imageURL, twitter,paidTo, description, createdAt, isAccepted, isRejected, id }: Props) {
-  const { theme, deleteTask, updateTask } = useGlobalState();
+function ToolItem({ toolName,toolUrl, slogan, imageURL, twitter,paidTo, description, createdAt, isAccepted, isRejected, id }: Props) {
+  const { theme, deleteTool, updateTool } = useGlobalState();
   const [isFollowed, setIsFollowed] = React.useState(false);
   const router = useRouter();
 
@@ -86,14 +86,14 @@ status = 'Accepted';
        <button
           className="reject"
           onClick={() => {
-            const task = {
+            const Tool = {
               id,
               toolUrl,
               
               isRejected: !isRejected,
             };
 
-            updateTask(task);
+            updateTool(Tool);
           }}
         >
           <XCircle color="#ff0606" />
@@ -102,7 +102,7 @@ status = 'Accepted';
         <button
           className="accept"
           onClick={() => {
-            const task = {
+            const Tool = {
               id,
               toolUrl,
               isAccepted: !isAccepted,
@@ -110,7 +110,7 @@ status = 'Accepted';
               
             };
 
-            updateTask(task);
+            updateTool(Tool);
           }}
         >
          
@@ -124,7 +124,7 @@ status = 'Accepted';
   );
 }
 
-const TaskItemStyled = styled.div`
+const ToolItemStyled = styled.div`
   padding: 1.2rem 1rem;
   border-radius: 1rem;
   background-color: ${(props) => props.theme.borderColor2};
@@ -145,7 +145,7 @@ const TaskItemStyled = styled.div`
     font-weight: 600;
   }
 
-  .task-footer {
+  .Tool-footer {
     display: flex;
     align-items: center;
     gap: 1.2rem;
@@ -186,4 +186,4 @@ const TaskItemStyled = styled.div`
   }
 `;
 
-export default TaskItem;
+export default ToolItem;

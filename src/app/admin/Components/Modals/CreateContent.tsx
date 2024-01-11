@@ -16,7 +16,7 @@ function CreateContent() {
   const [completed, setCompleted] = useState(false);
   const [important, setImportant] = useState(false);
 
-  const { theme, allTasks, closeModal } = useGlobalState();
+  const { theme, allTools, closeModal } = useGlobalState();
 
   const handleChange = (name: string) => (e: any) => {
     switch (name) {
@@ -50,7 +50,7 @@ function CreateContent() {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
 
-    const task = {
+    const Tool = {
       toolName,
       slogan,
       description,
@@ -60,15 +60,15 @@ function CreateContent() {
     };
 
     try {
-      const res = await axios.post("/api/admin", task);
+      const res = await axios.post("/api/admin", Tool);
 
       if (res.data.error) {
         toast.error(res.data.error);
       }
 
       if (!res.data.error) {
-        toast.success("Task created successfully.");
-        allTasks();
+        toast.success("Tool created successfully.");
+        allTools();
         closeModal();
       }
     } catch (error) {
@@ -79,7 +79,7 @@ function CreateContent() {
 
   return (
     <CreateContentStyled onSubmit={handleSubmit} theme={theme}>
-      <h1>Create a Task</h1>
+      <h1>Create a Tool</h1>
       <div className="input-control">
         <label htmlFor="title">Title</label>
         <input
@@ -138,7 +138,7 @@ function CreateContent() {
       <div className="flex justify-end submit-btn">
         <Button
           type="submit"
-          name="Create Task"
+          name="Create Tool"
           icon={add}
           padding={"0.8rem 2rem"}
           borderRad={"0.8rem"}

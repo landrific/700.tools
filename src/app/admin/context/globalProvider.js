@@ -19,7 +19,7 @@ const router = useRouter();
   const [modal, setModal] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
 
-  const [tasks, setTasks] = useState([]);
+  const [Tools, setTools] = useState([]);
 
   const theme = themes[selectedTheme];
 
@@ -36,7 +36,7 @@ const router = useRouter();
     setCollapsed(!collapsed);
   };
 
-  const allTasks = async () => {
+  const allTools = async () => {
     setIsLoading(true);
     try {
       const res = await axios.get("/api/admin");
@@ -47,7 +47,7 @@ const router = useRouter();
         );
       });
 
-      setTasks(sorted);
+      setTools(sorted);
 
       
       setIsLoading(false);
@@ -59,34 +59,34 @@ const router = useRouter();
   };
 
   
-  const deleteTask = async (id) => {
+  const deleteTool = async (id) => {
     try {
       const res = await axios.delete(`/api/admin/${id}`);
-      toast.success("Task deleted");
+      toast.success("Tool deleted");
 
-      allTasks();
+      allTools();
     } catch (error) {
       console.log(error);
       toast.error("Something went wrong");
     }
   };
 
-  const updateTask = async (task) => {
+  const updateTool = async (Tool) => {
     try {
-      const res = await axios.put(`/api/admin`, task);
+      const res = await axios.put(`/api/admin`, Tool);
 
-      toast.success("Task updated");
+      toast.success("Tool updated");
 
-      allTasks();
+      allTools();
     } catch (error) {
       console.log(error);
       toast.error("Something went wrong");
     }
   };
 
-  const completedTasks = tasks.filter((task) => task.isAccepted === true && task.isRejected === false);
-  const importantTasks = tasks.filter((task) => task.isRejected === true && task.isAccepted === false);
-  const incompleteTasks = tasks.filter((task) => task.isAccepted === false && task.isRejected === false);
+  const completedTools = Tools.filter((Tool) => Tool.isAccepted === true && Tool.isRejected === false);
+  const importantTools = Tools.filter((Tool) => Tool.isRejected === true && Tool.isAccepted === false);
+  const incompleteTools = Tools.filter((Tool) => Tool.isAccepted === false && Tool.isRejected === false);
 
 //here
 
@@ -94,17 +94,17 @@ const router = useRouter();
     <GlobalContext.Provider
       value={{
         theme,
-        tasks,
-        deleteTask,
+        Tools,
+        deleteTool,
         isLoading,
-        completedTasks,
-        importantTasks,
-        incompleteTasks,
-        updateTask,
+        completedTools,
+        importantTools,
+        incompleteTools,
+        updateTool,
         modal,
         openModal,
         closeModal,
-        allTasks,
+        allTools,
         collapsed,
         collapseMenu,
       }}

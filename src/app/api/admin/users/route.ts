@@ -9,16 +9,16 @@ export async function GET(req: Request) {
   try {
     
 
-    const tasks = await prisma.tools.findMany({
+    const Tools = await prisma.tools.findMany({
       where: {
         
       },
     });
 
-    return NextResponse.json(tasks);
+    return NextResponse.json(Tools);
   } catch (error) {
-    console.log("ERROR GETTING TASKS: ", error);
-    return NextResponse.json({ error: "Error updating task", status: 500 });
+    console.log("ERROR GETTING ToolS: ", error);
+    return NextResponse.json({ error: "Error updating Tool", status: 500 });
   }
 }
 
@@ -29,7 +29,7 @@ export async function PUT(req: Request) {
 
 
 
-    const task = await prisma.users.update({
+    const Tool = await prisma.users.update({
       where: {
         email: email,
       },
@@ -39,9 +39,9 @@ export async function PUT(req: Request) {
       },
     });
 
-    return NextResponse.json(task);
+    return NextResponse.json(Tool);
   } catch (error) {
-    console.log("ERROR UPDATING TASK: ", error);
-    return NextResponse.json({ error: "Error deleting task", status: 500 });
+    console.log("ERROR UPDATING Tool: ", error);
+    return NextResponse.json({ error: "Error deleting Tool", status: 500 });
   }
 }

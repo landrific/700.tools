@@ -1,11 +1,11 @@
 "use client";
-import Tasks from "./Components/Tasks/Tasks";
+import Tools from "./Components/Tools/Tools";
 import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 
 export default function Home() {
-  const { tasks } = useGlobalState();
-  const { theme, allTasks, closeModal } = useGlobalState();
+  const { Tools } = useGlobalState();
+  const { theme, allTools, closeModal } = useGlobalState();
   
-  allTasks();
-  return <Tasks title="All Tools" tasks={tasks} />;
+  allTools();
+  return <Tools title="All Tools" Tools={Tools} />;
 }

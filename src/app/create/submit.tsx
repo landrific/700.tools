@@ -189,7 +189,7 @@ let currentProgress = 0;
      e.preventDefault();
 
  
-     const task = {
+     const Tool = {
        toolName,
        toolUrl,
        slogan,
@@ -203,7 +203,7 @@ let currentProgress = 0;
      };
  
      try {
-       const res = await axios.post("/api/tasks", task);
+       const res = await axios.post("/api/Tools", Tool);
  
        if (res.data.error) {
          
@@ -212,7 +212,7 @@ let currentProgress = 0;
        }
  
        if (!res.data.error) {
-        toast.success("Task created successfully.");
+        toast.success("Tool created successfully.");
         
          setisLoad(false);
          router.push('/mytools');

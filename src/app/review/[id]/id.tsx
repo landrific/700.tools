@@ -72,7 +72,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleAccept = async () => {
       
-       const task = {
+       const Tool = {
          
          toolUrl,
          isAccepted: !tool.isAccepted,
@@ -81,7 +81,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
        };
    
        try {
-         const res = await axios.put(`/api/admin`, task);
+         const res = await axios.put(`/api/admin`, Tool);
    
          if (res.data.error) {
            
@@ -105,7 +105,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
      const handleReject = async () => {
       
-      const task = {
+      const Tool = {
         
         toolUrl,
         
@@ -114,7 +114,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, task);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           
@@ -139,7 +139,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
     const handleDelete = async () => {
       try {
         const res = await axios.delete(`/api/admin/${tool.toolUrl}`);
-        toast.success("Task deleted");
+        toast.success("Tool deleted");
   
         router.push("/mytools")
       } catch (error) {
@@ -151,7 +151,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handlePromoted = async () => {
       
-      const task = {
+      const Tool = {
         
         toolUrl,
         isPromoted: !tool.isPromoted,
@@ -159,7 +159,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, task);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           
@@ -183,7 +183,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleVerified = async () => {
       
-      const task = {
+      const Tool = {
         
         toolUrl,
         isVerified: !tool.isVerified,
@@ -191,7 +191,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, task);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           

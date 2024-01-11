@@ -1,12 +1,12 @@
 "use client";
 import React from "react";
 import { useGlobalState } from "@/src/app/admin/context/globalProvider";
-import Tasks from "../Components/Tasks/Tasks";
+import Tools from "../Components/Tools/Tools";
 
 function Page() {
-  const { completedTasks } = useGlobalState();
+  const { completedTools } = useGlobalState();
 
-  return <Tasks title="Accepted Tools" tasks={completedTasks} />;
+  return <Tools title="Accepted Tools" Tools={completedTools} />;
 }
 
 export default Page;

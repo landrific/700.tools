@@ -12,15 +12,15 @@ export async function DELETE(
 
   
 
-    const task = await prisma.tools.delete({
+    const Tool = await prisma.tools.delete({
       where: {
         toolUrl: id,
       },
     });
 
-    return NextResponse.json(task);
+    return NextResponse.json(Tool);
   } catch (error) {
-    console.log("ERROR DELETING TASK: ", error);
-    return NextResponse.json({ error: "Error deleting task", status: 500 });
+    console.log("ERROR DELETING Tool: ", error);
+    return NextResponse.json({ error: "Error deleting Tool", status: 500 });
   }
 }

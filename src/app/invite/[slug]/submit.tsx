@@ -206,7 +206,7 @@ const currentDate = new Date();
      e.preventDefault();
    
  
-     const task = {
+     const Tool = {
        toolName,
        toolUrl,
        slogan,
@@ -222,7 +222,7 @@ const currentDate = new Date();
      };
  
      try {
-       const res = await axios.post("/api/invite", task);
+       const res = await axios.post("/api/invite", Tool);
  
        if (res.data.error) {
          
@@ -231,7 +231,7 @@ const currentDate = new Date();
        }
  
        if (!res.data.error) {
-        toast.success("Task created successfully.");
+        toast.success("Tool created successfully.");
         
          setisLoad(false);
          router.push('/mytools');

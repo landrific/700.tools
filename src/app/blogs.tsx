@@ -84,19 +84,19 @@ const sortedPosts = shuffledPosts.sort((a, b) => {
 
 
 
-const { updateTask } = useGlobalState();
+const { updateTool } = useGlobalState();
 
 
 const handleClicks = async (toolUrl: any) => {
 
-   const task = {
+   const Tool = {
 
      toolUrl,    
      
    };
 
    try {
-    const res = await axios.put(`/api/tasks`, task);
+    const res = await axios.put(`/api/Tools`, Tool);
 
      
    } catch (error) {

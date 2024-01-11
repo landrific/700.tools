@@ -39,7 +39,7 @@ export default function ToolID({ tool, user, ads }: Props) {
   const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
 
 
-  const { updateTask } = useGlobalState();
+  const { updateTool } = useGlobalState();
   
   let status = '';
 
@@ -140,7 +140,7 @@ const toolUrl = tool?.toolUrl;
 
 
      <Link href={"https://"+tool?.website + "/?ref=700.tools"} target='_blank'>
-     <Button onClick={() => { const task = { toolUrl }; updateTask(task); }} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+     <Button onClick={() => { const Tool = { toolUrl }; updateTool(Tool); }} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
 Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
        </Link>

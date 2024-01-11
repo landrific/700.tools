@@ -3,7 +3,7 @@ import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 import React from "react";
 import styled from "styled-components";
 import CreateContent from "../Modals/CreateContent";
-import TaskItem from "../TaskItem/TaskItem";
+import ToolItem from "../ToolItem/ToolItem";
 import { add, plus, refresh} from "@/src/app/utils/Icons";
 import Modal from "../Modals/Modal";
 import Link from "next/link";
@@ -11,25 +11,25 @@ import Link from "next/link";
 interface Props {
   title: string;
   
-  tasks: any[];
+  Tools: any[];
 }
 
 
-function Tasks({ title, tasks }: Props) {
-  const { theme, isLoading, openModal, modal, allTasks } = useGlobalState();
+function Tools({ title, Tools }: Props) {
+  const { theme, isLoading, openModal, modal, allTools } = useGlobalState();
 
   return (
-    <TaskStyled theme={theme}>
+    <ToolStyled theme={theme}>
       {modal && <Modal content={<CreateContent />} />}
       <h1>{title}</h1>
 
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-4oVhXLCHlclxyR/XCwMIdzvnVImCbu5ZZCDGyOoAM84RMRX9IYrOGWDK8Li5qHnh0s1+KmqDEpJsDORWArVlhg==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
 
       <div style={{ display: 'flex' , float:'right', marginTop:'-40px' }}>
-  <button style={{marginRight:'5px'}} className="btn-rounded" onClick={allTasks}>
+  <button style={{marginRight:'5px'}} className="btn-rounded" onClick={allTools}>
     {refresh}
   </button>
-  <Link href="/create"> <button className="btn-rounded" onClick={allTasks}>
+  <Link href="/create"> <button className="btn-rounded" onClick={allTools}>
         {plus}
       </button></Link>
  
@@ -37,34 +37,34 @@ function Tasks({ title, tasks }: Props) {
 
 
 
-      <div className="grid tasks">
+      <div className="grid Tools">
        
-        {tasks.map((task) => (
-          <TaskItem
-            key={task.id}
-            toolName={task.toolName}
-            toolUrl={task.toolUrl}
-            slogan={task.slogan}
-            imageURL={task.imageURL}
-            twitter={task.twitter}
-            paidTo={task.paidTo}
-            description={task.description}
-            createdAt={task.createdAt}
-            isAccepted={task.isAccepted}
-            isRejected={task.isRejected}
-            id={task.id}
+        {Tools.map((Tool) => (
+          <ToolItem
+            key={Tool.id}
+            toolName={Tool.toolName}
+            toolUrl={Tool.toolUrl}
+            slogan={Tool.slogan}
+            imageURL={Tool.imageURL}
+            twitter={Tool.twitter}
+            paidTo={Tool.paidTo}
+            description={Tool.description}
+            createdAt={Tool.createdAt}
+            isAccepted={Tool.isAccepted}
+            isRejected={Tool.isRejected}
+            id={Tool.id}
           />
         ))}
-        <Link href="/create" ><button style={{width: '100%'}} className="create-task">
+        <Link href="/create" ><button style={{width: '100%'}} className="create-Tool">
           {add}
           Add New Tool
         </button></Link>
       </div>
-    </TaskStyled>
+    </ToolStyled>
   );
 }
 
-const TaskStyled = styled.main`
+const ToolStyled = styled.main`
   position: relative;
   padding: 2rem;
   width: 100%;
@@ -103,7 +103,7 @@ const TaskStyled = styled.main`
     }
   }
 
-  .tasks {
+  .Tools {
     margin: 2rem 0;
   }
 
@@ -124,7 +124,7 @@ const TaskStyled = styled.main`
     }
   }
 
-  .create-task {
+  .create-Tool {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -150,4 +150,4 @@ const TaskStyled = styled.main`
   }
 `;
 
-export default Tasks;
+export default Tools;

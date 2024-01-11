@@ -19,7 +19,7 @@ const router = useRouter();
   const [modal, setModal] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
 
-  const [tasks, setTasks] = useState([]);
+  const [Tools, setTools] = useState([]);
 
   const theme = themes[selectedTheme];
 
@@ -36,10 +36,10 @@ const router = useRouter();
     setCollapsed(!collapsed);
   };
 
-  const allTasks = async () => {
+  const allTools = async () => {
     setIsLoading(true);
     try {
-      const res = await axios.get("/api/tasks");
+      const res = await axios.get("/api/Tools");
 
       const sorted = res.data.sort((a, b) => {
         return (
@@ -47,7 +47,7 @@ const router = useRouter();
         );
       });
 
-      setTasks(sorted);
+      setTools(sorted);
 
       
       setIsLoading(false);
@@ -58,9 +58,9 @@ const router = useRouter();
   };
 
   
-  const updateTask = async (task) => {
+  const updateTool = async (Tool) => {
     try {
-      const res = await axios.put(`/api/tasks`, task);
+      const res = await axios.put(`/api/Tools`, Tool);
 
       
     } catch (error) {
@@ -69,9 +69,9 @@ const router = useRouter();
     }
   };
 
-  const completedTasks = tasks.filter((task) => task.isAccepted === true && task.isRejected === false);
-  const importantTasks = tasks.filter((task) => task.isRejected === true && task.isAccepted === false);
-  const incompleteTasks = tasks.filter((task) => task.isAccepted === false && task.isRejected === false);
+  const completedTools = Tools.filter((Tool) => Tool.isAccepted === true && Tool.isRejected === false);
+  const importantTools = Tools.filter((Tool) => Tool.isRejected === true && Tool.isAccepted === false);
+  const incompleteTools = Tools.filter((Tool) => Tool.isAccepted === false && Tool.isRejected === false);
 
 //here
 
@@ -79,17 +79,17 @@ const router = useRouter();
     <GlobalContext.Provider
       value={{
         theme,
-        tasks,
+        Tools,
         
         isLoading,
-        completedTasks,
-        importantTasks,
-        incompleteTasks,
-        updateTask,
+        completedTools,
+        importantTools,
+        incompleteTools,
+        updateTool,
         modal,
         openModal,
         closeModal,
-        allTasks,
+        allTools,
         collapsed,
         collapseMenu,
       }}

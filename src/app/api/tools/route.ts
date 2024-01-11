@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/src/lib/prisma";
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/src/lib/auth";
-import TaskItem from "../../admin/Components/TaskItem/TaskItem";
+import ToolItem from "../../admin/Components/ToolItem/ToolItem";
 
 
 export async function POST(req: Request) {
@@ -64,12 +64,12 @@ export async function POST(req: Request) {
 
     
 if (user.email) {
-  const tasks = await prisma.tools.findUnique({
+  const Tools = await prisma.tools.findUnique({
     where: { toolUrl: toolUrl},
   });
  
   
-    if (tasks) {
+    if (Tools) {
       await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
@@ -124,11 +124,11 @@ if (user.email) {
     }
   
 
-    return NextResponse.json(tasks);
+    return NextResponse.json(Tools);
   }
   } catch (error) {
-    console.log("ERROR CREATING TASK: ", error);
-    return NextResponse.json({ error: "Error creating task", status: 500 });
+    console.log("ERROR CREATING Tool: ", error);
+    return NextResponse.json({ error: "Error creating Tool", status: 500 });
   }
 
 }
@@ -140,16 +140,16 @@ export async function GET(req: Request) {
 
     const user = session?.user || {};
 
-    const tasks = await prisma.tools.findMany({
+    const Tools = await prisma.tools.findMany({
       where: {
         Owner: user.email || '',
       },
     });
 
-    return NextResponse.json(tasks);
+    return NextResponse.json(Tools);
   } catch (error) {
-    console.log("ERROR GETTING TASKS: ", error);
-    return NextResponse.json({ error: "Error updating task", status: 500 });
+    console.log("ERROR GETTING ToolS: ", error);
+    return NextResponse.json({ error: "Error updating Tool", status: 500 });
   }
 }
 
@@ -167,7 +167,7 @@ export async function PUT(req: Request) {
       where: { toolUrl: toolUrl, }
     })
 
-    const task = await prisma.tools.update({
+    const Tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },
@@ -188,10 +188,10 @@ export async function PUT(req: Request) {
       },
     });
 
-    return NextResponse.json(task);
+    return NextResponse.json(Tool);
   } catch (error) {
-    console.log("ERROR UPDATING TASK: ", error);
-    return NextResponse.json({ error: "Error deleting task", status: 500 });
+    console.log("ERROR UPDATING Tool: ", error);
+    return NextResponse.json({ error: "Error deleting Tool", status: 500 });
   }
 }
 

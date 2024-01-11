@@ -27,7 +27,7 @@ interface Props {
 
 export default function Subs({ users }: Props) {
   const router = useRouter();
-  const { theme, allTasks, closeModal } = useGlobalState();
+  const { theme, allTools, closeModal } = useGlobalState();
 
 
   
@@ -46,13 +46,13 @@ export default function Subs({ users }: Props) {
   const handleChange = async (e: React.ChangeEvent<HTMLSelectElement>, email: string) => {
     const role = e.target.value;
 
-    const task = {
+    const Tool = {
       email,
       role,
     };
 
     try {
-      const res = await axios.put(`/api/admin/users`, task);
+      const res = await axios.put(`/api/admin/users`, Tool);
 
       if (res.data.error) {
         toast.error(res.data.error);
@@ -68,7 +68,7 @@ export default function Subs({ users }: Props) {
 
   return (
  
-     <TaskStyled theme={theme}>
+     <ToolStyled theme={theme}>
     <CreateContentStyled theme={theme}>
       <Table>
         <TableCaption>A list of your recent users.</TableCaption>
@@ -111,7 +111,7 @@ export default function Subs({ users }: Props) {
         </TableFooter>
       </Table>
       </CreateContentStyled>
-      </TaskStyled>
+      </ToolStyled>
    
   );
 }
@@ -197,7 +197,7 @@ const CreateContentStyled = styled.form`
   }
 `;
 
-const TaskStyled = styled.main`
+const ToolStyled = styled.main`
   position: relative;
   padding: 2rem;
   width: 100%;
@@ -236,7 +236,7 @@ const TaskStyled = styled.main`
     }
   }
 
-  .tasks {
+  .Tools {
     margin: 2rem 0;
   }
 
@@ -257,7 +257,7 @@ const TaskStyled = styled.main`
     }
   }
 
-  .create-task {
+  .create-Tool {
     display: flex;
     align-items: center;
     justify-content: center;
