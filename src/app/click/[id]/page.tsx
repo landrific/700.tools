@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   
 };
 
-
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
 
