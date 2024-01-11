@@ -1,5 +1,6 @@
 import prisma from "@/src/lib/prisma";
 
+import Error from "../../[id]/404";
 
 import { redirect } from 'next/navigation';
 
@@ -31,7 +32,9 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
     const url = tool?.website;
   redirect("https://" + url +"/?ref=700.tools");
-  } 
+  }  else {
+    return <Error />
+  }
 
 
 
