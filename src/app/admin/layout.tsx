@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { Metadata } from "next";
 import { Nunito } from "next/font/google";
 
 import prisma from "@/src/lib/prisma";
