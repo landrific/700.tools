@@ -12,9 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: 'https://cdn.700.tools/feature.jpg',
   },
-  twitter: {
-    images: 'https://cdn.700.tools/feature.jpg',
-  },
+
   
 };
 
@@ -27,6 +25,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
       toolUrl: params.id,
     },
   });
+
 
   if (tool && tool.website) {
     await prisma.tools.update({
@@ -54,9 +53,9 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
 
   return (
-    <>
-   
-    </>
-   
+    <div className="w-full">
+
+    </div>
+  
   )
 }

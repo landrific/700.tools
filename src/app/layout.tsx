@@ -40,9 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: 'https://cdn.700.tools/feature.jpg',
   },
-  twitter: {
-    images: 'https://cdn.700.tools/feature.jpg',
-  },
+  
 };
 
 export default function RootLayout({
