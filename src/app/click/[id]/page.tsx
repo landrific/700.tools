@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 };
 
-export default async function checkSubscription({ params }: { params: { id: any } }) {
+export default async function Click({ params }: { params: { id: any } }) {
 
 
   const tool = await prisma.tools.findUnique({

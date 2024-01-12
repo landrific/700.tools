@@ -38,7 +38,7 @@ interface Plan {
 
 
 
-const Shivam: React.FC = () => {
+const Collab: React.FC = () => {
 
   
   const searchParams = useSearchParams()
@@ -572,4 +572,4 @@ let currentProgress = 0;
   );
 }
 
-export default Shivam;
+export default Collab;

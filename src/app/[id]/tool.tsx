@@ -31,7 +31,7 @@ interface Plan {
 
 
 
-export default function toolID({ tool, user, ads }: Props) {
+export default function ToolID({ tool, user, ads }: Props) {
 
   
 
@@ -39,6 +39,7 @@ export default function toolID({ tool, user, ads }: Props) {
   const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
 
 
+ 
   const { updatetool } = useGlobalState();
   
   let status = '';

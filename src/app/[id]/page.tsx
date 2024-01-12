@@ -8,7 +8,7 @@ import Head from "next/head";
 
 
 
-export default async function checkSubscription({ params }: { params: { id: any } }) {
+export default async function ToolPage({ params }: { params: { id: any } }) {
 
 
 

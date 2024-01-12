@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Shivam from "./collab";
+import Collab from "./collab";
 
 export const metadata: Metadata = {
     title: 'Boringlaunch', 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   
   };
 
-export default async function checkSubscription({ params }: { params: { id: any } }) {
+export default async function Shivam({ params }: { params: { id: any } }) {
 
-    return <Shivam />
+    return <Collab />
   }
