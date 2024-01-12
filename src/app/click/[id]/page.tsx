@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default async function Click({ params }: { params: { id: any } }) {
 
 
-  const tool = await prisma.tools.findUnique({
+  const mytool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
     },
@@ -26,16 +26,17 @@ export default async function Click({ params }: { params: { id: any } }) {
 
 
   try {
-    if (tool && tool.website) {
+    if (mytool && mytool.website) {
       const tool = await prisma.tools.update({
         where: {toolUrl: params.id},
   
         data: {
           
-          Clicks: (tool.Clicks ?? 0) +1,
-          views: (tool.views ?? 0) + 1,
+          Clicks: (mytool.Clicks ?? 0) +1,
+          views: (mytool.views ?? 0) + 1,
         }
-      }),
+      })
+      
       await prisma.analytics.create({
         data: {
           Owner: tool?.Owner,
@@ -53,8 +54,8 @@ export default async function Click({ params }: { params: { id: any } }) {
 
   } finally {
 
-    if (tool && tool.website) {
-    const url = tool?.website;
+    if (mytool && mytool.website) {
+    const url = mytool?.website;
     redirect("https://" + url +"?ref=700.tools");
     }
 
