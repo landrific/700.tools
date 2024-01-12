@@ -58,17 +58,7 @@ export default function RootLayout({
 <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
 
-  <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-11394849231" />
-    <script>
-      {`
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          window.dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-        gtag('config', 'AW-11394849231');
-      `}
-    </script>
+  
     
       </head>
 
