@@ -63,12 +63,12 @@ export async function POST(req: Request) {
 
     
 if (user.email) {
-  const tools = await prisma.tools.findUnique({
+  const Tools = await prisma.tools.findUnique({
     where: { toolUrl: toolUrl},
   });
  
   
-    if (tools) {
+    if (Tools) {
       await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
@@ -122,11 +122,11 @@ if (user.email) {
     }
   
 
-    return NextResponse.json(tools);
+    return NextResponse.json(Tools);
   }
   } catch (error) {
-    console.log("ERROR CREATING tool: ", error);
-    return NextResponse.json({ error: "Error creating tool", status: 500 });
+    console.log("ERROR CREATING Tool: ", error);
+    return NextResponse.json({ error: "Error creating Tool", status: 500 });
   }
 
 }
@@ -146,8 +146,8 @@ export async function GET(req: Request) {
 
     return NextResponse.json(analytics);
   } catch (error) {
-    console.log("ERROR GETTING toolS: ", error);
-    return NextResponse.json({ error: "Error updating tool", status: 500 });
+    console.log("ERROR GETTING ToolS: ", error);
+    return NextResponse.json({ error: "Error updating Tool", status: 500 });
   }
 }
 
@@ -161,17 +161,17 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    const tool = await prisma.tools.findUnique({
+    const Tool = await prisma.tools.findUnique({
       where: { toolUrl: toolUrl, }
     })
 
-    const tool = await prisma.tools.update({
+    await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },
       data: {
         
-        Clicks: (tool?.Clicks ?? 0) + 1,
+        Clicks: (Tool?.Clicks ?? 0) + 1,
         
       },
     });
@@ -179,17 +179,17 @@ export async function PUT(req: Request) {
     await prisma.analytics.create({
       data: {
         
-        Owner: tool?.Owner,
+        Owner: Tool?.Owner,
         toolUrl: toolUrl,
         Clicks: 1,
         
       },
     });
 
-    return NextResponse.json(tool);
+    return NextResponse.json(Tool);
   } catch (error) {
-    console.log("ERROR UPDATING tool: ", error);
-    return NextResponse.json({ error: "Error deleting tool", status: 500 });
+    console.log("ERROR UPDATING Tool: ", error);
+    return NextResponse.json({ error: "Error deleting Tool", status: 500 });
   }
 }
 

@@ -172,7 +172,7 @@ export async function PUT(req: Request) {
       where: { toolUrl: toolUrl, }
     })
 
-    const tool = await prisma.tools.update({
+    await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },

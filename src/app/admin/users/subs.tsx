@@ -77,7 +77,7 @@ export default function Subs({ users }: Props) {
             <TableHead>Name</TableHead>
             <TableHead>Email</TableHead>
             <TableHead>Role</TableHead>
-            <TableHead>ToolName</TableHead>
+            <TableHead>toolName</TableHead>
             <TableHead className="text-right">CreatedAt</TableHead>
           </TableRow>
         </TableHeader>

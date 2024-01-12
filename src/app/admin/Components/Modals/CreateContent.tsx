@@ -8,8 +8,8 @@ import Button from "../Button/Button";
 import { add, plus } from "@/src/app/utils/Icons";
 
 function CreateContent() {
-  const [toolName, setToolName] = useState("");
-  const [toolUrl, setToolUrl] = useState("");
+  const [toolName, settoolName] = useState("");
+  const [toolUrl, settoolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState("");
   const [createdAt, setCreatedAt] = useState("");
@@ -21,9 +21,9 @@ function CreateContent() {
   const handleChange = (name: string) => (e: any) => {
     switch (name) {
       case "toolName":
-        setToolName(e.target.value);
+        settoolName(e.target.value);
         const urlTool = e.target.value.replace(/\b\s+\b/g, '-'); // Replace spaces with hyphens
-    setToolUrl(urlTool);
+    settoolUrl(urlTool);
         break;
         
         case "slogan":

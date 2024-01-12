@@ -42,8 +42,8 @@ export const Submit = () => {
   const { edgestore } = useEdgeStore();
 
   const [Owner, setOwner] = useState("");
-  const [toolName, setToolName] = useState("");
-  const [toolUrl, setToolUrl] = useState("");
+  const [toolName, settoolName] = useState("");
+  const [toolUrl, settoolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(localStorage.getItem('website'));
@@ -124,9 +124,9 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         break;
 
       case "toolName":
-        setToolName(e.target.value);
+        settoolName(e.target.value);
         const urlTool = e.target.value.replace(/\b\s+\b/g, '-'); // Replace spaces with hyphens
-    setToolUrl(urlTool);
+    settoolUrl(urlTool);
         break;
       case "slogan":
         setSlogan(e.target.value);
