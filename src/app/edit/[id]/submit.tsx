@@ -52,8 +52,8 @@ export const Submit = ({ tool, user, admin }: Props) => {
   const { edgestore } = useEdgeStore();
 
  
-  const [toolName, setToolName] = useState(tool.toolName);
-  const [toolUrl, setToolUrl] = useState(tool.toolUrl);
+  const [toolName, settoolName] = useState(tool.toolName);
+  const [toolUrl, settoolUrl] = useState(tool.toolUrl);
   const [slogan, setSlogan] = useState(tool.slogan);
   const [description, setDescription] = useState<string>(tool.description);
   const [website, setWebsite] = useState(tool.website);
@@ -128,7 +128,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
     switch (name) {
       case "toolName":
-        setToolName(e.target.value);
+        settoolName(e.target.value);
         
         break;
       case "slogan":
@@ -183,7 +183,7 @@ let currentProgress = 0;
     setisLoad(true);
      e.preventDefault();
   
-     const Tool = {
+     const tool = {
        toolName,
        toolUrl,
        slogan,
@@ -197,7 +197,7 @@ let currentProgress = 0;
      };
  
      try {
-       const res = await axios.post("/api/Tools", Tool);
+       const res = await axios.post("/api/tools", tool);
  
        if (res.data.error) {
          
@@ -206,7 +206,7 @@ let currentProgress = 0;
        }
  
        if (!res.data.error) {
-        toast.success("Tool created successfully.");
+        toast.success("tool created successfully.");
         
         
          setisLoad(false);
@@ -277,11 +277,11 @@ let currentProgress = 0;
     <Input
         type="text"
         id="toolName"
-        label="Tool Name"
+        label="tool Name"
         isRequired
         defaultValue={toolName}
         disabled={isLOAD}
-        placeholder="700 Tools"
+        placeholder="700 tools"
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -352,7 +352,7 @@ let currentProgress = 0;
     </span>
   }
         disabled={isLOAD}
-        placeholder="700 Tools: Founder tool showcase."
+        placeholder="700 tools: Founder tool showcase."
         name="slogan"
             onChange={handleChange("slogan")}
       />
@@ -529,7 +529,7 @@ let currentProgress = 0;
 
 
   <Button  type="submit" isLoading={isLOAD}
-          value="Add Tool">Update</Button>
+          value="Add tool">Update</Button>
           <center style={{fontSize:'14px'}}>To Update Website URL, contact us at support@700.tools</center>
 </div>
 </form>

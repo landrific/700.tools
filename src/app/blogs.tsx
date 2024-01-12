@@ -85,19 +85,19 @@ const sortedPosts = shuffledPosts.sort((a, b) => {
 
 
 
-const { updateTool } = useGlobalState();
+const { updatetool } = useGlobalState();
 
 
 const handleClicks = async (toolUrl: any) => {
 
-   const Tool = {
+   const tool = {
 
      toolUrl,    
      
    };
 
    try {
-    const res = await axios.put(`/api/Tools`, Tool);
+    const res = await axios.put(`/api/tools`, tool);
 
      
    } catch (error) {
@@ -121,7 +121,7 @@ const MAX_ITEMS = 700; // Maximum number of items to display
 const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
 const limitedPostsP = sortedPostsP.slice(0, MAX_ITEMS);
-const filteredPromotedTools = limitedPostsP.filter((tool) => tool.isPromoted);
+const filteredPromotedtools = limitedPostsP.filter((tool) => tool.isPromoted);
 
 const filteredPosts = limitedPosts.filter((post) =>
     
@@ -129,7 +129,7 @@ const filteredPosts = limitedPosts.filter((post) =>
      post.slogan.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
-  const limitToolName = (toolName: string): string => {
+  const limittoolName = (toolName: string): string => {
     const words = toolName.split(' ');
     if (words.length > 3) {
       return words.slice(0, 3).join(' ') + '...';
@@ -179,8 +179,8 @@ const filteredPosts = limitedPosts.filter((post) =>
 {limitedPosts.length > 0 ? (
   <div className="card-container" style={{marginTop:'10px'}}>
 
-  {filteredPromotedTools.length > 0 ? (
-             filteredPromotedTools.map((product) => (
+  {filteredPromotedtools.length > 0 ? (
+             filteredPromotedtools.map((product) => (
               
             
 
@@ -213,7 +213,7 @@ const filteredPosts = limitedPosts.filter((post) =>
              />
              <div className="card-content">
              
-               <h2 className="product-title">{limitToolName(product.toolName)}
+               <h2 className="product-title">{limittoolName(product.toolName)}
                {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" }
                </h2>
@@ -274,7 +274,7 @@ const filteredPosts = limitedPosts.filter((post) =>
              />
              <div className="card-content">
              
-               <h2 className="product-title">{limitToolName(product.toolName)}
+               <h2 className="product-title">{limittoolName(product.toolName)}
                {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" }
                </h2>

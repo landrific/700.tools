@@ -14,11 +14,11 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/src/lib/auth";
 import { PlusCircle } from 'lucide-react';
 import { Tabs, Tab } from "@nextui-org/react";
-import AllTools from './all';
+import Alltools from './all';
 
 
 
-export default async function MyTools() {
+export default async function Mytools() {
 
     const session = await getServerSession(authOptions);
 
@@ -32,7 +32,7 @@ export default async function MyTools() {
     }
   })
 
-  const allTools = await prisma.tools.findMany({
+  const alltools = await prisma.tools.findMany({
     orderBy: {
       createdAt: 'desc', // or 'desc' for descending order
     },
@@ -76,7 +76,7 @@ let status = '';
     status = 'Expired';
   }
 
-  const limitToolName = (toolName: string): string => {
+  const limittoolName = (toolName: string): string => {
     const words = toolName.split(' ');
     if (words.length > 3) {
       return words.slice(0, 3).join(' ') + '...';
@@ -109,7 +109,7 @@ let status = '';
     <div className="card-content">
     
     <h2 className="product-title" style={{ display: 'inline-block' }}>
-      {limitToolName(mytools.toolName)} 
+      {limittoolName(mytools.toolName)} 
       {mytools.isPromoted || mytools.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h2>
   
@@ -144,7 +144,7 @@ let status = '';
             style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}
 
           >
-            <PlusCircle /> Add Tool
+            <PlusCircle /> Add tool
           </Button>
 
           
@@ -161,7 +161,7 @@ let status = '';
       </div>
       <div className="relative flex justify-center text-xs uppercase">
         <span className="px-2 bg-background text-muted-foreground">
-          ALL TOOLS
+          ALL toolS
         </span>
       </div>
       </div>
@@ -169,7 +169,7 @@ let status = '';
 
 
 {admins?.role === "ADMIN" && (
-  <AllTools allTools={allTools} mytools={mytools} />
+  <Alltools alltools={alltools} mytools={mytools} />
 )}
 
   

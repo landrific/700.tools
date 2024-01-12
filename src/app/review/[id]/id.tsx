@@ -72,7 +72,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleAccept = async () => {
       
-       const Tool = {
+       const tool = {
          
          toolUrl,
          isAccepted: !tool.isAccepted,
@@ -81,7 +81,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
        };
    
        try {
-         const res = await axios.put(`/api/admin`, Tool);
+         const res = await axios.put(`/api/admin`, tool);
    
          if (res.data.error) {
            
@@ -90,7 +90,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
          }
    
          if (!res.data.error) {
-          toast.success("Tool Accepted.");
+          toast.success("tool Accepted.");
           
          }
          
@@ -105,7 +105,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
      const handleReject = async () => {
       
-      const Tool = {
+      const tool = {
         
         toolUrl,
         
@@ -114,7 +114,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, Tool);
+        const res = await axios.put(`/api/admin`, tool);
   
         if (res.data.error) {
           
@@ -123,7 +123,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("Tool Rejected.");
+         toast.success("tool Rejected.");
          
         }
         
@@ -139,7 +139,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
     const handleDelete = async () => {
       try {
         const res = await axios.delete(`/api/admin/${tool.toolUrl}`);
-        toast.success("Tool deleted");
+        toast.success("tool deleted");
   
         router.push("/mytools")
       } catch (error) {
@@ -151,7 +151,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handlePromoted = async () => {
       
-      const Tool = {
+      const tool = {
         
         toolUrl,
         isPromoted: !tool.isPromoted,
@@ -159,7 +159,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, Tool);
+        const res = await axios.put(`/api/admin`, tool);
   
         if (res.data.error) {
           
@@ -168,7 +168,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("Tool Accepted.");
+         toast.success("tool Accepted.");
          
         }
         
@@ -183,7 +183,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleVerified = async () => {
       
-      const Tool = {
+      const tool = {
         
         toolUrl,
         isVerified: !tool.isVerified,
@@ -191,7 +191,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, Tool);
+        const res = await axios.put(`/api/admin`, tool);
   
         if (res.data.error) {
           
@@ -200,7 +200,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("Tool Verified.");
+         toast.success("tool Verified.");
          
         }
         
@@ -242,7 +242,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
       
 
-       ToolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
+       toolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
        <strong>{tool?.toolName} </strong>
       {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'1px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h1>

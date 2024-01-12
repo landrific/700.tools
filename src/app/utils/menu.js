@@ -3,7 +3,7 @@ import { list, check, todo, home, trash, sandTimerIcon } from "./Icons";
 const menu = [
   {
     id: 1,
-    title: "All Tools",
+    title: "All tools",
     icon: home,
     link: "/tools",
   },

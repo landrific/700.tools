@@ -80,7 +80,7 @@ export async function Menu() {
         <Link href={"/mytools"}>
           <DropdownMenuItem>
             <Wrench  className="w-4 h-4 mr-2" />
-            <span>My Tools</span>
+            <span>My tools</span>
             
           </DropdownMenuItem>
           </Link>

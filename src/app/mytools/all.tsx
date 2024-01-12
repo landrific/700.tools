@@ -9,17 +9,17 @@ import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
 
 interface Props {
     
-     allTools: any[];
+     alltools: any[];
      mytools: any;
      
    }
 
-export default function AllTools({ allTools, mytools}: Props) {
+export default function Alltools({ alltools, mytools}: Props) {
 
     const [selected, setSelected] = React.useState('all');
 
 
-    const limitToolName = (toolName: string): string => {
+    const limittoolName = (toolName: string): string => {
         const words = toolName.split(' ');
         if (words.length > 3) {
           return words.slice(0, 3).join(' ') + '...';
@@ -31,21 +31,21 @@ export default function AllTools({ allTools, mytools}: Props) {
         setSelected(key);
       };
 
-      const countToolsByColumn = (columnName: string, columnValue: boolean) => {
-        return allTools.filter((tool) => tool[columnName] === columnValue).length;
+      const counttoolsByColumn = (columnName: string, columnValue: boolean) => {
+        return alltools.filter((tool) => tool[columnName] === columnValue).length;
       };
 
-      const countToolsByReffer = (refferValue: any) => {
-        return allTools.filter((tool) => tool.reffer === refferValue).length;
+      const counttoolsByReffer = (refferValue: any) => {
+        return alltools.filter((tool) => tool.reffer === refferValue).length;
       };
 
-      const countToolsByConditions = (...conditions: [string, any][]) => {
-        return allTools.filter((tool) =>
+      const counttoolsByConditions = (...conditions: [string, any][]) => {
+        return alltools.filter((tool) =>
           conditions.every(([columnName, columnValue]) => tool[columnName] === columnValue)
         ).length;
       };
     
-      const notAcceptedNotRejectedCount = countToolsByConditions(['isAccepted', false], ['isRejected', false]);
+      const notAcceptedNotRejectedCount = counttoolsByConditions(['isAccepted', false], ['isRejected', false]);
 
       
     return (
@@ -63,13 +63,13 @@ export default function AllTools({ allTools, mytools}: Props) {
           
           onSelectionChange={handleSelectionChange}
         >
-          <Tab key="all" title={"All (" + allTools.length + ")"} ></Tab>
-          <Tab key="accepted" title={"Accepted (" + countToolsByColumn('isAccepted', true)  + ")" }></Tab>
+          <Tab key="all" title={"All (" + alltools.length + ")"} ></Tab>
+          <Tab key="accepted" title={"Accepted (" + counttoolsByColumn('isAccepted', true)  + ")" }></Tab>
           <Tab key="pending" title={"Pending (" + notAcceptedNotRejectedCount  + ")" }></Tab>
-          <Tab key="rejected" title={"Rejected (" + countToolsByColumn('isRejected', true)  + ")" }></Tab>
-          <Tab key="promoted" title={"Promoted (" + countToolsByColumn('isPromoted', true)  + ")" }></Tab>
-          <Tab key="verified" title={"Verified ("  + countToolsByColumn('isVerified', true)  + ")" }></Tab>
-          <Tab key="paid" title={"Paid ("  + countToolsByReffer('PAID')  + ")" }></Tab>
+          <Tab key="rejected" title={"Rejected (" + counttoolsByColumn('isRejected', true)  + ")" }></Tab>
+          <Tab key="promoted" title={"Promoted (" + counttoolsByColumn('isPromoted', true)  + ")" }></Tab>
+          <Tab key="verified" title={"Verified ("  + counttoolsByColumn('isVerified', true)  + ")" }></Tab>
+          <Tab key="paid" title={"Paid ("  + counttoolsByReffer('PAID')  + ")" }></Tab>
         </Tabs>
             </div>
           </figure>
@@ -80,8 +80,8 @@ export default function AllTools({ allTools, mytools}: Props) {
   </ScrollArea>
       
 
-        {allTools.length > 0 ? (
-        allTools
+        {alltools.length > 0 ? (
+        alltools
           .filter((alltool) => {
             if (selected === 'all') {
               return alltool.toolUrl !== mytools?.toolUrl;
@@ -124,7 +124,7 @@ export default function AllTools({ allTools, mytools}: Props) {
     <div className="card-content">
     
     <h2 className="product-title" style={{ display: 'inline-block' }}>
-      {limitToolName(product.toolName)} 
+      {limittoolName(product.toolName)} 
       {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h2>
   
