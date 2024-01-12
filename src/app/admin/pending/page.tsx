@@ -8,4 +8,4 @@ function Page() {
   return <Tools title="Pending Tools" Tools={incompleteTools} />;
 }
 
-export default Page;
+export default Page; 
