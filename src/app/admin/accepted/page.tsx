@@ -9,4 +9,4 @@ function Page() {
   return <Tools title="Accepted Tools" Tools={completedTools} />;
 }
 
-export default Page; 
+export default Page;
