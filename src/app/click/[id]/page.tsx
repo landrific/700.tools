@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Newsletter', 
   description: 'Newsletter Page for users',
   openGraph: {
-    images: 'https://cdn.700.tools/feature.jpg',
+    images: '/feature.jpg',
   },
 
 };
