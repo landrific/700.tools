@@ -53,7 +53,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" type="image/x-icon" href="/favicon.png" />
-        <meta charSet="UTF-8"></meta>
+        <meta charSet="UTF-8" />
 
 <CrispProvider />
   <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
