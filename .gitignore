@@ -16,6 +16,8 @@
 #history
 /.history/
 
+#admin
+/.admin/
 
 # production
 /build
