@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { useGlobalState } from "@/src/app/admin/context/globalProvider";
+import { useGlobalState } from "@/src/app/context/globalProvider";
 import Tools from "../Components/Tools/Tools";
 
 function Page() {

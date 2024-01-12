@@ -17,7 +17,7 @@
 /.history/
 
 #admin
-/.admin/
+/src/app/admin
 
 # production
 /build

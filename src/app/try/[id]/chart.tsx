@@ -1,5 +1,5 @@
 "use client"
-import { useGlobalState } from "@/src/app/admin/context/globalProvider";
+import { useGlobalState } from "@/src/app/context/globalProvider";
 
 
 import { Card, AreaChart, Title, Text, Flex, Grid, Col, Metric } from '@tremor/react';
