@@ -21,7 +21,7 @@
 /admin
 admin
 src/app/admin
-src/app/admin/
+src/app/admin/*
 
 # production
 /build
