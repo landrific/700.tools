@@ -3,7 +3,7 @@ import { useGlobalState } from "@/src/app/admin/context/globalProvider";
 import React from "react";
 import styled from "styled-components";
 import CreateContent from "../Modals/CreateContent";
-import ToolItem from "../ToolItem/ToolItem";
+import ToolItem from '../ToolItem/ToolItem';
 import { add, plus, refresh} from "@/src/app/utils/Icons";
 import Modal from "../Modals/Modal";
 import Link from "next/link";
