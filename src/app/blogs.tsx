@@ -69,8 +69,12 @@ const sortedPostsP = shuffledPostsP.sort((a, b) => {
 const sortedPosts = shuffledPosts.sort((a, b) => {
   if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt)) {
     return -1; // New items come first
+  } else if (isNewProduct(b.createdAt) && !isNewProduct(a.createdAt)) {
+    return 1; // New items come next
   } else if (a.isVerified && !a.isPromoted && !b.isPromoted) {
     return -1; // Verified and non-promoted items come after new items
+  } else if (b.isVerified && !b.isPromoted && !a.isPromoted) {
+    return 1; // Verified items come next
   } else {
     // Randomize the order for other cases
     return Math.random() - 0.5;
