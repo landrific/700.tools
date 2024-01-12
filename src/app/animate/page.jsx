@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import styles from './Incrementer.module.css';
 
-const Incrementer = ({ targetValue }) => {
+const Incrementer = () => {
   const [currentValue, setCurrentValue] = useState(0);
+  const targetValue = 100;
 
   useEffect(() => {
     const incrementInterval = setInterval(() => {
@@ -13,7 +14,7 @@ const Incrementer = ({ targetValue }) => {
       } else {
         clearInterval(incrementInterval);
       }
-    }, 50);
+    }, 1);
 
     return () => {
       clearInterval(incrementInterval);
