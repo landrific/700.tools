@@ -16,7 +16,7 @@ export default async function ToolPage({ params }: { params: { id: any } }) {
 
   const user = session?.user || {};
 
-  const tool = await prisma.tools.findUnique({
+  const mytool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
       
@@ -39,16 +39,17 @@ export default async function ToolPage({ params }: { params: { id: any } }) {
   });
   
 
-  if (tool && tool.isAccepted) {
+  if (mytool && mytool.isAccepted) {
     const tool = await prisma.tools.update({
       where: {toolUrl: params.id},
 
       data: {
         
-        views: (tool.views ?? 0) + 1,
+        views: (mytool.views ?? 0) + 1,
       }
-    }),
-    await prisma.analytics.create({
+    })
+    
+    const add = await prisma.analytics.create({
       data: {
         Owner: tool?.Owner,
         toolUrl: params.id,
@@ -62,8 +63,8 @@ export default async function ToolPage({ params }: { params: { id: any } }) {
   return (
     <>
    
-    {tool ? (
- <ToolID user={user} tool={tool} ads={ads} />
+    {mytool ? (
+ <ToolID user={user} tool={mytool} ads={ads} />
 
     ) : (
       <Error />
