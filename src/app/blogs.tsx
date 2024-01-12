@@ -67,19 +67,16 @@ const sortedPostsP = shuffledPostsP.sort((a, b) => {
 });
 
 const sortedPosts = shuffledPosts.sort((a, b) => {
-  if (a.isVerified && !a.isPromoted && !b.isPromoted) {
-    return -1; // Verified and non-promoted items come first
-  } else if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt) ) {
-    return -1; // New items come next
-  } else if (!isNewProduct(a.createdAt) && isNewProduct(b.createdAt) && a.isVerified && b.isVerified && !a.isPromoted && !b.isPromoted) {
-    return 1; // Non-new items come after new items
-  } else if (b.isVerified && !b.isPromoted && !a.isPromoted) {
-    return 1; // Verified items come next
-  }  else {
+  if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt)) {
+    return -1; // New items come first
+  } else if (a.isVerified && !a.isPromoted && !b.isPromoted) {
+    return -1; // Verified and non-promoted items come after new items
+  } else {
     // Randomize the order for other cases
     return Math.random() - 0.5;
   }
 });
+
 
 
 
