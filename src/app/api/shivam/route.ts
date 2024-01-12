@@ -58,7 +58,7 @@ export async function POST(req: Request) {
  
   
     if (tools) {
-      await prisma.tools.update({
+      const tool = await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
           
@@ -144,7 +144,7 @@ export async function PUT(req: Request) {
       where: { toolUrl: toolUrl, }
     })
 
-    await prisma.tools.update({
+    const tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },

@@ -40,7 +40,7 @@ export default async function ToolPage({ params }: { params: { id: any } }) {
   
 
   if (tool && tool.isAccepted) {
-    await prisma.tools.update({
+    const tool = await prisma.tools.update({
       where: {toolUrl: params.id},
 
       data: {

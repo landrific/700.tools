@@ -69,7 +69,7 @@ if (user.email) {
  
   
     if (tools) {
-      await prisma.tools.update({
+      const tool = await prisma.tools.update({
         where: { Owner: user?.email },
         data: {
           toolName,
@@ -172,7 +172,7 @@ export async function PUT(req: Request) {
       where: { toolUrl: toolUrl, }
     })
 
-    await prisma.tools.update({
+    const tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },

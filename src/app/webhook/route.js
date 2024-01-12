@@ -77,7 +77,7 @@ if (order_name.startsWith('subscription_')) {
    
    });
 
-   const update = await prisma.tools.update({
+   const update = const tool = await prisma.tools.update({
     where: {
       Owner: attributes['user_email'],
     },

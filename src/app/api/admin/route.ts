@@ -31,7 +31,7 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    await prisma.tools.update({
+    const tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },

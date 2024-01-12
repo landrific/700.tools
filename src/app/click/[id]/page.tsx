@@ -27,7 +27,7 @@ export default async function Click({ params }: { params: { id: any } }) {
 
   try {
     if (tool && tool.website) {
-      await prisma.tools.update({
+      const tool = await prisma.tools.update({
         where: {toolUrl: params.id},
   
         data: {
