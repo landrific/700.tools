@@ -140,7 +140,7 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    const tool = await prisma.tools.findUnique({
+    const mytool = await prisma.tools.findUnique({
       where: { toolUrl: toolUrl, }
     })
 
@@ -150,7 +150,7 @@ export async function PUT(req: Request) {
       },
       data: {
         
-        Clicks: (tool?.Clicks ?? 0) + 1,
+        Clicks: (mytool?.Clicks ?? 0) + 1,
         
       },
     });
