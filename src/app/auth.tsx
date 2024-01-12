@@ -46,7 +46,7 @@ export const VisitButton = ({tool}: Props) => {
     if (tool) {
       
      
-      const tool = await prisma.tools.update({
+     await prisma.tools.update({
         where: {
           toolUrl: toolUrl,
         },
