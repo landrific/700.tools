@@ -1,6 +1,4 @@
 "use client"
-import { useGlobalState } from "@/src/app/context/globalProvider";
-
 
 import { Card, AreaChart, Title, Text, Flex, Grid, Col, Metric } from '@tremor/react';
 import { Tabs, Tab } from "@nextui-org/react";
