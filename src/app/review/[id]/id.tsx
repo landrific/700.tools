@@ -72,7 +72,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleAccept = async () => {
       
-       const tool = {
+       const mytool = {
          
          toolUrl,
          isAccepted: !tool.isAccepted,
@@ -81,7 +81,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
        };
    
        try {
-         const res = await axios.put(`/api/admin`, tool);
+         const res = await axios.put(`/api/admin`, mytool);
    
          if (res.data.error) {
            
@@ -105,7 +105,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
      const handleReject = async () => {
       
-      const tool = {
+      const mytool = {
         
         toolUrl,
         
@@ -114,7 +114,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, tool);
+        const res = await axios.put(`/api/admin`, mytool);
   
         if (res.data.error) {
           
@@ -151,7 +151,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handlePromoted = async () => {
       
-      const tool = {
+      const mytool = {
         
         toolUrl,
         isPromoted: !tool.isPromoted,
@@ -159,7 +159,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, tool);
+        const res = await axios.put(`/api/admin`, mytool);
   
         if (res.data.error) {
           
@@ -183,7 +183,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleVerified = async () => {
       
-      const tool = {
+      const mytool = {
         
         toolUrl,
         isVerified: !tool.isVerified,
@@ -191,7 +191,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, tool);
+        const res = await axios.put(`/api/admin`, mytool);
   
         if (res.data.error) {
           
