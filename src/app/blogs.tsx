@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from "axios";
 
 import Link from 'next/link';
@@ -26,6 +26,7 @@ interface Props {
 const BlogsPage = ({ posts }: Props) => {
 
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [visibleItems, setVisibleItems] = useState<number>(50);
 
   const handleSearchInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
@@ -67,37 +68,55 @@ const sortedPostsP = shuffledPostsP.sort((a, b) => {
 });
 
 const sortedPosts = shuffledPosts.sort((a, b) => {
-  if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt)) {
-    return -1; // New items come first
-  } else if (isNewProduct(b.createdAt) && !isNewProduct(a.createdAt)) {
-    return 1; // New items come next
-  } else if (a.isVerified && !a.isPromoted && !b.isPromoted) {
-    return -1; // Verified and non-promoted items come after new items
+  if (a.isVerified && !a.isPromoted && !b.isPromoted) {
+    return -1; // Verified and non-promoted items come first
   } else if (b.isVerified && !b.isPromoted && !a.isPromoted) {
     return 1; // Verified items come next
+  } else if (isNewProduct(a.createdAt) && !isNewProduct(b.createdAt) ) {
+    return -1; // New items come next
+  } else if (!isNewProduct(a.createdAt) && isNewProduct(b.createdAt) && a.isVerified && b.isVerified && !a.isPromoted && !b.isPromoted) {
+    return 1; // Non-new items come after new items
   } else {
     // Randomize the order for other cases
     return Math.random() - 0.5;
   }
 });
 
+useEffect(() => {
+  // Add a scroll event listener
+  const handleScroll = () => {
+    const scrollPosition = window.scrollY + window.innerHeight;
+    const totalHeight = document.documentElement.scrollHeight;
+
+    // Load more items when the user is close to the bottom (adjust the threshold as needed)
+    if (scrollPosition >= totalHeight - 800 && visibleItems < posts.length) {
+      setVisibleItems((prevVisibleItems) => prevVisibleItems + 100); // Adjust as needed
+    }
+  };
+
+  // Attach the event listener
+  window.addEventListener('scroll', handleScroll);
+
+  // Clean up the event listener on component unmount
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+  };
+}, [visibleItems, posts.length]);
 
 
-
-
-const { updatetool } = useGlobalState();
+const { updateTool } = useGlobalState();
 
 
 const handleClicks = async (toolUrl: any) => {
 
-   const tool = {
+   const Tool = {
 
      toolUrl,    
      
    };
 
    try {
-    const res = await axios.put(`/api/tools`, tool);
+    const res = await axios.put(`/api/Tools`, Tool);
 
      
    } catch (error) {
@@ -114,22 +133,27 @@ const XTWT = (
   
 );
 
-const MAX_ITEMS = 700; // Maximum number of items to display
+
+// Function to load more products
+  const loadMore = () => {
+    // Increment the visibleItems state by the desired number
+    setVisibleItems((prevVisibleItems) => prevVisibleItems + 100); // Adjust as needed
+  };
 
 
+const limitedPosts = sortedPosts.slice(0, visibleItems);
 
-const limitedPosts = sortedPosts.slice(0, MAX_ITEMS);
 
-const limitedPostsP = sortedPostsP.slice(0, MAX_ITEMS);
-const filteredPromotedtools = limitedPostsP.filter((tool) => tool.isPromoted);
+const limitedPostsP = sortedPostsP.slice(0, visibleItems);
+const filteredPromotedTools = limitedPostsP.filter((tool) => tool.isPromoted);
 
 const filteredPosts = limitedPosts.filter((post) =>
     
     (post.toolName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-     post.slogan.toLowerCase().includes(searchQuery.toLowerCase()))
+     post.slogan?.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
-  const limittoolName = (toolName: string): string => {
+  const limitToolName = (toolName: string): string => {
     const words = toolName.split(' ');
     if (words.length > 3) {
       return words.slice(0, 3).join(' ') + '...';
@@ -179,12 +203,12 @@ const filteredPosts = limitedPosts.filter((post) =>
 {limitedPosts.length > 0 ? (
   <div className="card-container" style={{marginTop:'10px'}}>
 
-  {filteredPromotedtools.length > 0 ? (
-             filteredPromotedtools.map((product) => (
+  {filteredPromotedTools.length > 0 && (
+             filteredPromotedTools.map((product) => (
               
             
 
-       <Link target='_blank' onClick={() => handleClicks(product.toolUrl)} className="product-card-wrapper card" key={product.id} href={`https://${product.website}?ref=700.tools`}>
+       <Link target='_blank' onClick={() => handleClicks(product.toolUrl)} className="product-card-wrapper card" key={product.id} href={`https://${product.website}/?ref=700.tools`}>
          
  
  <div className="promoted-badge">
@@ -209,11 +233,13 @@ const filteredPosts = limitedPosts.filter((post) =>
                
                alt={product.toolName}
                height={80}
-               width={80}
+                    width={80}
+                    priority
+                    style={{maxHeight:'80px', maxWidth:'80px'}}
              />
              <div className="card-content">
              
-               <h2 className="product-title">{limittoolName(product.toolName)}
+               <h2 className="product-title">{limitToolName(product.toolName)}
                {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" }
                </h2>
@@ -229,15 +255,11 @@ const filteredPosts = limitedPosts.filter((post) =>
       
 
           ))
-          ) : (
-   <div className="no-items-found">
- 
-     <Image src="/nop.png" alt='no-product' height={320} width={320} />
-   </div>
- )}
+          )}
 
   {filteredPosts.length > 0 ? (
-             filteredPosts.map((product) => (
+             
+              filteredPosts.slice(0, visibleItems).map((product) => (
               
        <Link className="product-card-wrapper card" key={product.id} href={`/${product.toolUrl}`}>
          
@@ -270,11 +292,13 @@ const filteredPosts = limitedPosts.filter((post) =>
                
                alt={product.toolName}
                height={80}
-               width={80}
+                    width={80}
+                    priority
+                    style={{maxHeight:'80px', maxWidth:'80px'}}
              />
              <div className="card-content">
              
-               <h2 className="product-title">{limittoolName(product.toolName)}
+               <h2 className="product-title">{limitToolName(product.toolName)}
                {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" }
                </h2>
@@ -286,7 +310,11 @@ const filteredPosts = limitedPosts.filter((post) =>
  
  
           </Link>
+
           ))
+
+         
+          
           ) : (
    <div className="no-items-found">
  
@@ -294,16 +322,19 @@ const filteredPosts = limitedPosts.filter((post) =>
    </div>
  )}
  
+
+
         </div>
 ) : (
   <div className="no-items-found" style={{marginTop:'15px'}}>
- 
-     <Image src="/welcome.png" alt='no-product' height={320} width={320} />
+     <Image src="/welcome.png" loading='eager' priority alt='no-product' height={320} width={320} />
    </div>
 )}
     
 
+    
   
+          
 
     </div>
 

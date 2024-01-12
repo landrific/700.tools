@@ -1,9 +1,9 @@
 
 import Chart from "./chart";
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 
 export const metadata = {
   title: "Analytics - 700.tools",

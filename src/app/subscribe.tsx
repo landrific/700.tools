@@ -2,7 +2,7 @@
 
 import React from "react";
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure} from "@nextui-org/react";
-import { SignUpFormReact } from "@/src/components/newsletter";
+import { SignUpFormReact } from "@/components/newsletter";
 
 import { Mails } from "lucide-react";
 export default function Newslett() {

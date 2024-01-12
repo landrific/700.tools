@@ -11,21 +11,21 @@ import { PlusCircle, XCircle } from "lucide-react";
 
 import {Tabs, Tab, Textarea} from "@nextui-org/react"; 
 
-import RichTextEditor from '@/src/components/RichTextEditor';
+import RichTextEditor from '@/components/RichTextEditor';
 import Image from "next/image";
 
 import './styles.css'
 
 import {Button, Input} from "@nextui-org/react";
-import { SingleImageDropzone } from "@/src/components/single-image-dropzone";
-import { useEdgeStore } from "@/src/lib/edgestore";
+import { SingleImageDropzone } from "@/components/single-image-dropzone";
+import { useEdgeStore } from "@/lib/edgestore";
 
 import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/react";
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { useRouter } from 'next/navigation'
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 import {CircularProgress} from "@nextui-org/react";
 
 interface Plan {
@@ -52,8 +52,8 @@ export const Submit = ({ tool, user, admin }: Props) => {
   const { edgestore } = useEdgeStore();
 
  
-  const [toolName, settoolName] = useState(tool.toolName);
-  const [toolUrl, settoolUrl] = useState(tool.toolUrl);
+  const [toolName, setToolName] = useState(tool.toolName);
+  const [toolUrl, setToolUrl] = useState(tool.toolUrl);
   const [slogan, setSlogan] = useState(tool.slogan);
   const [description, setDescription] = useState<string>(tool.description);
   const [website, setWebsite] = useState(tool.website);
@@ -128,7 +128,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
     switch (name) {
       case "toolName":
-        settoolName(e.target.value);
+        setToolName(e.target.value);
         
         break;
       case "slogan":
@@ -183,7 +183,7 @@ let currentProgress = 0;
     setisLoad(true);
      e.preventDefault();
   
-     const tool = {
+     const Tool = {
        toolName,
        toolUrl,
        slogan,
@@ -197,7 +197,7 @@ let currentProgress = 0;
      };
  
      try {
-       const res = await axios.post("/api/tools", tool);
+       const res = await axios.post("/api/Tools", Tool);
  
        if (res.data.error) {
          
@@ -206,7 +206,7 @@ let currentProgress = 0;
        }
  
        if (!res.data.error) {
-        toast.success("tool created successfully.");
+        toast.success("Tool created successfully.");
         
         
          setisLoad(false);
@@ -277,11 +277,11 @@ let currentProgress = 0;
     <Input
         type="text"
         id="toolName"
-        label="tool Name"
+        label="Tool Name"
         isRequired
         defaultValue={toolName}
         disabled={isLOAD}
-        placeholder="700 tools"
+        placeholder="700 Tools"
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -352,7 +352,7 @@ let currentProgress = 0;
     </span>
   }
         disabled={isLOAD}
-        placeholder="700 tools: Founder tool showcase."
+        placeholder="700 Tools: Founder tool showcase."
         name="slogan"
             onChange={handleChange("slogan")}
       />
@@ -529,7 +529,7 @@ let currentProgress = 0;
 
 
   <Button  type="submit" isLoading={isLOAD}
-          value="Add tool">Update</Button>
+          value="Add Tool">Update</Button>
           <center style={{fontSize:'14px'}}>To Update Website URL, contact us at support@700.tools</center>
 </div>
 </form>

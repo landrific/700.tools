@@ -2,12 +2,12 @@ import { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-import { cn } from "@/src/lib/utils"
+import { cn } from "@/lib/utils"
 import { button } from "@nextui-org/react" 
 import { UserAuthForm } from "./user-auth-form"
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation"
 export const metadata: Metadata = {
   title: "Login",

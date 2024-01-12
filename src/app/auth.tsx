@@ -1,5 +1,5 @@
 'use client'
-import prisma from '@/src/lib/prisma';
+import prisma from "@/lib/prisma";
 
 import { signIn, signOut } from 'next-auth/react'
 
@@ -7,7 +7,7 @@ import { signIn, signOut } from 'next-auth/react'
 import { Button } from '@nextui-org/button';
 
 import { ExternalLink, LogOut, Sparkles } from 'lucide-react';
-import { DropdownMenuItem } from '../components/ui/dropdown-menu';
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 
 
 export const LoginButton = () => {
@@ -46,7 +46,7 @@ export const VisitButton = ({tool}: Props) => {
     if (tool) {
       
      
-     await prisma.tools.update({
+      await prisma.tools.update({
         where: {
           toolUrl: toolUrl,
         },

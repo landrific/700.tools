@@ -1,24 +1,24 @@
 
 
 import { NextResponse } from "next/server";
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 
 export async function GET(req: Request) {
   try {
     
 
-    const tools = await prisma.tools.findMany({
+    const Tools = await prisma.tools.findMany({
       where: {
         
       },
     });
 
-    return NextResponse.json(tools);
+    return NextResponse.json(Tools);
   } catch (error) {
-    console.log("ERROR GETTING toolS: ", error);
-    return NextResponse.json({ error: "Error updating tool", status: 500 });
+    console.log("ERROR GETTING ToolS: ", error);
+    return NextResponse.json({ error: "Error updating Tool", status: 500 });
   }
 }
 
@@ -31,7 +31,7 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    const tool = await prisma.tools.update({
+    const Tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },
@@ -45,9 +45,9 @@ export async function PUT(req: Request) {
       },
     });
 
-    return NextResponse.json(tool);
+    return NextResponse.json(Tool);
   } catch (error) {
-    console.log("ERROR UPDATING tool: ", error);
-    return NextResponse.json({ error: "Error deleting tool", status: 500 });
+    console.log("ERROR UPDATING Tool: ", error);
+    return NextResponse.json({ error: "Error deleting Tool", status: 500 });
   }
 }

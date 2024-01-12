@@ -1,9 +1,10 @@
 
 
 import { NextResponse } from "next/server";
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
+import ToolItem from "../../admin/Components/ToolItem/ToolItem";
 
 
 export async function POST(req: Request) {
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
 
     if (!toolName) {
       return NextResponse.json({
-        error: "Missing toolName fields",
+        error: "Missing ToolName fields",
         status: 400,
       });
     }
@@ -69,7 +70,7 @@ if (user.email) {
  
   
     if (Tools) {
-      const tool = await prisma.tools.update({
+      await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
           toolName,
@@ -161,17 +162,17 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    const Tool = await prisma.tools.findUnique({
+    const tool = await prisma.tools.findUnique({
       where: { toolUrl: toolUrl, }
     })
 
-    const tool = await prisma.tools.update({
+    const Tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },
       data: {
         
-        Clicks: (Tool?.Clicks ?? 0) + 1,
+        Clicks: (tool?.Clicks ?? 0) + 1,
         
       },
     });
@@ -179,7 +180,7 @@ export async function PUT(req: Request) {
     await prisma.analytics.create({
       data: {
         
-        Owner: Tool?.Owner,
+        Owner: tool?.Owner,
         toolUrl: toolUrl,
         Clicks: 1,
         

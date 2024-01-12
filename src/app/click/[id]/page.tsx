@@ -1,4 +1,4 @@
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 
 import Error from "../../[id]/404";
 
@@ -10,15 +10,16 @@ export const metadata: Metadata = {
   title: 'Newsletter', 
   description: 'Newsletter Page for users',
   openGraph: {
-    images: '/feature.jpg',
+    images: 'https://cdn.700.tools/feature.jpg',
   },
 
+  
 };
 
-export default async function Click({ params }: { params: { id: any } }) {
+export default async function checkSubscription({ params }: { params: { id: any } }) {
 
 
-  const mytool = await prisma.tools.findUnique({
+  const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
     },
@@ -26,17 +27,16 @@ export default async function Click({ params }: { params: { id: any } }) {
 
 
   try {
-    if (mytool && mytool.website) {
-      const tool = await prisma.tools.update({
+    if (tool && tool.website) {
+      await prisma.tools.update({
         where: {toolUrl: params.id},
   
         data: {
           
-          Clicks: (mytool.Clicks ?? 0) +1,
-          views: (mytool.views ?? 0) + 1,
+          Clicks: (tool.Clicks ?? 0) +1,
+          views: (tool.views ?? 0) + 1,
         }
-      })
-      
+      }),
       await prisma.analytics.create({
         data: {
           Owner: tool?.Owner,
@@ -54,9 +54,9 @@ export default async function Click({ params }: { params: { id: any } }) {
 
   } finally {
 
-    if (mytool && mytool.website) {
-    const url = mytool?.website;
-    redirect("https://" + url +"?ref=700.tools");
+    if (tool && tool.website) {
+    const url = tool?.website;
+    redirect("https://" + url +"/?ref=700.tools");
     }
 
   }

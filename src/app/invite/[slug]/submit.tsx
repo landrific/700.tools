@@ -11,7 +11,7 @@ import { PlusCircle, XCircle } from "lucide-react";
 
 import {Tabs, Tab, Textarea} from "@nextui-org/react"; 
 
-import RichTextEditor from '@/src/components/RichTextEditor';
+import RichTextEditor from '@/components/RichTextEditor';
 
 
 import './styles.css'
@@ -25,15 +25,15 @@ import {Switch} from "@nextui-org/react";
 
 
 import {Button, Input} from "@nextui-org/react";
-import { SingleImageDropzone } from "@/src/components/single-image-dropzone";
-import { useEdgeStore } from "@/src/lib/edgestore";
+import { SingleImageDropzone } from "@/components/single-image-dropzone";
+import { useEdgeStore } from "@/lib/edgestore";
 
 import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/react";
 
 import { AddIcon, QuestionIcon } from "@chakra-ui/icons";
 import { useRouter } from 'next/navigation'
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 import {CircularProgress} from "@nextui-org/react";
 
 interface Plan {
@@ -55,8 +55,8 @@ export const Submit = ({ reffer }: Props) => {
   const { edgestore } = useEdgeStore();
 
  
-  const [toolName, settoolName] = useState("");
-  const [toolUrl, settoolUrl] = useState("");
+  const [toolName, setToolName] = useState("");
+  const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(localStorage.getItem('website'));
@@ -132,9 +132,9 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
     switch (name) {
       case "toolName":
-        settoolName(e.target.value.replace(/^( )+/, ''));
-        const urltool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
-    settoolUrl(urltool);
+        setToolName(e.target.value.replace(/^( )+/, ''));
+        const urlTool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
+    setToolUrl(urlTool);
         break;
       case "slogan":
         setSlogan(e.target.value);
@@ -206,7 +206,7 @@ const currentDate = new Date();
      e.preventDefault();
    
  
-     const tool = {
+     const Tool = {
        toolName,
        toolUrl,
        slogan,
@@ -222,7 +222,7 @@ const currentDate = new Date();
      };
  
      try {
-       const res = await axios.post("/api/invite", tool);
+       const res = await axios.post("/api/data", Tool);
  
        if (res.data.error) {
          
@@ -231,7 +231,7 @@ const currentDate = new Date();
        }
  
        if (!res.data.error) {
-        toast.success("tool created successfully.");
+        toast.success("Tool created successfully.");
         
          setisLoad(false);
          router.push('/mytools');
@@ -298,10 +298,10 @@ const currentDate = new Date();
     <Input
         type="text"
         id="toolName"
-        label="tool Name"
+        label="Tool Name"
         isRequired
         disabled={isLOAD}
-        placeholder="700 tools"
+        placeholder="700 Tools"
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -371,7 +371,7 @@ const currentDate = new Date();
     </span>
   }
         disabled={isLOAD}
-        placeholder="700 tools: Founder tool showcase."
+        placeholder="700 Tools: Founder tool showcase."
         name="slogan"
             onChange={handleChange("slogan")}
       />
@@ -549,7 +549,7 @@ const currentDate = new Date();
 
 
   <Button  type="submit" isLoading={isLOAD}
-          value="Add tool">Create</Button>
+          value="Add Tool">Create</Button>
 </div>
 </form>
 

@@ -11,7 +11,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/src/components/ui/alert"
+} from "@/components/ui/alert"
 
 
 export default function DatePage() {

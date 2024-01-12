@@ -1,5 +1,5 @@
 
-import prisma from '@/src/lib/prisma';
+import prisma from '@/lib/prisma';
 import Link from 'next/link';
 import { differenceInDays, parse } from 'date-fns';
 import React from 'react';
@@ -11,14 +11,14 @@ import "./style.css"
 import './ProductCard.css';
 
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 import { PlusCircle } from 'lucide-react';
 import { Tabs, Tab } from "@nextui-org/react";
-import Alltools from './all';
+import AllTools from './all';
 
 
 
-export default async function Mytools() {
+export default async function MyTools() {
 
     const session = await getServerSession(authOptions);
 
@@ -26,32 +26,42 @@ export default async function Mytools() {
 
 
 
-  const mytools = await prisma.tools.findUnique({
+  const mytools = await prisma.tools.findMany({
     where: {
         Owner: user.email || '',
     }
   })
 
-  const alltools = await prisma.tools.findMany({
+  const allTools = await prisma.tools.findMany({
     orderBy: {
       createdAt: 'desc', // or 'desc' for descending order
     },
   });
   
 
-  const checkstatus = (tool: any) => {
-    // Your logic to determine the status based on the tool URL
-    // Replace this with your actual logic
-    if (tool.isAccepted) {
+  const checkStatus = (tool: any) => {
+    if (new Date(tool?.paidTo) < new Date()) {
+      return 'Expired';
+    } else if (tool.isAccepted) {
       return 'Accepted';
-    } else if (tool.Rejected) {
+    } else if (tool.isRejected) {
       return 'Rejected';
     } else {
       return 'In Review';
     }
   };
-
+  const getStatusBadgeStyle = (tool: any) => {
+    const status = checkStatus(tool);
   
+    return {
+      backgroundColor: getStatusColor(status),
+      fontWeight: "18px",
+      width: 'fit-content',
+      color: 'black',
+      padding: '2px 15px 2px 15px',
+      borderRadius: '50px',
+    };
+  };
 
   const admins = await prisma.users.findUnique({
     where: {
@@ -59,24 +69,7 @@ export default async function Mytools() {
     }
   })
 
-
-let status = '';
-
- 
-    if (mytools?.isAccepted) {
-      status = 'Accepted';
-    } else if (mytools?.isRejected) {
-      status = 'Rejected';
-    } else {
-      status = 'In Review';
-    } 
-  
-
-  if (mytools?.paidTo && (mytools?.paidTo) < new Date()) {
-    status = 'Expired';
-  }
-
-  const limittoolName = (toolName: string): string => {
+  const limitToolName = (toolName: string): string => {
     const words = toolName.split(' ');
     if (words.length > 3) {
       return words.slice(0, 3).join(' ') + '...';
@@ -89,71 +82,51 @@ let status = '';
     <>
     <div className="items-center justify-center w-full" style={{ marginTop: '10px' }}>
     
+    {mytools && mytools.length > 0 ? (
+          <>
+            <p>Click on a tool to Edit</p> <br />
 
-    
-    
-    {mytools ? (
-      <>
-      <p>Click on tool to Edit</p> <br />
-
-      <Link key={mytools.toolUrl} className="card-container" style={{marginTop:'10px', width:'100%'}} href={"/edit/" + mytools.toolUrl} >
-    
-
-    <div className="products">
-    <Image
-      src={mytools.imageURL}
-      alt={mytools.toolName}
-      height={80}
-      width={80}
-    />
-    <div className="card-content">
-    
-    <h2 className="product-title" style={{ display: 'inline-block' }}>
-      {limittoolName(mytools.toolName)} 
-      {mytools.isPromoted || mytools.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
-     : "" } </h2>
-  
-  
-      <p className="product-slogan">{mytools.slogan}</p>
-
-      <span style={{
-          backgroundColor: getStatusColor(new Date(mytools.paidTo) < new Date() ? 'Expired' : (mytools.isAccepted ? 'Accepted' : (mytools.isRejected ? 'Rejected' : 'In Review'))),
-          fontWeight: "18px",
-          width: 'fit-content',
-          color:'black',
-          padding: '2px 15px 2px 15px',
-          borderRadius: '50px',
-        }}>
-          {new Date(mytools.paidTo) < new Date() ? 'Expired' : (mytools.isAccepted ? 'Accepted' : (mytools.isRejected ? 'Rejected' : 'In Review'))}
-        </span>
-
-    </div>
-
-    
-  </div>
+            {mytools.map((tool) => (
+              <Link key={tool.toolUrl} className="card-container" style={{ marginTop: '10px', width: '100%' }} href={"/edit/" + tool.toolUrl}>
+                <div className="products">
+                  <Image
+                    src={tool.imageURL || ''}
+                    alt={tool.toolName}
+                    height={80}
+                    width={80}
+                    priority
+                    style={{maxHeight:'80px', maxWidth:'80px'}}
+                  />
+                  <div className="card-content">
+                    <h2 className="product-title" style={{ display: 'inline-block' }}>
+                      {limitToolName(tool.toolName)}
+                      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '3px', display: 'inline' }} alt='' width={20} height={20} />
+                        : ""}
+                    </h2>
+                    <p className="product-slogan">{tool.slogan}</p>
+                    <span style={getStatusBadgeStyle(tool)}>
+  {checkStatus(tool)}
+</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </>
+        ) : (
+          <div className="no-items-found">
+            <Link key="create" href={'/add'}>
+              <Button
+                radius="full"
+                style={{ width: '100%', backgroundColor: '#2589c5', color: 'white', marginBottom: '3px' }}
+              >
+                <PlusCircle /> Add Tool
+              </Button>
+            </Link>
+            <Image src="/nop.png" alt='no-product' height={320} width={320} />
+          </div>
+        )}
 
 
-</Link>
-
- </>
-    ) : (
-        <div className="no-items-found">
-<Link key="create" href={'/add'}>
-          <Button
-            radius="full"
-            style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}
-
-          >
-            <PlusCircle /> Add tool
-          </Button>
-
-          
-        </Link>
-
-    <Image src="/nop.png" alt='no-product' height={320} width={320} />
-  </div>
-    )}
-    
     {admins?.role === "ADMIN" && (
       <div className="relative" style={{ marginTop:'20px', marginBottom:'10px'}}>
       <div className="absolute inset-0 flex items-center">
@@ -161,7 +134,7 @@ let status = '';
       </div>
       <div className="relative flex justify-center text-xs uppercase">
         <span className="px-2 bg-background text-muted-foreground">
-          ALL toolS
+          ALL TOOLS
         </span>
       </div>
       </div>
@@ -169,7 +142,7 @@ let status = '';
 
 
 {admins?.role === "ADMIN" && (
-  <Alltools alltools={alltools} mytools={mytools} />
+  <AllTools allTools={allTools} mytools={mytools} />
 )}
 
   

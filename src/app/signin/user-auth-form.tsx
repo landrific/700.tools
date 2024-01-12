@@ -3,12 +3,12 @@
 import * as React from "react"
 
 
-import { Icons } from "@/src/components/icons"
+import { Icons } from "@/components/icons"
 
-import { Button } from "@/src/components/ui/button"
+import { Button } from "@/components/ui/button"
 
 import { Input } from "@nextui-org/react"
-import { Label } from "@/src/components/ui/label"
+import { Label } from "@/components/ui/label"
 import { useSearchParams, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 

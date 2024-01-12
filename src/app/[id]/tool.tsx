@@ -9,7 +9,7 @@ import { Badge, Button, Chip } from '@nextui-org/react';
 import { ArrowRightCircle, ChevronLeftCircle, ChevronRightCircle, ExternalLink } from 'lucide-react';
 import Error from './404';
 import Image from "next/image";
-import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { useState } from "react";
 import { Card, Metric, Text } from "@tremor/react";
 
@@ -39,8 +39,7 @@ export default function ToolID({ tool, user, ads }: Props) {
   const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.plans) || [{ name: '', price: '' }]);
 
 
- 
-  const { updatetool } = useGlobalState();
+  const { updateTool } = useGlobalState();
   
   let status = '';
 
@@ -140,8 +139,8 @@ const toolUrl = tool?.toolUrl;
      {/* Button */}
 
 
-     <Link href={"https://"+tool?.website + "?ref=700.tools"} target='_blank'>
-     <Button onClick={() => { const tool = { toolUrl }; updatetool(tool); }} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
+     <Link href={"https://"+tool?.website + "/?ref=700.tools"} target='_blank'>
+     <Button onClick={() => { const Tool = { toolUrl }; updateTool(Tool); }} variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
 Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>
        </Link>
@@ -161,7 +160,7 @@ Visit {tool?.toolName} <ExternalLink size={18} />
   
  
  
-       
+      
  {allplans.some(plan => plan.name) ? (
   <>
   <div className="flex items-center justify-center" >

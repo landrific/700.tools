@@ -1,6 +1,6 @@
 "use client";
 import Tools from "./Components/Tools/Tools";
-import { useGlobalState } from "@/src/app/admin/context/globalProvider";
+import { useGlobalState } from "@/src/app/context/globalProvider";
 
 export default function Home() {
   const { Tools } = useGlobalState();

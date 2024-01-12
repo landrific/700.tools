@@ -1,4 +1,4 @@
-import prisma from '@/src/lib/prisma'
+import prisma from "@/lib/prisma"
 import LemonSqueezy from '@lemonsqueezy/lemonsqueezy.js'
 
 const ls = new LemonSqueezy(process.env.LEMONSQUEEZY_API_KEY)
@@ -77,7 +77,7 @@ if (order_name.startsWith('subscription_')) {
    
    });
 
-   const tool = await prisma.tools.update({
+   const update = await prisma.tools.update({
     where: {
       Owner: attributes['user_email'],
     },

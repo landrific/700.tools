@@ -1,9 +1,10 @@
 
 
 import { NextResponse } from "next/server";
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
+import ToolItem from "../../admin/Components/ToolItem/ToolItem";
 
 export async function POST(req: Request) {
 
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
 
     if (!toolName) {
       return NextResponse.json({
-        error: "Missing toolName fields",
+        error: "Missing ToolName fields",
         status: 400,
       });
     }
@@ -59,13 +60,13 @@ export async function POST(req: Request) {
 
     
 if (user.email) {
-  const tools = await prisma.tools.findUnique({
+  const Tools = await prisma.tools.findUnique({
     where: { toolUrl: toolUrl},
   });
  
   
-    if (tools) {
-      const tool = await prisma.tools.update({
+    if (Tools) {
+      await prisma.tools.update({
         where: { toolUrl: toolUrl },
         data: {
           
@@ -107,11 +108,11 @@ if (user.email) {
     }
   
 
-    return NextResponse.json(tools);
+    return NextResponse.json(Tools);
   }
   } catch (error) {
-    console.log("ERROR CREATING tool: ", error);
-    return NextResponse.json({ error: "Error creating tool", status: 500 });
+    console.log("ERROR CREATING Tool: ", error);
+    return NextResponse.json({ error: "Error creating Tool", status: 500 });
   }
 
 }
@@ -123,16 +124,16 @@ export async function GET(req: Request) {
 
     const user = session?.user || {};
 
-    const tools = await prisma.tools.findMany({
+    const Tools = await prisma.tools.findMany({
       where: {
         
       },
     });
 
-    return NextResponse.json(tools);
+    return NextResponse.json(Tools);
   } catch (error) {
-    console.log("ERROR GETTING toolS: ", error);
-    return NextResponse.json({ error: "Error updating tool", status: 500 });
+    console.log("ERROR GETTING ToolS: ", error);
+    return NextResponse.json({ error: "Error updating Tool", status: 500 });
   }
 }
 
@@ -146,25 +147,25 @@ export async function PUT(req: Request) {
 
     const user = session?.user || {};
 
-    const mytool = await prisma.tools.findUnique({
+    const tool = await prisma.tools.findUnique({
       where: { toolUrl: toolUrl, }
     })
 
-    const tool = await prisma.tools.update({
+    const Tool = await prisma.tools.update({
       where: {
         toolUrl: toolUrl,
       },
       data: {
         
-        Clicks: (mytool?.Clicks ?? 0) + 1,
+        Clicks: (tool?.Clicks ?? 0) + 1,
         
       },
     });
 
-    return NextResponse.json(tool);
+    return NextResponse.json(Tool);
   } catch (error) {
-    console.log("ERROR UPDATING tool: ", error);
-    return NextResponse.json({ error: "Error deleting tool", status: 500 });
+    console.log("ERROR UPDATING Tool: ", error);
+    return NextResponse.json({ error: "Error deleting Tool", status: 500 });
   }
 }
 

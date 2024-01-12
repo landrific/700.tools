@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
  
 import Image from 'next/image';
 import { Card, Metric, Text } from "@tremor/react";
-import { ScrollArea, ScrollBar } from "@/src/components/ui/scroll-area"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
 import {
   AlertDialog,
@@ -23,7 +23,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/src/components/ui/alert-dialog"
+} from "@/components/ui/alert-dialog"
 
 
 interface Props {
@@ -72,7 +72,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleAccept = async () => {
       
-       const mytool = {
+       const Tool = {
          
          toolUrl,
          isAccepted: !tool.isAccepted,
@@ -81,7 +81,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
        };
    
        try {
-         const res = await axios.put(`/api/admin`, mytool);
+         const res = await axios.put(`/api/admin`, Tool);
    
          if (res.data.error) {
            
@@ -90,7 +90,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
          }
    
          if (!res.data.error) {
-          toast.success("tool Accepted.");
+          toast.success("Tool Accepted.");
           
          }
          
@@ -105,7 +105,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
      const handleReject = async () => {
       
-      const mytool = {
+      const Tool = {
         
         toolUrl,
         
@@ -114,7 +114,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, mytool);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           
@@ -123,7 +123,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("tool Rejected.");
+         toast.success("Tool Rejected.");
          
         }
         
@@ -139,7 +139,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
     const handleDelete = async () => {
       try {
         const res = await axios.delete(`/api/admin/${tool.toolUrl}`);
-        toast.success("tool deleted");
+        toast.success("Tool deleted");
   
         router.push("/mytools")
       } catch (error) {
@@ -151,7 +151,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handlePromoted = async () => {
       
-      const mytool = {
+      const Tool = {
         
         toolUrl,
         isPromoted: !tool.isPromoted,
@@ -159,7 +159,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, mytool);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           
@@ -168,7 +168,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("tool Accepted.");
+         toast.success("Tool Accepted.");
          
         }
         
@@ -183,7 +183,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleVerified = async () => {
       
-      const mytool = {
+      const Tool = {
         
         toolUrl,
         isVerified: !tool.isVerified,
@@ -191,7 +191,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.put(`/api/admin`, mytool);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           
@@ -200,7 +200,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("tool Verified.");
+         toast.success("Tool Verified.");
          
         }
         
@@ -242,7 +242,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
       
 
-       toolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
+       ToolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
        <strong>{tool?.toolName} </strong>
       {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'1px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h1>
@@ -355,7 +355,7 @@ Twitter:
   
    <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
      {/* Button */}
-     <Link href={"https://"+tool?.website + "?ref=700.tools"} target='_blank'>
+     <Link href={"https://"+tool?.website + "/?ref=700.tools"} target='_blank'>
      <Button variant="flat" radius="full" className="text-white shadow-lg bg-gradient-to-tr from-pink-500 to-blue-500">
 Visit {tool?.toolName} <ExternalLink size={18} />
 </Button>

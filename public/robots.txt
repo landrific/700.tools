@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://m.700.tools
+
+# Sitemaps
+Sitemap: https://m.700.tools/sitemap.xml

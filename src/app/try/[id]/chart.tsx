@@ -1,4 +1,6 @@
 "use client"
+import { useGlobalState } from "@/src/app/admin/context/globalProvider";
+
 
 import { Card, AreaChart, Title, Text, Flex, Grid, Col, Metric } from '@tremor/react';
 import { Tabs, Tab } from "@nextui-org/react";
@@ -29,7 +31,7 @@ export default function Chart({ tool }: Props) {
 
   useEffect(() => {
     // Sort the tool data by createdAt in ascending order
-    const sortedtool = [...tool].sort(
+    const sortedTool = [...tool].sort(
       (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
     );
 
@@ -91,7 +93,7 @@ export default function Chart({ tool }: Props) {
     }, {});
 
     // Fill in data from the actual tool dataset
-    sortedtool
+    sortedTool
       .filter((dataSet) => new Date(dataSet.createdAt) >= startDate)
       .forEach((dataSet) => {
         const dateKey =

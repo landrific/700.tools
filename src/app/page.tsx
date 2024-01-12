@@ -3,13 +3,13 @@ import BlogsPage from "./blogs";
 
 
 import Link from "next/link"
-import prisma from '@/src/lib/prisma';
+import prisma from "@/lib/prisma";
 
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/src/components/ui/alert"
+} from "@/components/ui/alert"
 
 
 
@@ -67,7 +67,7 @@ const BlogsPage1 = async () => {
         {spots_left > 0 ? "Only "+spots_left+" Spots Remaining" : "0 Spots Remaining"}
           </span>
         <br />
-        Your Access to the Ultimate List of 700 tools. <br />
+        Your Access to the Ultimate List of 700 Tools. <br />
         Hand-Selected and Human-Maintained. <p />
       </AlertDescription>
     </Alert>
@@ -91,13 +91,13 @@ const BlogsPage1 = async () => {
             style={{ width:'100%', backgroundColor: '#2589c5', color: 'white', marginBottom:'3px' }}
 
           >
-            <PlusCircle /> Add tool
+            <PlusCircle /> Add Tool
           </Button>
 
           
         </Link>
 
-       
+      
   ) : ""} 
 
   <Newslett />

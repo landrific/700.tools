@@ -2,7 +2,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@/src/components/ui/alert";
+} from "@/components/ui/alert";
 
 import "../style.css";
 import "../ProductCard.css";
@@ -28,7 +28,7 @@ export default function Contact() {
             <Newspaper className="h-4 w-4" />
               <AlertTitle>Newsletter</AlertTitle>
               <AlertDescription>
-                {"Maximize Visibility: Feature Your tool in Our Weekly Newsletter!"}
+                {"Maximize Visibility: Feature Your Tool in Our Weekly Newsletter!"}
               </AlertDescription>
             </Alert>
           </div>

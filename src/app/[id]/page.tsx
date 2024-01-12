@@ -1,6 +1,6 @@
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 import ToolID from "./tool";
 import Error from "./404";
 import RootLayout from "../layout";
@@ -8,15 +8,14 @@ import Head from "next/head";
 
 
 
-export default async function ToolPage({ params }: { params: { id: any } }) {
-
+export default async function checkSubscription({ params }: { params: { id: any } }) {
 
 
   const session = await getServerSession(authOptions);
 
   const user = session?.user || {};
 
-  const mytool = await prisma.tools.findUnique({
+  const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
       
@@ -39,17 +38,16 @@ export default async function ToolPage({ params }: { params: { id: any } }) {
   });
   
 
-  if (mytool && mytool.isAccepted) {
-    const tool = await prisma.tools.update({
+  if (tool && tool.isAccepted) {
+    await prisma.tools.update({
       where: {toolUrl: params.id},
 
       data: {
         
-        views: (mytool.views ?? 0) + 1,
+        views: (tool.views ?? 0) + 1,
       }
-    })
-    
-    const add = await prisma.analytics.create({
+    }),
+    await prisma.analytics.create({
       data: {
         Owner: tool?.Owner,
         toolUrl: params.id,
@@ -63,8 +61,8 @@ export default async function ToolPage({ params }: { params: { id: any } }) {
   return (
     <>
    
-    {mytool ? (
- <ToolID user={user} tool={mytool} ads={ads} />
+    {tool ? (
+ <ToolID user={user} tool={tool} ads={ads} />
 
     ) : (
       <Error />
