@@ -55,7 +55,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
 
     if (tool && tool.website) {
     const url = tool?.website;
-    redirect("https://" + url +"/?ref=700.tools");
+    redirect("https://" + url +"?ref=700.tools");
     }
 
   }
