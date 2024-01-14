@@ -2,10 +2,11 @@
 import './globals.css'
 import { cn } from "@/lib/utils"
 import { Metadata } from 'next';
-
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from '@vercel/analytics/react';
 import GlobalStyleProvider from "./providers/GlobalStyleProvider";
 import ContextProvider from "./providers/ContextProvider";
-
+import { CrispProvider } from '@/src/components/crisp-provider'
 import { ThemeProvider } from "@/components/theme-provider"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
@@ -17,7 +18,7 @@ import { Providers } from './providers'
 import "./style.css"
 
 import { EdgeStoreProvider } from '@/lib/edgestore'
-
+import Script from 'next/script'
 
 
 export const fontSans = FontSans({
@@ -53,7 +54,20 @@ export default function RootLayout({
         <link rel="icon" type="image/x-icon" href="/favicon.png" />
         
        
+<CrispProvider />
+  <Script async src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5"></Script>
 
+  <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-11394849231" />
+    <script>
+      {`
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'AW-11394849231');
+      `}
+    </script>
 
       </head>
 
@@ -88,7 +102,8 @@ export default function RootLayout({
           </div>
           <Footer />
         </ThemeProvider>
-      
+      <Analytics />
+        <SpeedInsights />
       </body>
     </html>
     
