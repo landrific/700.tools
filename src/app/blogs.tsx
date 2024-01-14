@@ -208,7 +208,7 @@ const filteredPosts = limitedPosts.filter((post) =>
               
             
 
-       <Link target='_blank' onClick={() => handleClicks(product.toolUrl)} className="product-card-wrapper card" key={product.id} href={`https://${product.website}/?ref=700.tools`}>
+       <Link target='_blank' onClick={() => handleClicks(product.toolUrl)} className="product-card-wrapper card" key={product.id} href={`https://${product.website}?ref=700.tools`}>
          
  
  <div className="promoted-badge">
