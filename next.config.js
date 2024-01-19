@@ -12,7 +12,7 @@ const nextConfig = {
         },
         {
           protocol: "https",
-          hostname: "res.cloudinary.com",
+          hostname: "cdn.700.tools",
         },
        
         
