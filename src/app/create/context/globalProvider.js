@@ -20,6 +20,7 @@ const router = useRouter();
   const [collapsed, setCollapsed] = useState(true);
 
   const [Tools, setTools] = useState([]);
+  const [LTools, setLTools] = useState([]);
   const [analytics, setAnalytics] = useState([]);
 
   const theme = themes[selectedTheme];
@@ -56,6 +57,23 @@ const router = useRouter();
       console.log(error);
     }
     router.refresh();
+  };
+
+
+  const listedTools = async () => {
+    
+    try {
+      const res = await axios.get("/api/Tools");
+
+      const sorted = res.data;
+
+      setLTools(sorted);
+
+  
+    } catch (error) {
+      console.log(error);
+    }
+   
   };
 
   const getAnalytics = async () => {
@@ -102,6 +120,7 @@ const router = useRouter();
       value={{
         theme,
         Tools,
+        LTools,
         analytics,
         
         isLoading,
@@ -113,6 +132,7 @@ const router = useRouter();
         openModal,
         closeModal,
         allTools,
+        listedTools,
         getAnalytics,
         collapsed,
         collapseMenu,
