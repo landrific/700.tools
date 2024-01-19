@@ -32,23 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.7
-    },
-   
-    {
-      url: "https://700.tools/analytics",
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.7
-    },
-   
+    },   
     {
       url: "https://700.tools/contact",
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.7
-    },
-    {
-      url: "https://700.tools/create",
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.7
@@ -60,12 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.7
     },
-    {
-      url: "https://700.tools/invite/free",
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.7
-    },
+    
     {
       url: "https://700.tools/legal/privacy",
       lastModified: new Date(),
@@ -86,18 +67,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7
     },
     
-    {
-      url: "https://700.tools/signin",
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.7
-    },
-    {
-      url: "https://700.tools/submit",
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.7
-    },
     
     
   ];
