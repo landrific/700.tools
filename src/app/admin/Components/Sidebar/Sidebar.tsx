@@ -13,11 +13,11 @@ import { usePathname, useRouter } from "next/navigation";
 import Button from "../Button/Button";
 import { arrowLeft, bars, logout } from "@/src/app/utils/Icons";
 import { getServerSession } from 'next-auth'
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 import { useEffect, useState } from "react";
 
-import { Menu } from "@/src/components/Account";
-import prisma from "@/src/lib/prisma";
+import { Menu } from "@/components/Account";
+import prisma from "@/lib/prisma";
 import { CircleDollarSign, User } from "lucide-react";
 
 

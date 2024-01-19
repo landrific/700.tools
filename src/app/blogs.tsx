@@ -14,7 +14,7 @@ import "./style.css"
 import './ProductCard.css';
 import { Input } from '@nextui-org/react';
 import {SearchIcon} from "./SearchIcon";
-import { useGlobalState } from "@/app/create/context/globalProvider";
+import { useGlobalState } from "@/src/app/create/context/globalProvider";
 
 
 interface Props {

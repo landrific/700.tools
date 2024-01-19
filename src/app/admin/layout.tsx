@@ -1,16 +1,16 @@
 import { Metadata } from "next";
 import { Nunito } from "next/font/google";
 
-import prisma from "@/src/lib/prisma";
+import prisma from "@/lib/prisma";
 import "./globals.css";
 import Sidebar from "./Components/Sidebar/Sidebar";
 import GlobalStyleProvider from "./providers/GlobalStyleProvider";
 import ContextProvider from "./providers/ContextProvider";
 import NextTopLoader from "nextjs-toploader";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/src/lib/auth";
+import { authOptions } from "@/lib/auth";
 
-import { isAdm } from '@/src/lib/register';
+import { isAdm } from '@/lib/register';
 
 
 import { redirect } from 'next/navigation';

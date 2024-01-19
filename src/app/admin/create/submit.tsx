@@ -9,7 +9,7 @@ import { PlusCircle, XCircle } from "lucide-react";
 
 import {Tabs, Tab, Textarea} from "@nextui-org/react"; 
 
-import RichTextEditor from '@/src/components/RichTextEditor';
+import RichTextEditor from '@/components/RichTextEditor';
 
 
 import './styles.css'
@@ -17,8 +17,8 @@ import './styles.css'
 import { format, addMonths } from 'date-fns';
 
 import {Button, Input} from "@nextui-org/react";
-import { SingleImageDropzone } from "@/src/components/single-image-dropzone";
-import { useEdgeStore } from "@/src/lib/edgestore";
+import { SingleImageDropzone } from "@/components/single-image-dropzone";
+import { useEdgeStore } from "@/lib/edgestore";
 
 import {Popover, PopoverTrigger, PopoverContent, Skeleton} from "@nextui-org/react";
 
