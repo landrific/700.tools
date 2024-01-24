@@ -32,8 +32,13 @@ export default function AllTools({ allTools, mytools}: Props) {
       };
 
       const countToolsByColumn = (columnName: string, columnValue: boolean) => {
+        if (columnName === 'expired') {
+          return allTools.filter((tool) => new Date(tool['paidTo']) < new Date()).length;
+        }
         return allTools.filter((tool) => tool[columnName] === columnValue).length;
       };
+      
+      
 
       const countToolsByReffer = (refferValue: any) => {
         return allTools.filter((tool) => tool.reffer === refferValue).length;
@@ -67,6 +72,7 @@ export default function AllTools({ allTools, mytools}: Props) {
           <Tab key="accepted" title={"Accepted (" + countToolsByColumn('isAccepted', true)  + ")" }></Tab>
           <Tab key="pending" title={"Pending (" + notAcceptedNotRejectedCount  + ")" }></Tab>
           <Tab key="rejected" title={"Rejected (" + countToolsByColumn('isRejected', true)  + ")" }></Tab>
+          <Tab key="expired" title={"Expired (" + countToolsByColumn('expired', true) + ")" }></Tab>
           <Tab key="promoted" title={"Promoted (" + countToolsByColumn('isPromoted', true)  + ")" }></Tab>
           <Tab key="verified" title={"Verified ("  + countToolsByColumn('isVerified', true)  + ")" }></Tab>
           <Tab key="paid" title={"Paid ("  + countToolsByReffer('PAID')  + ")" }></Tab>
@@ -91,7 +97,10 @@ export default function AllTools({ allTools, mytools}: Props) {
               return alltool.toolUrl !== mytools?.toolUrl && !alltool.isAccepted && !alltool.isRejected;
             } else if (selected === 'rejected') {
                 return alltool.toolUrl !== mytools?.toolUrl && alltool.isRejected;
-              } else if (selected === 'promoted') {
+              } else if (selected === 'expired') {
+                return alltool.toolUrl !== mytools?.toolUrl && new Date(alltool.paidTo) < new Date();
+              }
+               else if (selected === 'promoted') {
                 return alltool.toolUrl !== mytools?.toolUrl && alltool.isPromoted;
               } else if (selected === 'verified') {
                 return alltool.toolUrl !== mytools?.toolUrl && alltool.isVerified;
