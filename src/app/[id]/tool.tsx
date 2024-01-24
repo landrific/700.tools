@@ -57,7 +57,30 @@ export default function ToolID({ tool, user, ads }: Props) {
     status = 'Expired';
   }
 
+  const checkStatus = (tool: any) => {
+    if (new Date(tool?.paidTo) < new Date()) {
+      return 'Expired';
+    } else if (tool.isAccepted) {
+      return 'Accepted';
+    } else if (tool.isRejected) {
+      return 'Rejected';
+    } else {
+      return 'In Review';
+    }
+  };
+  const getStatusBadgeStyle = (tool: any) => {
+    const status = checkStatus(tool);
   
+    return {
+      backgroundColor: getStatusColor(status),
+      fontWeight: "18px",
+      width: 'fit-content',
+      color: 'black',
+      padding: '2px 15px 2px 15px',
+      borderRadius: '50px',
+    };
+  };
+
 const toolUrl = tool?.toolUrl;
 
   return (
@@ -96,14 +119,8 @@ const toolUrl = tool?.toolUrl;
 
        {/* Status */}
 {tool.Owner === user.email && (
-                <span style={{
-                  backgroundColor: getStatusColor(status),
-                  color:'black',
-                  fontWeight: "18px",
-                  padding: '2px 15px 2px 15px',
-                  borderRadius: '50px',
-                }}>
-                  {status}
+                <span style={getStatusBadgeStyle(tool)}>
+                  {checkStatus(tool)}
                 </span>
               )}
 
