@@ -175,7 +175,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 const currentDate = new Date();
 
   // Add 6 months to the current date
-  const paidTo = addMonths(currentDate, 6);
+  const paidTo = addMonths(currentDate, 1);
 
 
 const handleUpload = async (file: any) => {
@@ -217,6 +217,7 @@ let currentProgress = 0;
        twitter,
        plans,
        Owner: Owner || null,
+       paidTo,
       
        
      };

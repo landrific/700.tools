@@ -66,7 +66,7 @@ export async function POST(req: Request) {
           twitter,
           plans,
           website,
-          paidTo: "2024-05-23T03:52:42.000Z",
+          paidTo,
           Owner: Owner || '',
           isAccepted: true,
         
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
           twitter,
           plans,
           website,
-          paidTo: "2024-05-23T03:52:42.000Z",
+          paidTo,
           Owner,
           isAccepted: true,
 
