@@ -32,17 +32,29 @@ function ToolItem({ toolName,toolUrl, slogan, imageURL, twitter,paidTo, descript
   const [isFollowed, setIsFollowed] = React.useState(false);
   const router = useRouter();
 
-
-  let status = ''
-  if (isAccepted) {
-status = 'Accepted';
-  } else if (!isAccepted && isRejected) {
-    status = "Rejected";
-  } else if (!isAccepted && !isRejected) {
-    status = "Pending";
-  } else if (paidTo && (paidTo) < new Date()) {
-    status = 'Expired';
-  }
+  const checkStatus = (tool: any) => {
+    if (new Date(tool?.paidTo) < new Date()) {
+      return 'Expired';
+    } else if (tool.isAccepted) {
+      return 'Accepted';
+    } else if (tool.isRejected) {
+      return 'Rejected';
+    } else {
+      return 'In Review';
+    }
+  };
+  const getStatusBadgeStyle = (tool: any) => {
+    const status = checkStatus(tool);
+  
+    return {
+      backgroundColor: getStatusColor(status),
+      fontWeight: "18px",
+      width: 'fit-content',
+      color: 'black',
+      padding: '2px 15px 2px 15px',
+      borderRadius: '50px',
+    };
+  };
 
   const handleClick = (link: string) => {
     router.push("/review/"+link);
@@ -187,3 +199,17 @@ const ToolItemStyled = styled.div`
 `;
 
 export default ToolItem;
+function getStatusColor(status : any) {
+  switch (status) {
+    case 'Accepted':
+      return '#8be54d';
+    case 'Rejected':
+      return 'red';
+    case 'In Review':
+      return 'orange';
+      case 'Expired':
+      return '#b6b713';
+    default:
+      return 'black'; // Default color for other statuses
+  }
+}

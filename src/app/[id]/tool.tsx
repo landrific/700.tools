@@ -41,21 +41,8 @@ export default function ToolID({ tool, user, ads }: Props) {
 
   const { updateTool } = useGlobalState();
   
-  let status = '';
+ 
 
-  if (user.email === tool?.Owner) {
-    if (tool?.isAccepted) {
-      status = 'Accepted';
-    } else if (tool?.isRejected) {
-      status = 'Rejected';
-    } else {
-      status = 'In Review';
-    }
-  } 
-
-  if (tool?.paidTo && (tool?.paidTo) < new Date()) {
-    status = 'Expired';
-  }
 
   const checkStatus = (tool: any) => {
     if (new Date(tool?.paidTo) < new Date()) {

@@ -49,15 +49,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
  const toolUrl = tool.toolUrl;
 
-  let status = '';
 
-    if (tool?.isAccepted) {
-      status = 'Accepted';
-    } else if (tool?.isRejected) {
-      status = 'Rejected';
-    } else {
-      status = 'In Review';
-    }
   
     const handleButtonClick = async () => {
       
@@ -212,6 +204,33 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       }
       router.refresh();
     };
+
+
+    const checkStatus = (tool: any) => {
+      if (new Date(tool?.paidTo) < new Date()) {
+        return 'Expired';
+      } else if (tool.isAccepted) {
+        return 'Accepted';
+      } else if (tool.isRejected) {
+        return 'Rejected';
+      } else {
+        return 'In Review';
+      }
+    };
+    const getStatusBadgeStyle = (tool: any) => {
+      const status = checkStatus(tool);
+    
+      return {
+        backgroundColor: getStatusColor(status),
+        fontWeight: "18px",
+        width: 'fit-content',
+        color: 'black',
+        padding: '2px 15px 2px 15px',
+        borderRadius: '50px',
+      };
+    };
+
+
   return (
     <>
     
@@ -248,15 +267,9 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
      : "" } </h1>
        {/* Status */}
 
-                <span style={{
-                  backgroundColor: getStatusColor(status),
-                  fontWeight: "18px",
-                  color:'black',
-                  padding: '2px 15px 2px 15px',
-                  borderRadius: '50px',
-                }}>
-                  {status}
-                </span>
+                 <span style={getStatusBadgeStyle(tool)}>
+  {checkStatus(tool)}
+</span>
           
 
        
