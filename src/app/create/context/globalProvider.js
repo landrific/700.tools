@@ -41,7 +41,7 @@ const router = useRouter();
   const allTools = async () => {
     setIsLoading(true);
     try {
-      const res = await axios.get("/api/Tools");
+      const res = await axios.get("/api/tools");
 
       const sorted = res.data.sort((a, b) => {
         return (
@@ -63,7 +63,7 @@ const router = useRouter();
   const listedTools = async () => {
     
     try {
-      const res = await axios.get("/api/Tools");
+      const res = await axios.get("/api/tools");
 
       const sorted = res.data;
 
@@ -100,7 +100,7 @@ const router = useRouter();
   
   const updateTool = async (Tool) => {
     try {
-      const res = await axios.put(`/api/Tools`, Tool);
+      const res = await axios.put(`/api/tools`, Tool);
 
       
     } catch (error) {
