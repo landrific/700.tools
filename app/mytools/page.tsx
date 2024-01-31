@@ -86,7 +86,7 @@ export default async function MyTools() {
           <>
             <p>Click on a tool to Edit</p> <br />
 
-            {mytools.map((tool) => (
+            {mytools.map((tool: any) => (
               <Link key={tool.toolUrl} className="card-container" style={{ marginTop: '10px', width: '100%' }} href={"/edit/" + tool.toolUrl}>
                 <div className="products">
                   <Image

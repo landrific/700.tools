@@ -54,7 +54,7 @@ const ToolTEST2 = ({ tools }: Props) => {
     <>
       <div className={"cardGrid"}>
         {tools.length > 0 ? (
-          tools.map((Tool) => (
+          tools.map((Tool: any) => (
             <div key={Tool.id} onClick={() => handleClick(Tool.id)}>
               <ToolCard
                 key={Tool.id}
@@ -62,7 +62,7 @@ const ToolTEST2 = ({ tools }: Props) => {
                 toolUrl={Tool.toolUrl}
                 website={Tool.website}
                 slogan={Tool.slogan}
-                imageURL={Tool.logos}
+                
                 logos={Tool.logos}
                 isClicked={clicked && clickedItemId === Tool.id}
                 twitter={Tool.twitter}
@@ -73,7 +73,7 @@ const ToolTEST2 = ({ tools }: Props) => {
           ))
         ) : (
           <div className="no-items-found">
-            <img src="/nop.png" alt="no-product" height={320} width={320} />
+            <Image src="/nop.png" alt="no-product" height={320} width={320} />
           </div>
         )}
       </div>
