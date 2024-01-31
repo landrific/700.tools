@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 
 
-  const Tool = await prisma.tools.findUnique({
+  const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
     },

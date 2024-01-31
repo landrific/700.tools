@@ -13,7 +13,7 @@ export default async function Review({ params }: { params: { id: any } }) {
   const user = session?.user || {};
 
   
-  const Tool = await prisma.tools.findUnique({
+  const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
           
