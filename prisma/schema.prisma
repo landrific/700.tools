@@ -40,7 +40,7 @@ model Tools {
     slogan       String?
     imageURL     String
     logos        String?
-    description  String?   @db.LongText
+    description  String    @db.LongText
     twitter      String?
     plans        String?   @db.LongText
     website      String?   @unique
@@ -52,7 +52,7 @@ model Tools {
     endsPromoted DateTime?
     isAccepted   Boolean   @default(false)
     isRejected   Boolean   @default(false)
-    paidTo       DateTime?
+    paidTo       DateTime
     createdAt    DateTime  @default(now()) @map("created_at")
     updatedAt    DateTime  @updatedAt
 
