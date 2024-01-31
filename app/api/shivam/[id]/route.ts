@@ -18,7 +18,7 @@ export async function DELETE(
       },
     });
 
-    return NextResponse.json(tools);
+    return NextResponse.json(tool);
   } catch (error) {
     console.log("ERROR DELETING tool: ", error);
     return NextResponse.json({ error: "Error deleting tool", status: 500 });
