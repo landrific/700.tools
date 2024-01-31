@@ -49,6 +49,6 @@ export async function PUT(req: Request) {
     return NextResponse.json(tools);
   } catch (error) {
     console.log("ERROR UPDATING tool: ", error);
-    return NextResponse.json({ error: "Error deleting tool", status: 500 });
+    return NextResponse.json({ error: "ERROR DELETING TOOL", status: 500 });
   }
 }
