@@ -230,6 +230,47 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
     };
 
+ const handle1Month = async () => {
+      
+      const currentDate = new Date();
+
+  // Add 30 days to the current date
+  const futureDate = new Date(currentDate);
+  futureDate.setDate(futureDate.getDate() + 30);
+
+  
+  const paidTo = futureDate.toISOString();
+
+      const Tool = {
+        
+        toolUrl,
+        
+        paidTo,
+        
+      };
+  
+      try {
+        const res = await axios.put(`/api/admin`, Tool);
+  
+        if (res.data.error) {
+          
+         toast.error(res.data.error);
+         
+        }
+  
+        if (!res.data.error) {
+         toast.success("1 Month Added.");
+         
+        }
+        
+      } catch (error) {
+       toast.error("Uh, Error Please Try Again.");
+      
+        
+        console.log(error);
+      }
+      router.refresh();
+    };
 
   return (
     <>
@@ -309,6 +350,14 @@ Twitter:
     <hr />
     Verified: {tool.isVerified ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handleVerified}> {tool.isVerified ? "Disable" : "Enable"} </Button> }  <br /><hr />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
+
+ <Button
+          
+          onClick={handle1Month}   >
+          Add 1 Month
+        </Button>
+
+        <hr />
 
     <Button
           className="reject"
