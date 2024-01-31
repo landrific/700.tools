@@ -187,6 +187,10 @@
   .product-card-wrapper a {
     flex-basis: 50%; /* Display two items in a row */
   }
+
+  .max-w-2xl-c {
+    padding: 0px;
+  }
 }
 
 .card-container {
