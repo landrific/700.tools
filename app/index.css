@@ -1,0 +1,48 @@
+
+.product {
+  padding: 20px 150px 20px 150px;
+}
+
+/* styles/index.css */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  padding: 0px 50px 0px 50px;
+}
+
+.alertGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  padding: 20px 50px 20px 50px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+    padding: 20px 10px 0px 10px;
+  }
+
+  .product {
+    padding: 5px 5px 5px 5px;
+  }
+  
+  .alertGrid {
+    grid-template-columns: repeat(
+      1,
+      1fr
+    ); /* Display 1 cards per line on devices with a width of 600px or more */
+    padding: 20px 10px 0px 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .alertGrid {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Display 2 card per line on devices with a width of 768px or more (laptop and larger screens) */
+  }
+}
