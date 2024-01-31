@@ -5,11 +5,45 @@ import ToolID from "./tool";
 import Error from "./404";
 import RootLayout from "../layout";
 import Head from "next/head";
+import ADS from "./ads";
+import '../index.css';
+import type { Metadata, ResolvingMetadata } from 'next'
+
+type Props = {
+  params: { id: string }
+  
+}
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  // read route params
+  const id = params.id
+ 
+  // fetch data
+  const product = await prisma.tools.findUnique({
+    where: {
+        toolUrl: params.id,
+    }
+  })
 
 
+  return {
+    title: product.toolName,
+    description: product.slogan || product.description,
 
-export default async function checkSubscription({ params }: { params: { id: any } }) {
-
+    metadataBase: new URL('https://m.700.tools/'),
+    alternates: {
+      canonical: '/'+product.toolUrl ,
+      
+    },
+    
+    openGraph: {
+      images: product.imageURL,
+    },
+  }
+}
+export default async function checkSubscription({ params }: Props) {
 
   const session = await getServerSession(authOptions);
 
@@ -62,14 +96,19 @@ export default async function checkSubscription({ params }: { params: { id: any 
     <>
    
     {tool ? (
+      <div className="product">
  <ToolID user={user} tool={tool} ads={ads} />
+</div>
+
 
     ) : (
       <Error />
     )
   }
 
-
+{user.email === "digi.vcc@gmail.com" && (
+  <ADS ads={ads} />
+)}
 
     </>
    
