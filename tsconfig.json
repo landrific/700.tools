@@ -22,6 +22,27 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "@/src/app/test/newtodo.js", "@/src/app/api/auth/[...nextauth]/route.ts", "@/components/header.tsx", "@/src/app/signin/page.js", "@/src/app/id/page.tsx", "@/components/Editor.js", "@/src/app/plans/page.jsx", "@/src/app/billing/page.tsx", "@/lib/auth.js", "@/src/app/api/checkouts/route.js", "@/src/app/create/submit.tsx", "@/src/app/test/page.tsx", "src/app/webhook/route.js", "src/app/api/try/route.js", "src/app/api/visitor/route.js", "src/app/try/[id]/chart.jsx"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "@/app/test/newtodo.js",
+    "@/app/api/auth/[...nextauth]/route.ts",
+    "@/components/header.tsx",
+    "@/app/signin/page.js",
+    "@/app/id/page.tsx",
+    "@/components/Editor.js",
+    "@/app/plans/page.jsx",
+    "@/app/billing/page.tsx",
+    "@/lib/auth.js",
+    "@/app/api/checkouts/route.js",
+    "@/app/create/submit.tsx",
+    "@/app/test/page.tsx",
+    "app/webhook/route.js",
+    "app/api/try/route.js",
+    "app/api/visitor/route.js",
+    "app/try/[id]/chart.jsx"
+  ],
   "exclude": ["node_modules"]
 }
