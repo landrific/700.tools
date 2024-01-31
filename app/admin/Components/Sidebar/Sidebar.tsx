@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import styled from "styled-components";
-import { useGlobalState } from "@/app/admin/context/globalProvider";
+import { useGlobalState } from "@/app/context/globalProvider";
 import Image from "next/image";
 import { signIn, signOut } from "next-auth/react";
 

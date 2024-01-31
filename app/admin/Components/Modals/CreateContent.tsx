@@ -1,5 +1,5 @@
 "use client";
-import { useGlobalState } from "@/app/admin/context/globalProvider";
+import { useGlobalState } from "@/app/context/globalProvider";
 import axios from "axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";

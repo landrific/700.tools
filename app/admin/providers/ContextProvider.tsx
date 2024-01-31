@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { GlobalProvider } from "@/app/admin/context/globalProvider";
+import { GlobalProvider } from "@/app/context/globalProvider";
 import { Toaster } from "react-hot-toast";
 
 interface Props {

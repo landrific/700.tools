@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useGlobalState } from "@/app/admin/context/globalProvider";
+import { useGlobalState } from "@/app/context/globalProvider";
 import styled from "styled-components";
 
 import {
