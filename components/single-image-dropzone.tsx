@@ -27,7 +27,7 @@ type InputProps = {
 };
 
 const ERROR_MESSAGES = {
-  fileTooLarge(maxSize: number) {
+  filetoolarge(maxSize: number) {
     return `The file is too large. Max size is ${formatFileSize(maxSize)}.`;
   },
   fileInvalidType() {
@@ -107,7 +107,7 @@ const SingleImageDropzone = React.forwardRef<HTMLInputElement, InputProps>(
       if (fileRejections[0]) {
         const { errors } = fileRejections[0];
         if (errors[0]?.code === 'file-too-large') {
-          return ERROR_MESSAGES.fileTooLarge(dropzoneOptions?.maxSize ?? 0);
+          return ERROR_MESSAGES.filetoolarge(dropzoneOptions?.maxSize ?? 0);
         } else if (errors[0]?.code === 'file-invalid-type') {
           return ERROR_MESSAGES.fileInvalidType();
         } else if (errors[0]?.code === 'too-many-files') {

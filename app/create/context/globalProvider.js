@@ -19,8 +19,8 @@ const router = useRouter();
   const [modal, setModal] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
 
-  const [Tools, setTools] = useState([]);
-  const [LTools, setLTools] = useState([]);
+  const [tools, settools] = useState([]);
+  const [Ltools, setLtools] = useState([]);
   const [analytics, setAnalytics] = useState([]);
 
   const theme = themes[selectedTheme];
@@ -38,7 +38,7 @@ const router = useRouter();
     setCollapsed(!collapsed);
   };
 
-  const allTools = async () => {
+  const alltools = async () => {
     setIsLoading(true);
     try {
       const res = await axios.get("/api/tools");
@@ -49,7 +49,7 @@ const router = useRouter();
         );
       });
 
-      setTools(sorted);
+      settools(sorted);
 
       
       setIsLoading(false);
@@ -60,14 +60,14 @@ const router = useRouter();
   };
 
 
-  const listedTools = async () => {
+  const listedtools = async () => {
     
     try {
       const res = await axios.get("/api/tools");
 
       const sorted = res.data;
 
-      setLTools(sorted);
+      setLtools(sorted);
 
   
     } catch (error) {
@@ -98,9 +98,9 @@ const router = useRouter();
   };
 
   
-  const updateTool = async (Tool) => {
+  const updatetool = async (tool) => {
     try {
-      const res = await axios.put(`/api/tools`, Tool);
+      const res = await axios.put(`/api/tools`, tool);
 
       
     } catch (error) {
@@ -109,9 +109,9 @@ const router = useRouter();
     }
   };
 
-  const completedTools = Tools.filter((Tool) => Tool.isAccepted === true && Tool.isRejected === false);
-  const importantTools = Tools.filter((Tool) => Tool.isRejected === true && Tool.isAccepted === false);
-  const incompleteTools = Tools.filter((Tool) => Tool.isAccepted === false && Tool.isRejected === false);
+  const completedtools = tools.filter((tool) => tool.isAccepted === true && tool.isRejected === false);
+  const importanttools = tools.filter((tool) => tool.isRejected === true && tool.isAccepted === false);
+  const incompletetools = tools.filter((tool) => tool.isAccepted === false && tool.isRejected === false);
 
 //here
 
@@ -119,20 +119,20 @@ const router = useRouter();
     <GlobalContext.Provider
       value={{
         theme,
-        Tools,
-        LTools,
+        tools,
+        Ltools,
         analytics,
         
         isLoading,
-        completedTools,
-        importantTools,
-        incompleteTools,
-        updateTool,
+        completedtools,
+        importanttools,
+        incompletetools,
+        updatetool,
         modal,
         openModal,
         closeModal,
-        allTools,
-        listedTools,
+        alltools,
+        listedtools,
         getAnalytics,
         collapsed,
         collapseMenu,

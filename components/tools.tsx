@@ -31,7 +31,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       images: props.logos || 'https://cdn.700.tools/feature.jpg',
     },
-  keywords: "Services, Directories, Ai Directories, Ai Tools, Tools, Best Tools",
+  keywords: "Services, Directories, Ai Directories, Ai tools, tools, Best tools",
   }
 }
 
@@ -40,14 +40,14 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
 
   const handleClicks = async (toolUrl: any) => {
 
-    const Tool = {
+    const tool = {
  
       toolUrl,    
       
     };
  
     try {
-     const res = await axios.put(`/api/Tools`, Tool);
+     const res = await axios.put(`/api/tools`, tool);
  
       
     } catch (error) {

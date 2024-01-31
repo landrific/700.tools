@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       template: '%s | 700.tools',
-      default: '700.tools - List and Grow Your Tools',
+      default: '700.tools - List and Grow Your tools',
     },
     description: "700.tools is a dynamic platform that empowers tool owners to effortlessly list their services, expand their reach, and maximize growth potential. Join our community of tool enthusiasts and enthusiasts alike, and experience the ultimate hub for tool sharing and discovery. Whether you're a professional offering your services or a user in need, 700.tools is your go-to destination for connecting and thriving in the world of tools.",
     metadataBase: new URL('https://m.700.tools'),
@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
     images: 'https://cdn.700.tools/feature.jpg',
   },
-  keywords: "Services, Directories, Ai Directories, Ai Tools, Tools, Best Tools",
+  keywords: "Services, Directories, Ai Directories, Ai tools, tools, Best tools",
   }
 }
 

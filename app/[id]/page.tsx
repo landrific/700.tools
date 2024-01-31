@@ -1,7 +1,7 @@
 import prisma from "@/lib/prisma";
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth";
-import ToolID from "./tool";
+import toolID from "./tool";
 import Error from "./404";
 import RootLayout from "../layout";
 import Head from "next/head";
@@ -62,7 +62,7 @@ export default async function checkSubscription({ params }: { params: { id: any 
     <>
    
     {tool ? (
- <ToolID user={user} tool={tool} ads={ads} />
+ <toolID user={user} tool={tool} ads={ads} />
 
     ) : (
       <Error />

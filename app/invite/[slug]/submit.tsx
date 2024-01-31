@@ -52,8 +52,8 @@ export const Submit = ({ reffer }: Props) => {
 
   const { edgestore } = useEdgeStore();
 
-  const [toolName, setToolName] = useState("");
-  const [toolUrl, setToolUrl] = useState("");
+  const [toolName, settoolName] = useState("");
+  const [toolUrl, settoolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(localStorage.getItem("website"));
@@ -131,11 +131,11 @@ export const Submit = ({ reffer }: Props) => {
 
     switch (name) {
       case "toolName":
-        setToolName(e.target.value.replace(/^( )+/, ""));
-        const urlTool = e.target.value
+        settoolName(e.target.value.replace(/^( )+/, ""));
+        const urltool = e.target.value
           .replace(/^( )+/, "")
           .replace(/\s+/g, "-");
-        setToolUrl(urlTool);
+        settoolUrl(urltool);
         break;
       case "slogan":
         setSlogan(e.target.value);
@@ -201,7 +201,7 @@ export const Submit = ({ reffer }: Props) => {
     setisLoad(true);
     e.preventDefault();
 
-    const Tool = {
+    const tool = {
       toolName,
       toolUrl,
       slogan,
@@ -216,7 +216,7 @@ export const Submit = ({ reffer }: Props) => {
     };
 
     try {
-      const res = await axios.post("/api/data", Tool);
+      const res = await axios.post("/api/data", tool);
 
       if (res.data.error) {
         toast.error(res.data.error);
@@ -224,7 +224,7 @@ export const Submit = ({ reffer }: Props) => {
       }
 
       if (!res.data.error) {
-        toast.success("Tool created successfully.");
+        toast.success("tool created successfully.");
 
         setisLoad(false);
         router.push("/mytools");
@@ -278,10 +278,10 @@ export const Submit = ({ reffer }: Props) => {
             <Input
               type="text"
               id="toolName"
-              label="Tool Name"
+              label="tool Name"
               isRequired
               disabled={isLOAD}
-              placeholder="700 Tools"
+              placeholder="700 tools"
               endContent={
                 <span style={{ cursor: "pointer" }}>
                   <Popover
@@ -344,7 +344,7 @@ export const Submit = ({ reffer }: Props) => {
                 </span>
               }
               disabled={isLOAD}
-              placeholder="700 Tools: Founder tool showcase."
+              placeholder="700 tools: Founder tool showcase."
               name="slogan"
               onChange={handleChange("slogan")}
             />
@@ -506,7 +506,7 @@ export const Submit = ({ reffer }: Props) => {
           </center>
         </div>
 
-        <Button type="submit" isLoading={isLOAD} value="Add Tool">
+        <Button type="submit" isLoading={isLOAD} value="Add tool">
           Create
         </Button>
       </div>

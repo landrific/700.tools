@@ -101,15 +101,15 @@ const BlogsPage = ({ posts }: Props) => {
     };
   }, [visibleItems, posts.length]);
 
-  const { updateTool } = useGlobalState();
+  const { updatetool } = useGlobalState();
 
   const handleClicks = async (toolUrl: any) => {
-    const Tool = {
+    const tool = {
       toolUrl,
     };
 
     try {
-      const res = await axios.put(`/api/tools`, Tool);
+      const res = await axios.put(`/api/tools`, tool);
     } catch (error) {}
   };
 
@@ -134,7 +134,7 @@ const BlogsPage = ({ posts }: Props) => {
   const limitedPosts = sortedPosts.slice(0, visibleItems);
 
   const limitedPostsP = sortedPostsP.slice(0, visibleItems);
-  const filteredPromotedTools = limitedPostsP.filter((tool) => tool.isPromoted);
+  const filteredPromotedtools = limitedPostsP.filter((tool) => tool.isPromoted);
 
   const filteredPosts = limitedPosts.filter(
     (post) =>
@@ -142,7 +142,7 @@ const BlogsPage = ({ posts }: Props) => {
       post.slogan?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const limitToolName = (toolName: string): string => {
+  const limittoolName = (toolName: string): string => {
     const words = toolName.split(" ");
     if (words.length > 3) {
       return words.slice(0, 3).join(" ") + "...";
@@ -188,8 +188,8 @@ const BlogsPage = ({ posts }: Props) => {
 
         {limitedPosts.length > 0 ? (
           <div className="card-container" style={{ marginTop: "10px" }}>
-            {filteredPromotedTools.length > 0 &&
-              filteredPromotedTools.map((product) => (
+            {filteredPromotedtools.length > 0 &&
+              filteredPromotedtools.map((product) => (
                 <Link
                   target="_blank"
                   onClick={() => handleClicks(product.toolUrl)}
@@ -214,7 +214,7 @@ const BlogsPage = ({ posts }: Props) => {
                     />
                     <div className="card-content">
                       <h2 className="product-title">
-                        {limitToolName(product.toolName)}
+                        {limittoolName(product.toolName)}
                         {product.isPromoted || product.isVerified ? (
                           <Image
                             src={"/verified.png"}
@@ -273,7 +273,7 @@ const BlogsPage = ({ posts }: Props) => {
                     />
                     <div className="card-content">
                       <h2 className="product-title">
-                        {limitToolName(product.toolName)}
+                        {limittoolName(product.toolName)}
                         {product.isPromoted || product.isVerified ? (
                           <Image
                             src={"/verified.png"}

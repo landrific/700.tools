@@ -39,8 +39,8 @@ export const Submit = () => {
 
   const { edgestore } = useEdgeStore();
 
-  const [toolName, setToolName] = useState("");
-  const [toolUrl, setToolUrl] = useState("");
+  const [toolName, settoolName] = useState("");
+  const [toolUrl, settoolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState("");
   const [description2, setDescription2] = useState("");
@@ -119,10 +119,10 @@ export const Submit = () => {
 
     switch (name) {
       case "toolName":
-        setToolName(e.target.value.trim());
-        const urlTool = e.target.value.trim().replace(/\s+/g, "-");
+        settoolName(e.target.value.trim());
+        const urltool = e.target.value.trim().replace(/\s+/g, "-");
 
-        setToolUrl(urlTool);
+        settoolUrl(urltool);
         break;
       case "slogan":
         setSlogan(e.target.value);
@@ -183,7 +183,7 @@ export const Submit = () => {
     setisLoad(true);
     e.preventDefault();
 
-    const Tool = {
+    const tool = {
       toolName,
       toolUrl,
       slogan,
@@ -196,7 +196,7 @@ export const Submit = () => {
     };
 
     try {
-      const res = await axios.post("/api/tools", Tool);
+      const res = await axios.post("/api/tools", tool);
 
       if (res.data.error) {
         toast.error(res.data.error);
@@ -204,7 +204,7 @@ export const Submit = () => {
       }
 
       if (!res.data.error) {
-        toast.success("Tool created successfully.");
+        toast.success("tool created successfully.");
 
         setisLoad(false);
         router.push("/mytools");
@@ -258,10 +258,10 @@ export const Submit = () => {
             <Input
               type="text"
               id="toolName"
-              label="Tool Name"
+              label="tool Name"
               isRequired
               disabled={isLOAD}
-              placeholder="700 Tools"
+              placeholder="700 tools"
               endContent={
                 <span style={{ cursor: "pointer" }}>
                   <Popover
@@ -324,7 +324,7 @@ export const Submit = () => {
                 </span>
               }
               disabled={isLOAD}
-              placeholder="700 Tools: Founder tool showcase."
+              placeholder="700 tools: Founder tool showcase."
               name="slogan"
               onChange={handleChange("slogan")}
             />
@@ -486,7 +486,7 @@ export const Submit = () => {
           </center>
         </div>
 
-        <Button type="submit" isLoading={isLOAD} value="Add Tool">
+        <Button type="submit" isLoading={isLOAD} value="Add tool">
           Create
         </Button>
       </div>

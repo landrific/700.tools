@@ -34,7 +34,7 @@ export default async function App() {
     },
   });
 
-  const toolNames = users?.tools.map(tool => tool.toolName).join(', '); // Accessing tool names from the array
+  const toolNames = users?.tools.map((tool: any) => tool.toolName).join(', '); // Accessing tool names from the array
   const a2 = users?.toolsLimit;
   const all = users?.tools.length;
 

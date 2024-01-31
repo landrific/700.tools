@@ -28,7 +28,7 @@ interface Props {
   tools: any;
 }
 
-const ToolTEST = ({ tools }: Props) => {
+const toolTEST = ({ tools }: Props) => {
   const [isFollowed, setIsFollowed] = React.useState(false);
 
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -110,15 +110,15 @@ const ToolTEST = ({ tools }: Props) => {
     };
   }, [visibleItems, tools.length]);
 
-  const { updateTool } = useGlobalState();
+  const { updatetool } = useGlobalState();
 
   const handleClicks = async (toolUrl: any) => {
-    const Tool = {
+    const tool = {
       toolUrl,
     };
 
     try {
-      const res = await axios.put(`/api/Tools`, Tool);
+      const res = await axios.put(`/api/tools`, tool);
     } catch (error) {}
   };
 
@@ -143,7 +143,7 @@ const ToolTEST = ({ tools }: Props) => {
   const limitedtools = sortedtools.slice(0, visibleItems);
 
   const limitedtoolsP = sortedtoolsP.slice(0, visibleItems);
-  const filteredPromotedTools = limitedtoolsP.filter(
+  const filteredPromotedtools = limitedtoolsP.filter(
     (tool) => tool.isPromoted && tool.endsPromoted > new Date()
   );
 
@@ -153,7 +153,7 @@ const ToolTEST = ({ tools }: Props) => {
       post.slogan?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const limitToolName = (toolName: string): string => {
+  const limittoolName = (toolName: string): string => {
     const words = toolName.split(" ");
     if (words.length > 3) {
       return words.slice(0, 3).join(" ") + "...";
@@ -203,8 +203,8 @@ const ToolTEST = ({ tools }: Props) => {
 
           {limitedtools.length > 0 ? (
             <div className="card-container" style={{ marginTop: "10px" }}>
-              {filteredPromotedTools.length > 0 &&
-                filteredPromotedTools.map((product) => (
+              {filteredPromotedtools.length > 0 &&
+                filteredPromotedtools.map((product) => (
                   <div className="product-card-wrapper" key={product.id}>
                     <Link
                       target="_blank"
@@ -385,4 +385,4 @@ const ToolTEST = ({ tools }: Props) => {
   );
 };
 
-export default ToolTEST;
+export default toolTEST;

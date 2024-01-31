@@ -54,20 +54,19 @@ const ToolTEST2 = ({ tools }: Props) => {
     <>
       <div className={"cardGrid"}>
         {tools.length > 0 ? (
-          tools.map((Tool) => (
-            <div key={Tool.id} onClick={() => handleClick(Tool.id)}>
+          tools.map((tool: any) => (
+            <div key={tool.id} onClick={() => handleClick(tool.id)}>
               <ToolCard
-                key={Tool.id}
-                toolName={Tool.toolName}
-                toolUrl={Tool.toolUrl}
-                website={Tool.website}
-                slogan={Tool.slogan}
-                imageURL={Tool.logos}
-                logos={Tool.logos}
-                isClicked={clicked && clickedItemId === Tool.id}
-                twitter={Tool.twitter}
+                key={tool.id}
+                toolName={tool.toolName}
+                toolUrl={tool.toolUrl}
+                website={tool.website}
+                slogan={tool.slogan}
+                logos={tool.logos}
+                isClicked={clicked && clickedItemId === tool.id}
+                twitter={tool.twitter}
                 isPromoted={false}
-                isNew={isNewProduct(new Date(Tool.createdAt))}
+                isNew={isNewProduct(new Date(tool.createdAt))}
               />
             </div>
           ))

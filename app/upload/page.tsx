@@ -27,7 +27,7 @@ export default async function App() {
 
   const toolsData = Array.from({ length: 700 }, (_, i) => ({
     Owner: user.email || '',
-    toolName: `Tool ${i + 1}`,
+    toolName: `tool ${i + 1}`,
     toolUrl: `${i + 1}`,
     views: 0,
     Clicks: 0,

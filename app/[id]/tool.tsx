@@ -30,12 +30,12 @@ interface Plan {
   price: string | null;
 }
 
-export default function ToolID({ tool, user, ads }: Props) {
+export default function toolID({ tool, user, ads }: Props) {
   const [allplans, setAllPlans] = useState<Plan[]>(
     (tool.plans && JSON.parse(tool.plans)) || [{ name: "", price: "" }]
   );
 
-  const { updateTool } = useGlobalState();
+  const { updatetool } = useGlobalState();
 
   const checkStatus = (tool: any) => {
     if (new Date(tool?.paidTo) < new Date()) {
@@ -155,8 +155,8 @@ export default function ToolID({ tool, user, ads }: Props) {
               >
                 <Button
                   onClick={() => {
-                    const Tool = { toolUrl };
-                    updateTool(Tool);
+                    const tool = { toolUrl };
+                    updatetool(tool);
                   }}
                   variant="flat"
                   radius="full"

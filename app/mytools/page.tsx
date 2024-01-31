@@ -14,11 +14,11 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { PlusCircle } from 'lucide-react';
 import { Tabs, Tab } from "@nextui-org/react";
-import AllTools from './all';
+import Alltools from './all';
 
 
 
-export default async function MyTools() {
+export default async function Mytools() {
 
     const session = await getServerSession(authOptions);
 
@@ -32,7 +32,7 @@ export default async function MyTools() {
     }
   })
 
-  const allTools = await prisma.tools.findMany({
+  const alltools = await prisma.tools.findMany({
     orderBy: {
       createdAt: 'desc', // or 'desc' for descending order
     },
@@ -69,7 +69,7 @@ export default async function MyTools() {
     }
   })
 
-  const limitToolName = (toolName: string): string => {
+  const limittoolName = (toolName: string): string => {
     const words = toolName.split(' ');
     if (words.length > 3) {
       return words.slice(0, 3).join(' ') + '...';
@@ -86,7 +86,7 @@ export default async function MyTools() {
           <>
             <p>Click on a tool to Edit</p> <br />
 
-            {mytools.map((tool) => (
+            {mytools.map((tool: any) => (
               <Link key={tool.toolUrl} className="card-container" style={{ marginTop: '10px', width: '100%' }} href={"/edit/" + tool.toolUrl}>
                 <div className="products">
                   <Image
@@ -99,7 +99,7 @@ export default async function MyTools() {
                   />
                   <div className="card-content">
                     <h2 className="product-title" style={{ display: 'inline-block' }}>
-                      {limitToolName(tool.toolName)}
+                      {limittoolName(tool.toolName)}
                       {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '3px', display: 'inline' }} alt='' width={20} height={20} />
                         : ""}
                     </h2>
@@ -119,7 +119,7 @@ export default async function MyTools() {
                 radius="full"
                 style={{ width: '100%', backgroundColor: '#2589c5', color: 'white', marginBottom: '3px' }}
               >
-                <PlusCircle /> Add Tool
+                <PlusCircle /> Add tool
               </Button>
             </Link>
             <Image src="/nop.png" alt='no-product' height={320} width={320} />
@@ -134,7 +134,7 @@ export default async function MyTools() {
       </div>
       <div className="relative flex justify-center text-xs uppercase">
         <span className="px-2 bg-background text-muted-foreground">
-          ALL TOOLS
+          ALL toolS
         </span>
       </div>
       </div>
@@ -142,7 +142,7 @@ export default async function MyTools() {
 
 
 {admins?.role === "ADMIN" && (
-  <AllTools allTools={allTools} mytools={mytools} />
+  <Alltools alltools={alltools} mytools={mytools} />
 )}
 
   
