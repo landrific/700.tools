@@ -182,7 +182,7 @@ export const Submit = ({ tool, user, admin }: Props) => {
     setisLoad(true);
     e.preventDefault();
 
-    const tool = {
+    const Tool = {
       toolName,
       toolUrl,
       slogan,
@@ -195,7 +195,7 @@ export const Submit = ({ tool, user, admin }: Props) => {
     };
 
     try {
-      const res = await axios.post("/api/tools", tool);
+      const res = await axios.post("/api/tools", Tool);
 
       if (res.data.error) {
         toast.error(res.data.error);

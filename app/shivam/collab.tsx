@@ -134,7 +134,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
         case "toolName":
           settoolName(e.target.value.replace(/^( )+/, ''));
-          const urltool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
+          const urlTool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
       settoolUrl(urltool);
           break;
       case "slogan":
@@ -206,7 +206,7 @@ let currentProgress = 0;
      e.preventDefault();
    
  
-     const tool = {
+     const Tool = {
       
        toolName,
        toolUrl,
@@ -223,7 +223,7 @@ let currentProgress = 0;
      };
  
      try {
-       const res = await axios.post("/api/shivam", tool);
+       const res = await axios.post("/api/shivam", Tool);
  
        if (res.data.error) {
          

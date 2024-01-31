@@ -23,7 +23,7 @@ export default async function  Edit({ params }: { params: { id: any } }) {
     },
   });
 
-  const tool = await prisma.tools.findUnique({
+  const Tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
   

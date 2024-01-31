@@ -132,7 +132,7 @@ export const Submit = ({ reffer }: Props) => {
     switch (name) {
       case "toolName":
         settoolName(e.target.value.replace(/^( )+/, ""));
-        const urltool = e.target.value
+        const urlTool = e.target.value
           .replace(/^( )+/, "")
           .replace(/\s+/g, "-");
         settoolUrl(urltool);
@@ -201,7 +201,7 @@ export const Submit = ({ reffer }: Props) => {
     setisLoad(true);
     e.preventDefault();
 
-    const tool = {
+    const Tool = {
       toolName,
       toolUrl,
       slogan,
@@ -216,7 +216,7 @@ export const Submit = ({ reffer }: Props) => {
     };
 
     try {
-      const res = await axios.post("/api/data", tool);
+      const res = await axios.post("/api/data", Tool);
 
       if (res.data.error) {
         toast.error(res.data.error);

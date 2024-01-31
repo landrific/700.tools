@@ -98,9 +98,9 @@ const router = useRouter();
   };
 
   
-  const updatetool = async (tool) => {
+  const updateTool = async (tool) => {
     try {
-      const res = await axios.put(`/api/tools`, tool);
+      const res = await axios.put(`/api/tools`, Tool);
 
       
     } catch (error) {

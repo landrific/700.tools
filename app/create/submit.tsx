@@ -120,7 +120,7 @@ export const Submit = () => {
     switch (name) {
       case "toolName":
         settoolName(e.target.value.trim());
-        const urltool = e.target.value.trim().replace(/\s+/g, "-");
+        const urlTool = e.target.value.trim().replace(/\s+/g, "-");
 
         settoolUrl(urltool);
         break;
@@ -183,7 +183,7 @@ export const Submit = () => {
     setisLoad(true);
     e.preventDefault();
 
-    const tool = {
+    const Tool = {
       toolName,
       toolUrl,
       slogan,
@@ -196,7 +196,7 @@ export const Submit = () => {
     };
 
     try {
-      const res = await axios.post("/api/tools", tool);
+      const res = await axios.post("/api/tools", Tool);
 
       if (res.data.error) {
         toast.error(res.data.error);

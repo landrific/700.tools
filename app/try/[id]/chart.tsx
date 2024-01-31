@@ -34,7 +34,7 @@ export default function Chart({ tool }: Props) {
 
   useEffect(() => {
     // Sort the tool data by createdAt in ascending order
-    const sortedtool = [...tool].sort(
+    const sortedTool = [...tool].sort(
       (a, b) =>
         new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
     );

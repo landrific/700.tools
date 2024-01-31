@@ -41,14 +41,14 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
 
   const handleClicks = async (toolUrl: any) => {
 
-    const tool = {
+    const Tool = {
  
       toolUrl,    
       
     };
  
     try {
-     const res = await axios.put(`/api/tools`, tool);
+     const res = await axios.put(`/api/tools`, Tool);
  
       
     } catch (error) {

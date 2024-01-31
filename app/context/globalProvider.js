@@ -59,7 +59,7 @@ const router = useRouter();
   };
 
   
-  const deletetool = async (id) => {
+  const deleteTool = async (id) => {
     try {
       const res = await axios.delete(`/api/admin/${id}`);
       toast.success("tool deleted");
@@ -71,9 +71,9 @@ const router = useRouter();
     }
   };
 
-  const updatetool = async (tool) => {
+  const updateTool = async (tool) => {
     try {
-      const res = await axios.put(`/api/admin`, tool);
+      const res = await axios.put(`/api/admin`, Tool);
 
       toast.success("tool updated");
 

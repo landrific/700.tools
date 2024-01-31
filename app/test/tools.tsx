@@ -113,12 +113,12 @@ const ToolTest = ({ tools }: Props) => {
   const { updatetool } = useGlobalState();
 
   const handleClicks = async (toolUrl: any) => {
-    const tool = {
+    const Tool = {
       toolUrl,
     };
 
     try {
-      const res = await axios.put(`/api/tools`, tool);
+      const res = await axios.put(`/api/tools`, Tool);
     } catch (error) {}
   };
 

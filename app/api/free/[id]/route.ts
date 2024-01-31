@@ -12,7 +12,7 @@ export async function DELETE(
 
   
 
-    const tool = await prisma.tools.delete({
+    const Tool = await prisma.tools.delete({
       where: {
         toolUrl: id,
       },

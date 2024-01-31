@@ -5,7 +5,7 @@ import ToolTest2 from "./test";
 
 export default async function HOME() {
  
-  const tool = await prisma.tools.findMany({
+  const Tool = await prisma.tools.findMany({
     
   });
 
