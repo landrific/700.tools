@@ -73,7 +73,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header />
           
-          <div className="mx-auto max-w-2xl-c" >
+          <div className="" >
 
 <main className="mb-12">
             {children}
