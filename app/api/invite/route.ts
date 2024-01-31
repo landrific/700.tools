@@ -152,7 +152,7 @@ if (user.email) {
     return NextResponse.json(tools);
   }
   } catch (error) {
-    console.log("ERROR CREATING tool: ", error);
+    console.log("ERROR CREATING TOOL: ", error);
     return NextResponse.json({ error: "Error creating tool", status: 500 });
   }
 

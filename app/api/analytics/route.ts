@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getServerSession } from 'next-auth'
 import { authOptions } from "@/lib/auth";
-import toolItem from "../../admin/Components/toolItem/toolItem";
+
 
 
 export async function POST(req: Request) {
@@ -126,7 +126,7 @@ if (user.email) {
     return NextResponse.json(tools);
   }
   } catch (error) {
-    console.log("ERROR CREATING tool: ", error);
+    console.log("ERROR CREATING TOOL: ", error);
     return NextResponse.json({ error: "Error creating tool", status: 500 });
   }
 
