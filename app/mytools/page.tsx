@@ -1,9 +1,9 @@
 
 import prisma from '@/lib/prisma';
 import Link from 'next/link';
-
+import { differenceInDays, parse } from 'date-fns';
 import React from 'react';
-
+import styles from './CardLayout.module.css';
 import Image from 'next/image';
 import { Button, Chip } from "@nextui-org/react";
 
@@ -86,11 +86,11 @@ export default async function MyTools() {
           <>
             <p>Click on a tool to Edit</p> <br />
 
-            {mytools.map((tool:any) => (
+            {mytools.map((tool) => (
               <Link key={tool.toolUrl} className="card-container" style={{ marginTop: '10px', width: '100%' }} href={"/edit/" + tool.toolUrl}>
                 <div className="products">
                   <Image
-                    src={tool.logos+''}
+                    src={tool.imageURL || ''}
                     alt={tool.toolName}
                     height={80}
                     width={80}
@@ -100,7 +100,7 @@ export default async function MyTools() {
                   <div className="card-content">
                     <h2 className="product-title" style={{ display: 'inline-block' }}>
                       {limitToolName(tool.toolName)}
-                      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '2px', display: 'inline' }} alt='' width={20} height={20} />
+                      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '3px', display: 'inline' }} alt='' width={20} height={20} />
                         : ""}
                     </h2>
                     <p className="product-slogan">{tool.slogan}</p>
@@ -117,7 +117,7 @@ export default async function MyTools() {
             <Link key="create" href={'/add'}>
               <Button
                 radius="full"
-                style={{ width: '100%', color: 'white', marginBottom: '3px' }}
+                style={{ width: '100%', backgroundColor: '#2589c5', color: 'white', marginBottom: '3px' }}
               >
                 <PlusCircle /> Add Tool
               </Button>

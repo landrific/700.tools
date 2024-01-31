@@ -32,7 +32,14 @@ export default function AllTools({ allTools, mytools}: Props) {
       };
 
       const countToolsByColumn = (columnName: string, columnValue: boolean) => {
+        
         return allTools.filter((tool) => tool[columnName] === columnValue).length;
+      };
+      
+      const countToolsByDate = () => {
+       
+          return allTools.filter((tool) => new Date(tool['paidTo']) < new Date()).length;
+        
       };
 
       const countToolsByReffer = (refferValue: any) => {
@@ -67,6 +74,7 @@ export default function AllTools({ allTools, mytools}: Props) {
           <Tab key="accepted" title={"Accepted (" + countToolsByColumn('isAccepted', true)  + ")" }></Tab>
           <Tab key="pending" title={"Pending (" + notAcceptedNotRejectedCount  + ")" }></Tab>
           <Tab key="rejected" title={"Rejected (" + countToolsByColumn('isRejected', true)  + ")" }></Tab>
+          <Tab key="expired" title={"Expired (" + countToolsByDate() + ")" }></Tab>
           <Tab key="promoted" title={"Promoted (" + countToolsByColumn('isPromoted', true)  + ")" }></Tab>
           <Tab key="verified" title={"Verified ("  + countToolsByColumn('isVerified', true)  + ")" }></Tab>
           <Tab key="paid" title={"Paid ("  + countToolsByReffer('PAID')  + ")" }></Tab>
@@ -91,7 +99,10 @@ export default function AllTools({ allTools, mytools}: Props) {
               return alltool.toolUrl !== mytools?.toolUrl && !alltool.isAccepted && !alltool.isRejected;
             } else if (selected === 'rejected') {
                 return alltool.toolUrl !== mytools?.toolUrl && alltool.isRejected;
-              } else if (selected === 'promoted') {
+              } else if (selected === 'expired') {
+                return alltool.toolUrl !== mytools?.toolUrl && new Date(alltool.paidTo) < new Date();
+              }
+               else if (selected === 'promoted') {
                 return alltool.toolUrl !== mytools?.toolUrl && alltool.isPromoted;
               } else if (selected === 'verified') {
                 return alltool.toolUrl !== mytools?.toolUrl && alltool.isVerified;
@@ -115,7 +126,7 @@ export default function AllTools({ allTools, mytools}: Props) {
 
     <div className="products">
     <Image
-      src={product.logos}
+      src={product.imageURL}
       alt={product.toolName}
       height={80}
       width={80}
@@ -125,7 +136,7 @@ export default function AllTools({ allTools, mytools}: Props) {
     
     <h2 className="product-title" style={{ display: 'inline-block' }}>
       {limitToolName(product.toolName)} 
-      {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'2px', display:'inline'}} alt='' width={20} height={20} />
+      {product.isPromoted || product.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'3px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h2>
   
       <p className="product-slogan">{product.slogan}</p>
