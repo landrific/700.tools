@@ -31,7 +31,7 @@ interface Props {
   tools: any[];
 }
 
-const ToolTest2 = ({ tools }: Props) => {
+const ToolTEST2 = ({ tools }: Props) => {
   const [clickedItemId, setClickedItemId] = useState<number | null>(null);
   const [clicked, setClicked] = useState(false);
 
@@ -54,19 +54,20 @@ const ToolTest2 = ({ tools }: Props) => {
     <>
       <div className={"cardGrid"}>
         {tools.length > 0 ? (
-          tools.map((tool: any) => (
-            <div key={tool.id} onClick={() => handleClick(tool.id)}>
+          tools.map((Tool) => (
+            <div key={Tool.id} onClick={() => handleClick(Tool.id)}>
               <ToolCard
-                key={tool.id}
-                toolName={tool.toolName}
-                toolUrl={tool.toolUrl}
-                website={tool.website}
-                slogan={tool.slogan}
-                logos={tool.logos}
-                isClicked={clicked && clickedItemId === tool.id}
-                twitter={tool.twitter}
+                key={Tool.id}
+                toolName={Tool.toolName}
+                toolUrl={Tool.toolUrl}
+                website={Tool.website}
+                slogan={Tool.slogan}
+                imageURL={Tool.logos}
+                logos={Tool.logos}
+                isClicked={clicked && clickedItemId === Tool.id}
+                twitter={Tool.twitter}
                 isPromoted={false}
-                isNew={isNewProduct(new Date(tool.createdAt))}
+                isNew={isNewProduct(new Date(Tool.createdAt))}
               />
             </div>
           ))
@@ -80,4 +81,4 @@ const ToolTest2 = ({ tools }: Props) => {
   );
 };
 
-export default ToolTest2;
+export default ToolTEST2;

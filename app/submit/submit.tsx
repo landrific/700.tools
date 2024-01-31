@@ -44,8 +44,8 @@ export const Submit = ({ admins }: Props) => {
   const { edgestore } = useEdgeStore();
 
   const [Owner, setOwner] = useState("");
-  const [toolName, settoolName] = useState("");
-  const [toolUrl, settoolUrl] = useState("");
+  const [toolName, setToolName] = useState("");
+  const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(localStorage.getItem('website'));
@@ -126,9 +126,9 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         break;
 
         case "toolName":
-          settoolName(e.target.value.replace(/^( )+/, ''));
-          const urltool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
-      settoolUrl(urltool);
+          setToolName(e.target.value.replace(/^( )+/, ''));
+          const urlTool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
+      setToolUrl(urlTool);
           break;
       case "slogan":
         setSlogan(e.target.value);
@@ -224,7 +224,7 @@ let currentProgress = 0;
        }
  
        if (!res.data.error) {
-        toast.success("tool created successfully.");
+        toast.success("Tool created successfully.");
         
          setisLoad(false);
          
@@ -307,10 +307,10 @@ let currentProgress = 0;
     <Input
         type="text"
         id="toolName"
-        label="tool Name"
+        label="Tool Name"
         isRequired
         disabled={isLOAD}
-        placeholder="700 tools"
+        placeholder="700 Tools"
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -380,7 +380,7 @@ let currentProgress = 0;
     </span>
   }
         disabled={isLOAD}
-        placeholder="700 tools: Founder tool showcase."
+        placeholder="700 Tools: Founder tool showcase."
         name="slogan"
             onChange={handleChange("slogan")}
       />
@@ -557,7 +557,7 @@ let currentProgress = 0;
 
 
   <Button  type="submit" isLoading={isLOAD}
-          value="Add tool">Create</Button>
+          value="Add Tool">Create</Button>
 </div>
 </form>
 

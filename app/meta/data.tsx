@@ -19,22 +19,14 @@ const getPrismaData = async () => {
   }
 };
 
-// Export a function to generate metadata with Prisma data
-export const generateMetadata = async (): Promise<Metadata> => {
-  const prismaData = await getPrismaData();
-
-  // You might want to add additional checks for prismaData validity here
-
-  const metadata: Metadata = {
-    title: prismaData?.toolName || 'Default Title', 
-    description: 'TEST PAGE',
-    openGraph: {
-      images: 'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/b6d541d1-94cc-4303-8f02-c6a68ad46fc3.webp',
-    },
-    twitter: {
-      images: 'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/b6d541d1-94cc-4303-8f02-c6a68ad46fc3.webp',
-    },
-  };
-
-  return metadata;
-};
+export async function generateMetadata(): Promise<Metadata> {
+  
+  return {
+    title: 'Newsletter', 
+    description: 'Newsletter Page for users',
+  openGraph: {
+    images: 'https://cdn.700.tools/feature.jpg',
+  },
+  keywords: "Services, Directories, Ai Directories, Ai Tools, Tools, Best Tools",
+  }
+}

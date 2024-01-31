@@ -6,7 +6,7 @@ const PrivacyPolicy = () => (
     <h1><strong style={{fontSize: '28px', marginBottom:'10px'}}>Privacy Policy</strong></h1>
 
     <p>
-      Welcome to 700 tools. Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services.
+      Welcome to 700 Tools. Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services.
     </p>
 
     <section>

@@ -6,15 +6,18 @@ import { Metadata } from "next";
 import { redirect } from 'next/navigation';
 
 
-export const metadata: Metadata = {
-  title: 'Newsletter', 
-  description: 'Newsletter Page for users',
+
+export async function generateMetadata(): Promise<Metadata> {
+  
+  return {
+    title: 'Newsletter', 
+    description: 'Newsletter Page for users',
   openGraph: {
     images: 'https://cdn.700.tools/feature.jpg',
   },
-
-  
-};
+  keywords: "Services, Directories, Ai Directories, Ai Tools, Tools, Best Tools",
+  }
+}
 
 export default async function checkSubscription({ params }: { params: { id: any } }) {
 

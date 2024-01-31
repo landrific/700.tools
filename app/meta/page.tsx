@@ -1,15 +1,16 @@
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: 'About Page', 
-  description: 'TEST PAGE',
+export async function generateMetadata(): Promise<Metadata> {
+  
+  return {
+    title: 'Newsletter', 
+    description: 'Newsletter Page for users',
   openGraph: {
-    images: 'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/b6d541d1-94cc-4303-8f02-c6a68ad46fc3.webp',
+    images: 'https://cdn.700.tools/feature.jpg',
   },
-  twitter: {
-    images: 'https://files.edgestore.dev/dj91o4gftcadelix/myPublicImages/_public/post/b6d541d1-94cc-4303-8f02-c6a68ad46fc3.webp',
-  },
-};
+  keywords: "Services, Directories, Ai Directories, Ai Tools, Tools, Best Tools",
+  }
+}
 
 const Home: React.FC = () => {
 

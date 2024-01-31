@@ -1,18 +1,18 @@
 import prisma from "@/lib/prisma";
-import toolsTEST from "./tools";
-import ToolTest2 from "./test";
+import ToolsTEST from "./tools";
+import ToolTEST2 from "./test";
 
 
 export default async function HOME() {
  
-  const Tool = await prisma.tools.findMany({
+  const tool = await prisma.tools.findMany({
     
   });
 
   return (
     <>
 
-    <ToolTest2 tools={tool} />
+    <ToolTEST2 tools={tool} />
 
     </>
   )

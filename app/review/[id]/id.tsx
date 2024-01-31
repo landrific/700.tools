@@ -49,7 +49,15 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
  const toolUrl = tool.toolUrl;
 
+  let status = '';
 
+    if (tool?.isAccepted) {
+      status = 'Accepted';
+    } else if (tool?.isRejected) {
+      status = 'Rejected';
+    } else {
+      status = 'In Review';
+    }
   
     const handleButtonClick = async () => {
       
@@ -64,16 +72,16 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
     const handleAccept = async () => {
       
-       const data = {
+       const Tool = {
          
          toolUrl,
          isAccepted: !tool.isAccepted,
-        isRejected: false,
+        
          
        };
    
        try {
-         const res = await axios.put(`/api/admin`, data);
+         const res = await axios.put(`/api/admin`, Tool);
    
          if (res.data.error) {
            
@@ -82,7 +90,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
          }
    
          if (!res.data.error) {
-          toast.success("tool Accepted.");
+          toast.success("Tool Accepted.");
           
          }
          
@@ -101,7 +109,6 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         
         toolUrl,
         
-        isAccepted: false,
         isRejected: !tool.isRejected,
         
       };
@@ -116,7 +123,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("tool Rejected.");
+         toast.success("Tool Rejected.");
          
         }
         
@@ -132,7 +139,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
     const handleDelete = async () => {
       try {
         const res = await axios.delete(`/api/admin/${tool.toolUrl}`);
-        toast.success("tool deleted");
+        toast.success("Tool deleted");
   
         router.push("/mytools")
       } catch (error) {
@@ -161,7 +168,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("tool Accepted.");
+         toast.success("Tool Accepted.");
          
         }
         
@@ -193,7 +200,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("tool Verified.");
+         toast.success("Tool Verified.");
          
         }
         
@@ -207,31 +214,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
     };
 
 
-    const checkStatus = (tool: any) => {
-      if (new Date(tool?.paidTo) < new Date()) {
-        return 'Expired';
-      } else if (tool.isAccepted) {
-        return 'Accepted';
-      } else if (tool.isRejected) {
-        return 'Rejected';
-      } else {
-        return 'In Review';
-      }
-    };
-    const getStatusBadgeStyle = (tool: any) => {
-      const status = checkStatus(tool);
-    
-      return {
-        backgroundColor: getStatusColor(status),
-        fontWeight: "18px",
-        width: 'fit-content',
-        color: 'black',
-        padding: '2px 15px 2px 15px',
-        borderRadius: '50px',
-      };
-    };
-
- const handle1Month = async () => {
+    const handle1Month = async () => {
       
       const currentDate = new Date();
 
@@ -288,7 +271,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
     
      {/* Circular Image */}
      <Image
-       src={tool.imageURL} // Replace with the actual path to your image
+       src={tool.logos} // Replace with the actual path to your image
        alt={tool.toolName}
        width={80} height={80}
        
@@ -303,15 +286,21 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
 
       
 
-       toolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
+       ToolName: <h1  style={{ fontSize:'18px', display: 'inline-block' }}>
        <strong>{tool?.toolName} </strong>
       {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{minHeight: "5px", margin:'1px', display:'inline'}} alt='' width={20} height={20} />
      : "" } </h1>
        {/* Status */}
 
-                 <span style={getStatusBadgeStyle(tool)}>
-  {checkStatus(tool)}
-</span>
+                <span style={{
+                  backgroundColor: getStatusColor(status),
+                  fontWeight: "18px",
+                  color:'black',
+                  padding: '2px 15px 2px 15px',
+                  borderRadius: '50px',
+                }}>
+                  {status}
+                </span>
           
 
        
@@ -351,15 +340,13 @@ Twitter:
     <hr />
     Verified: {tool.isVerified ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handleVerified}> {tool.isVerified ? "Disable" : "Enable"} </Button> }  <br /><hr />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
-
- <Button
+    <Button
           
           onClick={handle1Month}   >
           Add 1 Month
         </Button>
 
         <hr />
-
     <Button
           className="reject"
           onClick={handleReject}   >
@@ -494,8 +481,6 @@ function getStatusColor(status : any) {
       return 'red';
     case 'In Review':
       return 'orange';
-      case 'Expired':
-      return '#b6b713';
     default:
       return 'black'; // Default color for other statuses
   }

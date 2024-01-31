@@ -51,8 +51,8 @@ const Collab: React.FC = () => {
   const { edgestore } = useEdgeStore();
 
   const [Owner, setOwner] = useState(searchParams?.get('email') || '');
-  const [toolName, settoolName] = useState(searchParams?.get('toolName') || '');
-  const [toolUrl, settoolUrl] = useState(searchParams?.get('toolName')?.replace(/^( )+/, '').replace(/\s+/g, '-'));
+  const [toolName, setToolName] = useState(searchParams?.get('toolName') || '');
+  const [toolUrl, setToolUrl] = useState(searchParams?.get('toolName')?.replace(/^( )+/, '').replace(/\s+/g, '-'));
   const [slogan, setSlogan] = useState(searchParams?.get('slogan') || '');
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(searchParams?.get('website')?.replace(/https?:\/\//g, '') || '');
@@ -133,9 +133,9 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
         break;
 
         case "toolName":
-          settoolName(e.target.value.replace(/^( )+/, ''));
-          const urltool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
-      settoolUrl(urltool);
+          setToolName(e.target.value.replace(/^( )+/, ''));
+          const urlTool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
+      setToolUrl(urlTool);
           break;
       case "slogan":
         setSlogan(e.target.value);
@@ -175,7 +175,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 const currentDate = new Date();
 
   // Add 6 months to the current date
-  const paidTo = addMonths(currentDate, 1);
+  const paidTo = addMonths(currentDate, 6);
 
 
 const handleUpload = async (file: any) => {
@@ -217,7 +217,6 @@ let currentProgress = 0;
        twitter,
        plans,
        Owner: Owner || null,
-       paidTo,
       
        
      };
@@ -232,7 +231,7 @@ let currentProgress = 0;
        }
  
        if (!res.data.error) {
-        toast.success("tool created successfully.");
+        toast.success("Tool created successfully.");
         
          setisLoad(false);
          
@@ -313,11 +312,11 @@ let currentProgress = 0;
     <Input
         type="text"
         id="toolName"
-        label="tool Name"
+        label="Tool Name"
         value={toolName}
         isRequired
         disabled={isLOAD}
-        placeholder="700 tools"
+        placeholder="700 Tools"
          endContent={
     <span style={{cursor: 'pointer'}}> 
       
@@ -388,7 +387,7 @@ let currentProgress = 0;
     </span>
   }
         disabled={isLOAD}
-        placeholder="700 tools: Founder tool showcase."
+        placeholder="700 Tools: Founder tool showcase."
         name="slogan"
             onChange={handleChange("slogan")}
       />
@@ -565,7 +564,7 @@ let currentProgress = 0;
 
 
   <Button  type="submit" isLoading={isLOAD}
-          value="Add tool">Create</Button>
+          value="Add Tool">Create</Button>
 </div>
 </form>
 

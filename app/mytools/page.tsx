@@ -1,9 +1,9 @@
 
 import prisma from '@/lib/prisma';
 import Link from 'next/link';
-import { differenceInDays, parse } from 'date-fns';
+
 import React from 'react';
-import styles from './CardLayout.module.css';
+
 import Image from 'next/image';
 import { Button, Chip } from "@nextui-org/react";
 
@@ -14,11 +14,11 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { PlusCircle } from 'lucide-react';
 import { Tabs, Tab } from "@nextui-org/react";
-import Alltools from './all';
+import AllTools from './all';
 
 
 
-export default async function Mytools() {
+export default async function MyTools() {
 
     const session = await getServerSession(authOptions);
 
@@ -32,7 +32,7 @@ export default async function Mytools() {
     }
   })
 
-  const alltools = await prisma.tools.findMany({
+  const allTools = await prisma.tools.findMany({
     orderBy: {
       createdAt: 'desc', // or 'desc' for descending order
     },
@@ -69,7 +69,7 @@ export default async function Mytools() {
     }
   })
 
-  const limittoolName = (toolName: string): string => {
+  const limitToolName = (toolName: string): string => {
     const words = toolName.split(' ');
     if (words.length > 3) {
       return words.slice(0, 3).join(' ') + '...';
@@ -86,11 +86,11 @@ export default async function Mytools() {
           <>
             <p>Click on a tool to Edit</p> <br />
 
-            {mytools.map((tool: any) => (
+            {mytools.map((tool:any) => (
               <Link key={tool.toolUrl} className="card-container" style={{ marginTop: '10px', width: '100%' }} href={"/edit/" + tool.toolUrl}>
                 <div className="products">
                   <Image
-                    src={tool.imageURL || ''}
+                    src={tool.logos+''}
                     alt={tool.toolName}
                     height={80}
                     width={80}
@@ -99,8 +99,8 @@ export default async function Mytools() {
                   />
                   <div className="card-content">
                     <h2 className="product-title" style={{ display: 'inline-block' }}>
-                      {limittoolName(tool.toolName)}
-                      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '3px', display: 'inline' }} alt='' width={20} height={20} />
+                      {limitToolName(tool.toolName)}
+                      {tool.isPromoted || tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '2px', display: 'inline' }} alt='' width={20} height={20} />
                         : ""}
                     </h2>
                     <p className="product-slogan">{tool.slogan}</p>
@@ -117,9 +117,9 @@ export default async function Mytools() {
             <Link key="create" href={'/add'}>
               <Button
                 radius="full"
-                style={{ width: '100%', backgroundColor: '#2589c5', color: 'white', marginBottom: '3px' }}
+                style={{ width: '100%', color: 'white', marginBottom: '3px' }}
               >
-                <PlusCircle /> Add tool
+                <PlusCircle /> Add Tool
               </Button>
             </Link>
             <Image src="/nop.png" alt='no-product' height={320} width={320} />
@@ -134,7 +134,7 @@ export default async function Mytools() {
       </div>
       <div className="relative flex justify-center text-xs uppercase">
         <span className="px-2 bg-background text-muted-foreground">
-          ALL toolS
+          ALL TOOLS
         </span>
       </div>
       </div>
@@ -142,7 +142,7 @@ export default async function Mytools() {
 
 
 {admins?.role === "ADMIN" && (
-  <Alltools alltools={alltools} mytools={mytools} />
+  <AllTools allTools={allTools} mytools={mytools} />
 )}
 
   

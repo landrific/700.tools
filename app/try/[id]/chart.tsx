@@ -104,7 +104,7 @@ export default function Chart({ tool }: Props) {
     );
 
     // Fill in data from the actual tool dataset
-    sortedtool
+    sortedTool
       .filter((dataSet) => new Date(dataSet.createdAt) >= startDate)
       .forEach((dataSet) => {
         const dateKey =

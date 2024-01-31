@@ -126,7 +126,7 @@
 
 .product-card-wrapper {
   position: relative;
-  
+  padding: 5px;
 }
 
 .a {
@@ -174,41 +174,34 @@
 }
 
 .max-w-2xl-c {
-  max-width: 50rem;
+  padding: 20px;
 }
 
 @media screen and (max-width: 768px) { /* Adjust the breakpoint as needed */
   .product-card-wrapper {
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
     
   }
   .product-card-wrapper a {
     flex-basis: 50%; /* Display two items in a row */
-  }
-
-  .max-w-2xl-c {
-    max-width: 0rem;
   }
 }
 
 .card-container {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between; /* Distribute space evenly between cards */
-  
+  justify-content: center;
 }
 
-.card {
-  width: 49%; /* Adjust the width as per your design */  
-  
-  margin-bottom: 15px;
-  background-color: transparent;
-  
+
+.search {
+  width: 85%;
 }
 
 .alerts {
-  width: 49%; /* Adjust the width as per your design */  
+  width: 45%; /* Adjust the width as per your design */  
   margin-bottom: 5px;
   background-color: transparent;
   
@@ -221,9 +214,15 @@
 
 @media (max-width: 768px) {
   .card {
-    width: 100%; /* On mobile, display 1 card in a row */
+    min-height: 170px;
+    min-width: 100%;
+    max-height: 170px;
+    max-width: 100%;
   }
 
+  .search {
+    width: 100%;
+  }
   .alerts {
     width: 100%; /* On mobile, display 1 card in a row */
   }

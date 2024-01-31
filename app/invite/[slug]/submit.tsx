@@ -52,8 +52,8 @@ export const Submit = ({ reffer }: Props) => {
 
   const { edgestore } = useEdgeStore();
 
-  const [toolName, settoolName] = useState("");
-  const [toolUrl, settoolUrl] = useState("");
+  const [toolName, setToolName] = useState("");
+  const [toolUrl, setToolUrl] = useState("");
   const [slogan, setSlogan] = useState("");
   const [description, setDescription] = useState<string>("");
   const [website, setWebsite] = useState(localStorage.getItem("website"));
@@ -131,11 +131,11 @@ export const Submit = ({ reffer }: Props) => {
 
     switch (name) {
       case "toolName":
-        settoolName(e.target.value.replace(/^( )+/, ""));
-        const urltool = e.target.value
+        setToolName(e.target.value.replace(/^( )+/, ""));
+        const urlTool = e.target.value
           .replace(/^( )+/, "")
           .replace(/\s+/g, "-");
-        settoolUrl(urltool);
+        setToolUrl(urlTool);
         break;
       case "slogan":
         setSlogan(e.target.value);
@@ -224,7 +224,7 @@ export const Submit = ({ reffer }: Props) => {
       }
 
       if (!res.data.error) {
-        toast.success("tool created successfully.");
+        toast.success("Tool created successfully.");
 
         setisLoad(false);
         router.push("/mytools");
@@ -278,10 +278,10 @@ export const Submit = ({ reffer }: Props) => {
             <Input
               type="text"
               id="toolName"
-              label="tool Name"
+              label="Tool Name"
               isRequired
               disabled={isLOAD}
-              placeholder="700 tools"
+              placeholder="700 Tools"
               endContent={
                 <span style={{ cursor: "pointer" }}>
                   <Popover
@@ -344,7 +344,7 @@ export const Submit = ({ reffer }: Props) => {
                 </span>
               }
               disabled={isLOAD}
-              placeholder="700 tools: Founder tool showcase."
+              placeholder="700 Tools: Founder tool showcase."
               name="slogan"
               onChange={handleChange("slogan")}
             />
@@ -506,7 +506,7 @@ export const Submit = ({ reffer }: Props) => {
           </center>
         </div>
 
-        <Button type="submit" isLoading={isLOAD} value="Add tool">
+        <Button type="submit" isLoading={isLOAD} value="Add Tool">
           Create
         </Button>
       </div>

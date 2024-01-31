@@ -17,7 +17,6 @@ interface Props {
   website: any;
   twitter: any;
   isPromoted: any;
-  isVerified: any;
   isClicked: any;
   isNew: any;
 }
@@ -32,12 +31,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       images: props.logos || 'https://cdn.700.tools/feature.jpg',
     },
-  keywords: "Services, Directories, Ai Directories, Ai tools, tools, Best tools",
+  keywords: "Services, Directories, Ai Directories, Ai Tools, Tools, Best Tools",
   }
 }
 
 
-const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromoted, isVerified, isNew, isClicked } : Props) => {
+const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromoted, isNew, isClicked } : Props) => {
 
   const handleClicks = async (toolUrl: any) => {
 
@@ -48,7 +47,7 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
     };
  
     try {
-     const res = await axios.put(`/api/tools`, Tool);
+     const res = await axios.put(`/api/Tools`, Tool);
  
       
     } catch (error) {
@@ -66,20 +65,6 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
           <Image src={logos} alt={toolName} width={60} height={60} style={{borderRadius:'50px'}} />
           <div className="flex flex-col items-start justify-center gap-1">
           <h4 className="font-semibold leading-none text-small text-default-600">{toolName}
-          {isPromoted || isVerified && (
-                          <Image
-                            src={"/verified.png"}
-                            style={{
-                              minHeight: "5px",
-                              margin: "3px",
-                              display: "inline",
-                            }}
-                            alt=""
-                            width={20}
-                            height={20}
-                          />
-                          ) }
-
     </h4>
             <h5 className="tracking-tight text-small ">{twitter && ('@'+twitter)}</h5>
           </div>

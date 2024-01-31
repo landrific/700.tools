@@ -28,7 +28,7 @@ interface Props {
   tools: any;
 }
 
-const ToolTest = ({ tools }: Props) => {
+const ToolTEST = ({ tools }: Props) => {
   const [isFollowed, setIsFollowed] = React.useState(false);
 
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -110,7 +110,7 @@ const ToolTest = ({ tools }: Props) => {
     };
   }, [visibleItems, tools.length]);
 
-  const { updatetool } = useGlobalState();
+  const { updateTool } = useGlobalState();
 
   const handleClicks = async (toolUrl: any) => {
     const Tool = {
@@ -118,7 +118,7 @@ const ToolTest = ({ tools }: Props) => {
     };
 
     try {
-      const res = await axios.put(`/api/tools`, Tool);
+      const res = await axios.put(`/api/Tools`, Tool);
     } catch (error) {}
   };
 
@@ -143,7 +143,7 @@ const ToolTest = ({ tools }: Props) => {
   const limitedtools = sortedtools.slice(0, visibleItems);
 
   const limitedtoolsP = sortedtoolsP.slice(0, visibleItems);
-  const filteredPromotedtools = limitedtoolsP.filter(
+  const filteredPromotedTools = limitedtoolsP.filter(
     (tool) => tool.isPromoted && tool.endsPromoted > new Date()
   );
 
@@ -153,7 +153,7 @@ const ToolTest = ({ tools }: Props) => {
       post.slogan?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const limittoolName = (toolName: string): string => {
+  const limitToolName = (toolName: string): string => {
     const words = toolName.split(" ");
     if (words.length > 3) {
       return words.slice(0, 3).join(" ") + "...";
@@ -203,8 +203,8 @@ const ToolTest = ({ tools }: Props) => {
 
           {limitedtools.length > 0 ? (
             <div className="card-container" style={{ marginTop: "10px" }}>
-              {filteredPromotedtools.length > 0 &&
-                filteredPromotedtools.map((product: any) => (
+              {filteredPromotedTools.length > 0 &&
+                filteredPromotedTools.map((product) => (
                   <div className="product-card-wrapper" key={product.id}>
                     <Link
                       target="_blank"
@@ -277,7 +277,7 @@ const ToolTest = ({ tools }: Props) => {
                 ))}
 
               {filteredtools.length > 0 ? (
-                filteredtools.slice(0, visibleItems).map((product: any) => (
+                filteredtools.slice(0, visibleItems).map((product) => (
                   <div className="product-card-wrapper" key={product.id}>
                     <Link
                       className="card"
@@ -385,4 +385,4 @@ const ToolTest = ({ tools }: Props) => {
   );
 };
 
-export default ToolTest;
+export default ToolTEST;

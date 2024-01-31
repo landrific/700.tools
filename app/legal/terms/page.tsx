@@ -6,7 +6,7 @@ const TermsOfService = () => (
     <h1><strong style={{fontSize: '28px', marginBottom:'10px'}}>Terms of Service</strong></h1>
 
     <p>
-      Welcome to 700 tools. By using our website and services, you agree to comply with and be bound by the following terms and conditions of use. Please review these terms carefully. If you do not agree to these terms, you should not use our Services.
+      Welcome to 700 Tools. By using our website and services, you agree to comply with and be bound by the following terms and conditions of use. Please review these terms carefully. If you do not agree to these terms, you should not use our Services.
     </p>
 
     <section>
@@ -50,10 +50,10 @@ const TermsOfService = () => (
     <section>
       <h2><strong>6. Intellectual Property</strong></h2>
       <p>
-        700 tools acts as a platform for showcasing tools and products developed by third-party founders. All content and materials available on the Services, including but not limited to text, graphics, logos, icons, images, and software, belong to the respective founders or licensors and are protected by applicable intellectual property laws.
+        700 Tools acts as a platform for showcasing tools and products developed by third-party founders. All content and materials available on the Services, including but not limited to text, graphics, logos, icons, images, and software, belong to the respective founders or licensors and are protected by applicable intellectual property laws.
       </p>
       <p>
-        700 tools does not claim ownership of the showcased tools or their intellectual property. Each founder is responsible for their own tool and associated intellectual property rights.
+        700 Tools does not claim ownership of the showcased tools or their intellectual property. Each founder is responsible for their own tool and associated intellectual property rights.
       </p>
       <p>
         If you believe that any content on the platform infringes on intellectual property rights, please contact the respective founder directly. We encourage founders to showcase their tools while respecting the intellectual property of others.
@@ -70,7 +70,7 @@ const TermsOfService = () => (
     <section>
       <h2><strong>8. Limitation of Liability</strong></h2>
       <p>
-        To the fullest extent permitted by applicable law, 700 tools and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues.
+        To the fullest extent permitted by applicable law, 700 Tools and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues.
       </p>
     </section>
 

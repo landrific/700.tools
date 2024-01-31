@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/alert"
 
 const metadata = {
-  title: 'm--700.tools - List and Grow Your tools',
+  title: 'm--700.tools - List and Grow Your Tools',
   description: "700.tools is a dynamic platform that empowers tool owners to effortlessly list their services, expand their reach, and maximize growth potential. Join our community of tool enthusiasts and enthusiasts alike, and experience the ultimate hub for tool sharing and discovery. Whether you're a professional offering your services or a user in need, 700.tools is your go-to destination for connecting and thriving in the world of tools.",
   image: 'https://cdn.700.tools/feature.jpg',
 };
@@ -21,8 +21,8 @@ export default function Contact() {
 <AlertTitle><h1 style={{fontSize:'20px', marginBottom:'10px'}}>Contact Page</h1></AlertTitle>
 
 <AlertDescription>
-      <p style={{fontSize:'18px', marginBottom:'10px'}}>You can reach us at: <a href="mailto:support@700.tools">support@700.tools</a></p>
-      <p style={{fontSize:'18px', marginBottom:'10px'}}>Follow us on social media:</p>
+      <span >You can reach us at: <a href="mailto:support@700.tools">support@700.tools</a></span>
+      <span >Follow us on social media:</span>
       <ul>
         <li>
         <a

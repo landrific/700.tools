@@ -28,7 +28,7 @@ export default function Contact() {
             <Newspaper className="h-4 w-4" />
               <AlertTitle>Newsletter</AlertTitle>
               <AlertDescription>
-                {"Maximize Visibility: Feature Your tool in Our Weekly Newsletter!"}
+                {"Maximize Visibility: Feature Your Tool in Our Weekly Newsletter!"}
               </AlertDescription>
             </Alert>
           </div>

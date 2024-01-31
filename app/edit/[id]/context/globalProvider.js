@@ -19,7 +19,7 @@ const router = useRouter();
   const [modal, setModal] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
 
-  const [tools, settools] = useState([]);
+  const [Tools, setTools] = useState([]);
 
   const theme = themes[selectedTheme];
 
@@ -36,10 +36,10 @@ const router = useRouter();
     setCollapsed(!collapsed);
   };
 
-  const alltools = async () => {
+  const allTools = async () => {
     setIsLoading(true);
     try {
-      const res = await axios.get("/api/tools");
+      const res = await axios.get("/api/Tools");
 
       const sorted = res.data.sort((a, b) => {
         return (
@@ -47,7 +47,7 @@ const router = useRouter();
         );
       });
 
-      settools(sorted);
+      setTools(sorted);
 
       
       setIsLoading(false);
@@ -58,10 +58,11 @@ const router = useRouter();
   };
 
   
-  const updateTool = async (tool) => {
+  const updateTool = async (Tool) => {
     try {
-      const res = await axios.put(`/api/tools`, Tool);
+      const res = await axios.put(`/api/Tools`, Tool);
 
+      console.log(res.data);
       
     } catch (error) {
       console.log(error);
@@ -69,9 +70,9 @@ const router = useRouter();
     }
   };
 
-  const completedtools = tools.filter((tool) => tool.isAccepted === true && tool.isRejected === false);
-  const importanttools = tools.filter((tool) => tool.isRejected === true && tool.isAccepted === false);
-  const incompletetools = tools.filter((tool) => tool.isAccepted === false && tool.isRejected === false);
+  const completedTools = Tools.filter((Tool) => Tool.isAccepted === true && Tool.isRejected === false);
+  const importantTools = Tools.filter((Tool) => Tool.isRejected === true && Tool.isAccepted === false);
+  const incompleteTools = Tools.filter((Tool) => Tool.isAccepted === false && Tool.isRejected === false);
 
 //here
 
@@ -79,17 +80,17 @@ const router = useRouter();
     <GlobalContext.Provider
       value={{
         theme,
-        tools,
+        Tools,
         
         isLoading,
-        completedtools,
-        importanttools,
-        incompletetools,
-        updatetool,
+        completedTools,
+        importantTools,
+        incompleteTools,
+        updateTool,
         modal,
         openModal,
         closeModal,
-        alltools,
+        allTools,
         collapsed,
         collapseMenu,
       }}

@@ -168,7 +168,7 @@
 }
 
 .max-w-2xl-c {
-  max-width: 50rem;
+  padding: 20px;
 }
 
 @media screen and (max-width: 768px) { /* Adjust the breakpoint as needed */
