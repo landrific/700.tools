@@ -49,7 +49,7 @@ export default async function checkSubscription({ params }: Props) {
 
   const user = session?.user || {};
 
-  const Tool = await prisma.tools.findUnique({
+  const tool = await prisma.tools.findUnique({
     where: {
       toolUrl: params.id,
       
