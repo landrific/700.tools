@@ -24,13 +24,13 @@ model Users {
 
     toolsLimit Int @default(0)
 
-    tools tools[]
+    tools Tools[]
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
 
-model tools {
+model Tools {
     id           Int       @id @default(autoincrement())
     Owner        String?
     toolName     String
@@ -52,7 +52,7 @@ model tools {
     endsPromoted DateTime?
     isAccepted   Boolean   @default(false)
     isRejected   Boolean   @default(false)
-    paidTo       DateTime?
+    paidTo       DateTime
     createdAt    DateTime  @default(now()) @map("created_at")
     updatedAt    DateTime  @updatedAt
 
