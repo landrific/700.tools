@@ -132,7 +132,7 @@ export const Submit = ({ reffer }: Props) => {
     switch (name) {
       case "toolName":
         settoolName(e.target.value.replace(/^( )+/, ""));
-        const urlTool = e.target.value
+        const urltool = e.target.value
           .replace(/^( )+/, "")
           .replace(/\s+/g, "-");
         settoolUrl(urltool);

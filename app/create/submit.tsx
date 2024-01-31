@@ -120,7 +120,7 @@ export const Submit = () => {
     switch (name) {
       case "toolName":
         settoolName(e.target.value.trim());
-        const urlTool = e.target.value.trim().replace(/\s+/g, "-");
+        const urltool = e.target.value.trim().replace(/\s+/g, "-");
 
         settoolUrl(urltool);
         break;

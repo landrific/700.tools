@@ -134,7 +134,7 @@ const handlePlanChange = (index: number, field: keyof Plan, value: string): void
 
         case "toolName":
           settoolName(e.target.value.replace(/^( )+/, ''));
-          const urlTool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
+          const urltool = e.target.value.replace(/^( )+/, '').replace(/\s+/g, '-');
       settoolUrl(urltool);
           break;
       case "slogan":
