@@ -41,6 +41,7 @@ export async function PUT(req: Request) {
         acceptedBy: user.name,
         isPromoted,
         isVerified,
+        paidTo,
         
       },
     });
