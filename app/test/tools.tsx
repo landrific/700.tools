@@ -204,7 +204,7 @@ const toolTEST = ({ tools }: Props) => {
           {limitedtools.length > 0 ? (
             <div className="card-container" style={{ marginTop: "10px" }}>
               {filteredPromotedtools.length > 0 &&
-                filteredPromotedtools.map((product) => (
+                filteredPromotedtools.map((product: any) => (
                   <div className="product-card-wrapper" key={product.id}>
                     <Link
                       target="_blank"
@@ -277,7 +277,7 @@ const toolTEST = ({ tools }: Props) => {
                 ))}
 
               {filteredtools.length > 0 ? (
-                filteredtools.slice(0, visibleItems).map((product) => (
+                filteredtools.slice(0, visibleItems).map((product: any) => (
                   <div className="product-card-wrapper" key={product.id}>
                     <Link
                       className="card"

@@ -189,7 +189,7 @@ const BlogsPage = ({ posts }: Props) => {
         {limitedPosts.length > 0 ? (
           <div className="card-container" style={{ marginTop: "10px" }}>
             {filteredPromotedtools.length > 0 &&
-              filteredPromotedtools.map((product) => (
+              filteredPromotedtools.map((product: any) => (
                 <Link
                   target="_blank"
                   onClick={() => handleClicks(product.toolUrl)}
@@ -239,7 +239,7 @@ const BlogsPage = ({ posts }: Props) => {
               ))}
 
             {filteredPosts.length > 0 ? (
-              filteredPosts.slice(0, visibleItems).map((product) => (
+              filteredPosts.slice(0, visibleItems).map((product: any) => (
                 <Link
                   className="product-card-wrapper card"
                   key={product.id}

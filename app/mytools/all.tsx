@@ -117,7 +117,7 @@ export default function Alltools({ alltools, mytools}: Props) {
               );
             }
           })
-          .map((product) => (
+          .map((product: any) => (
             <>
             
 
