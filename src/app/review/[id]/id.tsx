@@ -68,7 +68,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
          
          toolUrl,
          isAccepted: !tool.isAccepted,
-        isRejected: !tool.isRejected,
+        isRejected: false,
          
        };
    
@@ -101,7 +101,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         
         toolUrl,
         
-        isAccepted: !tool.isAccepted,
+        isAccepted: false,
         isRejected: !tool.isRejected,
         
       };
