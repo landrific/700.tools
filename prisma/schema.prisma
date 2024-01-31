@@ -38,7 +38,8 @@ model Tools {
     views        Int?      @default(0)
     Clicks       Int?      @default(0)
     slogan       String?
-    imageURL     String?
+    imageURL     String
+    logos        String?
     description  String?   @db.LongText
     twitter      String?
     plans        String?   @db.LongText
