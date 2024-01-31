@@ -14,7 +14,7 @@ import {
 import Error from "./404";
 import Image from "next/image";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, Metric, Text } from "@tremor/react";
 
 import { CardHeader, CardBody, CardFooter } from "@nextui-org/react";
@@ -30,7 +30,7 @@ interface Plan {
   price: string | null;
 }
 
-export default function toolID({ tool, user, ads }: Props) {
+export default function ToolID({ tool, user, ads }: Props) {
   const [allplans, setAllPlans] = useState<Plan[]>(
     (tool.plans && JSON.parse(tool.plans)) || [{ name: "", price: "" }]
   );

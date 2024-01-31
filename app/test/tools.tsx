@@ -28,7 +28,7 @@ interface Props {
   tools: any;
 }
 
-const toolTEST = ({ tools }: Props) => {
+const ToolTest = ({ tools }: Props) => {
   const [isFollowed, setIsFollowed] = React.useState(false);
 
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -385,4 +385,4 @@ const toolTEST = ({ tools }: Props) => {
   );
 };
 
-export default toolTEST;
+export default ToolTest;

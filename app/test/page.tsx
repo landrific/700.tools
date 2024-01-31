@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import toolsTEST from "./tools";
-import toolTEST2 from "./test";
+import ToolTest2 from "./test";
 
 
 export default async function HOME() {
@@ -12,7 +12,7 @@ export default async function HOME() {
   return (
     <>
 
-    <toolTEST2 tools={tool} />
+    <ToolTest2 tools={tool} />
 
     </>
   )

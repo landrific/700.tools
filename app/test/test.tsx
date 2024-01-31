@@ -31,7 +31,7 @@ interface Props {
   tools: any[];
 }
 
-const ToolTEST2 = ({ tools }: Props) => {
+const ToolTest2 = ({ tools }: Props) => {
   const [clickedItemId, setClickedItemId] = useState<number | null>(null);
   const [clicked, setClicked] = useState(false);
 
@@ -80,4 +80,4 @@ const ToolTEST2 = ({ tools }: Props) => {
   );
 };
 
-export default ToolTEST2;
+export default ToolTest2;
