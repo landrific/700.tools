@@ -76,14 +76,11 @@ export default function RootLayout({
           <div className="mx-auto max-w-2xl-c" >
 
 <main className="mb-12">
-            
-<ContextProvider>
-            <GlobalStyleProvider>
+    
             <EdgeStoreProvider>
             <Providers>{children}</Providers>
             </EdgeStoreProvider>
-            </GlobalStyleProvider>
-          </ContextProvider>
+            
           
             </main>
             </div>
