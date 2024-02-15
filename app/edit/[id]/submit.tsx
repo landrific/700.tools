@@ -195,7 +195,7 @@ export const Submit = ({ tool, user, admin }: Props) => {
     };
 
     try {
-      const res = await axios.post("/api/Tools", Tool);
+      const res = await axios.post("/api/tools", Tool);
 
       if (res.data.error) {
         toast.error(res.data.error);

@@ -48,7 +48,7 @@ export default function ToolID({ tool, user, ads }: Props) {
     };
  
     try {
-    await axios.put(`/api/Tools`, Tool);
+    await axios.put(`/api/tools`, Tool);
  
     
       

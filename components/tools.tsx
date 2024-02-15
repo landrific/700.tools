@@ -47,7 +47,7 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
     };
  
     try {
-     const res = await axios.put(`/api/Tools`, Tool);
+     const res = await axios.put(`/api/tools`, Tool);
  
       
     } catch (error) {
