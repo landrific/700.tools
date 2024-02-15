@@ -29,17 +29,17 @@ export async function generateMetadata(
 
 
   return {
-    title: product.toolName,
-    description: product.slogan || product.description,
+    title: product?.toolName,
+    description: product?.slogan || product?.description,
 
-    metadataBase: new URL('https://m.700.tools/'),
+    metadataBase: new URL('https://700.tools/'),
     alternates: {
-      canonical: '/'+product.toolUrl ,
+      canonical: '/'+product?.toolUrl ,
       
     },
     
     openGraph: {
-      images: product.imageURL,
+      images: product?.imageURL,
     },
   }
 }
