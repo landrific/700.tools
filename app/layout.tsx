@@ -20,7 +20,7 @@ import { EdgeStoreProvider } from '@/lib/edgestore'
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import { CrispChat } from '@/components/crisp-chat';
-
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 
 export const fontSans = FontSans({
@@ -81,7 +81,9 @@ export default function RootLayout({
 <main className="mb-12">
     
             <EdgeStoreProvider>
-            <Providers>{children}</Providers>
+            <Providers>{children}
+            <SpeedInsights />
+            </Providers>
             </EdgeStoreProvider>
             
           
@@ -89,6 +91,7 @@ export default function RootLayout({
             </div>
           
           <CrispChat />
+          
           <Analytics />
           <Footer />
         </ThemeProvider>
