@@ -19,6 +19,7 @@ import { Providers } from './providers'
 import { EdgeStoreProvider } from '@/lib/edgestore'
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
+import { CrispChat } from '@/components/crisp-chat';
 
 
 
@@ -87,6 +88,7 @@ export default function RootLayout({
             </main>
             </div>
           
+          <CrispChat />
           <Analytics />
           <Footer />
         </ThemeProvider>
