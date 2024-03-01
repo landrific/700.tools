@@ -17,6 +17,8 @@ import { Providers } from './providers'
 
 
 import { EdgeStoreProvider } from '@/lib/edgestore'
+import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/react';
 
 
 
@@ -58,7 +60,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" type="image/x-icon" href="/favicon.png" />
-        
+        <Script defer src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5" />
       </head>
 
   
@@ -85,7 +87,7 @@ export default function RootLayout({
             </main>
             </div>
           
-          
+          <Analytics />
           <Footer />
         </ThemeProvider>
       
