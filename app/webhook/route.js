@@ -46,7 +46,7 @@ price = 499;
 
 if (order_name.startsWith('subscription_')) {
 
-  await prisma.subscription.upsert({
+  const test = await prisma.subscription.upsert({
     where: {
       email: attributes['user_email'],
     },
@@ -77,7 +77,7 @@ if (order_name.startsWith('subscription_')) {
    
    });
 
-   await prisma.tools.update({
+   const update = await prisma.tools.update({
     where: {
       Owner: attributes['user_email'],
     },
@@ -99,7 +99,7 @@ const futureDate = new Date();
 
 if (order_name.startsWith('order_')) {
 
-  const test = await prisma.subscription.upsert({
+  const test2 = await prisma.subscription.upsert({
     where: {
       email: attributes['user_email'],
     },
