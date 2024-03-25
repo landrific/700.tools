@@ -185,8 +185,9 @@ price = 499;
        
       });
       
-      break;
-      
+     
+      return new Response('OK')
+
       case 'subscription_cancelled':
       
       await prisma.subscription.upsert({
