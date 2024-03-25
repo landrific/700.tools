@@ -54,7 +54,7 @@ if (selectedCard === "Monthly") {
 
 
   return (
-    <div className='mx-auto max-w-2xl-c'>
+    
     <div style={containerStyle}>
       <div >
       
@@ -91,10 +91,10 @@ if (selectedCard === "Monthly") {
       </div>
       <Card
           title="One Time Payment"
-          content="First 10 customers: $39.99 for a lifetime. Don't miss out!"
+          content="$39.99 for a lifetime. Don't miss out!"
           price="$39.99"
-          was="$99.99"
-          offer={"FIRST 10 ONLY"}
+          was="$69.99"
+          offer={""}
           showSaveBadge={""}
           isSelected={selectedCard === 'One Time Payment'}
           onCardClick={() => handleCardClick('One Time Payment')}
@@ -130,7 +130,7 @@ if (selectedCard === "Monthly") {
          
       </div>
     </div>
-    </div>
+    
   );
 };
 

@@ -51,9 +51,9 @@ const rows = [
 
       {
         key: "3",
-        plan_name: "One Time Payment (First 10 Customers)",
+        plan_name: "One Time Payment",
         PRICE: "39.99$",
-        OFFER: <p style={discountLineStyle}>99.99$</p>,
+        OFFER: <p style={discountLineStyle}>69.99$</p>,
       },
    
   ];
