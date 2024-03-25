@@ -38,6 +38,21 @@ const Home = async () => {
     }
   });
 
+  const Ptools = await prisma.tools.findMany({
+    where: {
+      isAccepted: true,
+      isPromoted: true,
+
+      paidTo: {
+        gt: new Date(),
+      },
+
+      endsPromoted: {
+        gt: new Date(),
+      }
+    }
+  });
+
   const spots_left = 700 - tools.length;
 
   // Function to check if a product is new
@@ -89,12 +104,8 @@ const sortedtools = shuffledtools.sort((a, b) => {
 
 const limitedtoolsP = sortedtoolsP;
 
-const filteredPromotedtools = limitedtoolsP.filter(
-  (tool) => 
-    tool.isPromoted && 
-    tool.endsPromoted &&  // Ensure endsPromoted is truthy
-    new Date(tool.endsPromoted) > new Date()
-);
+const filteredPromotedtools = Ptools ;
+
 
 
 const newtools = limitedtoolsP.filter((tool) => {
