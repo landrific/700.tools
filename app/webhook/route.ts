@@ -1,0 +1,236 @@
+
+import prisma from "@/lib/prisma"
+
+export async function POST(request: Request) {
+
+  /* Check webhook signature */
+
+  const crypto = require('crypto');
+
+  const rawBody = await request.text()
+
+  const secret = "ISMAILKASMI19";
+  const hmac = crypto.createHmac('sha256', secret);
+  const digest = Buffer.from(hmac.update(rawBody).digest('hex'), 'utf8');
+  const signature = Buffer.from(request.headers.get('X-Signature') || '', 'utf8');
+
+  if (!crypto.timingSafeEqual(digest, signature)) {
+    throw new Error('Invalid signature.');
+  }
+
+  /* Parse webhook data */
+
+  const data = JSON.parse(rawBody)
+
+  const eventName = data['meta']['event_name']
+  const obj = data['data']['attributes']
+  const attributes = data['data']['attributes']
+  const objId = data['data']['id']
+
+  let eventData
+
+  const currentDate = new Date();
+const futureDate = new Date();
+
+let price = 0;
+
+if (attributes['product_name'] === "700.tools (1 Month)") {
+price = 499;
+} else if (attributes['product_name'] === "700.tools (1 Year)") {
+  price = 3499;
+  } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
+    price = 3999;
+    } else if (attributes['product_name'] === "1 month") {
+      price = 499;
+      }
+
+      
+
+
+  switch (eventName) {
+
+    case 'order_created':
+
+    const test2 = await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {        
+          orderId: attributes['order_number'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          
+          plan: attributes['first_order_item']['product_name'],
+          price: attributes['total'],
+        },
+    
+        create: {
+          orderId: attributes['order_number'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: futureDate,
+            plan: attributes['first_order_item']['product_name'],
+            price: attributes['total'],
+    
+        },
+    
+      
+      });
+
+      
+      return new Response('OK')
+    
+    case 'subscription_created':
+
+    await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+
+      
+      return new Response('OK')
+
+       case 'subscription_payment_failed':
+      
+       await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+      
+      
+      return new Response('OK')
+
+      case 'subscription_updated':
+
+      await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+      
+     
+      return new Response('OK')
+
+      case 'subscription_cancelled':
+      
+      await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+      
+      
+      
+      
+      return new Response('OK')
+
+    
+  }
+
+  
+
+}
