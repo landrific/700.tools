@@ -54,7 +54,7 @@ if (selectedCard === "Monthly") {
 
 
   return (
-    
+    <div className='mx-auto max-w-2xl-c'>
     <div style={containerStyle}>
       <div >
       
@@ -130,7 +130,7 @@ if (selectedCard === "Monthly") {
          
       </div>
     </div>
-    
+    </div>
   );
 };
 
