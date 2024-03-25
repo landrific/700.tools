@@ -85,6 +85,7 @@ export default function RootLayout({
             <EdgeStoreProvider>
             <Providers>{children}</Providers>
             </EdgeStoreProvider>
+            <SpeedInsights />
             </GlobalStyleProvider>
           </ContextProvider>
             
@@ -93,7 +94,7 @@ export default function RootLayout({
             </div>
           
           <CrispChat />
-          <SpeedInsights />
+          
           <Analytics />
           <Footer />
         </ThemeProvider>
