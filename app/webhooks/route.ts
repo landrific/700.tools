@@ -79,8 +79,8 @@ price = 499;
       
       });
 
-      break;
-
+      
+      return new Response('OK')
     
     case 'subscription_created':
 
@@ -115,7 +115,8 @@ price = 499;
        
       });
 
-      break;
+      
+      return new Response('OK')
 
        case 'subscription_payment_failed':
       
@@ -150,7 +151,8 @@ price = 499;
        
       });
       
-      break;
+      
+      return new Response('OK')
 
       case 'subscription_updated':
 

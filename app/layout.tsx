@@ -82,11 +82,11 @@ export default function RootLayout({
     
           
             <ContextProvider>
-            <GlobalStyleProvider>
+            
             <EdgeStoreProvider>
             <Providers>{children}</Providers>
             </EdgeStoreProvider>
-            </GlobalStyleProvider>
+            
           </ContextProvider>
           
             </main>
