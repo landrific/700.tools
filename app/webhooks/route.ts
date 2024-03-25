@@ -44,6 +44,8 @@ price = 499;
       price = 499;
       }
 
+      
+
 
   switch (eventName) {
 
@@ -80,10 +82,9 @@ price = 499;
       break;
 
     
+    case 'subscription_created':
 
-    case 'subscription_':
-
-    const test = await prisma.subscription.upsert({
+    await prisma.subscription.upsert({
         where: {
           email: attributes['user_email'],
         },
@@ -112,12 +113,119 @@ price = 499;
         },
     
        
-       });
+      });
 
+      break;
 
+       case 'subscription_payment_failed':
+      
+       await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+      
+      break;
 
+      case 'subscription_updated':
+
+      await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+      
+      break;
+      
+      case 'subscription_cancelled':
+      
+      await prisma.subscription.upsert({
+        where: {
+          email: attributes['user_email'],
+        },
+        update: {
+    
+          orderId: attributes['order_id'],
+          name: attributes['user_name'],
+          email: attributes['user_email'],
+          status: attributes['status'],
+          renewsAt: attributes['renews_at'],
+          plan: attributes['product_name'],
+          price: price || 0,
+            
+            
+    
+        },
+    
+        create: {
+          orderId: attributes['order_id'],
+            name: attributes['user_name'],
+            email: attributes['user_email'],
+            status: attributes['status'],
+            renewsAt: attributes['renews_at'],
+            plan: attributes['product_name'],
+            price: price || 0,
+        },
+    
+       
+      });
+      
+      
+      
+      
       return new Response('OK')
 
+    
   }
 
   
