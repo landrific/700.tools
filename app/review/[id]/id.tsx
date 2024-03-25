@@ -256,6 +256,48 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       router.refresh();
     };
 
+    const handle3Months = async () => {
+      
+      const currentDate = new Date();
+
+  // Add 30 days to the current date
+  const futureDate = new Date(currentDate);
+  futureDate.setDate(futureDate.getDate() + 90);
+
+  
+  const paidTo = futureDate.toISOString();
+
+      const Tool = {
+        
+        toolUrl,
+        
+        paidTo,
+        
+      };
+  
+      try {
+        const res = await axios.put(`/api/admin`, Tool);
+  
+        if (res.data.error) {
+          
+         toast.error(res.data.error);
+         
+        }
+  
+        if (!res.data.error) {
+         toast.success("3 Months Added.");
+         
+        }
+        
+      } catch (error) {
+       toast.error("Uh, Error Please Try Again.");
+      
+        
+        console.log(error);
+      }
+      router.refresh();
+    };
+
   return (
     <>
     
@@ -344,6 +386,12 @@ Twitter:
           
           onClick={handle1Month}   >
           Add 1 Month
+        </Button> 
+
+        <Button
+          
+          onClick={handle3Months}   >
+          Add 3 Months
         </Button>
 
         <hr />
