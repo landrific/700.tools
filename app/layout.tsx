@@ -93,7 +93,7 @@ export default function RootLayout({
             </div>
           
           <CrispChat />
-          
+          <SpeedInsights />
           <Analytics />
           <Footer />
         </ThemeProvider>
