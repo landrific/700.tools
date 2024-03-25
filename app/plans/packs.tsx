@@ -56,7 +56,7 @@ if (selectedCard === "Monthly") {
 
 
   return (
-    <div className='mx-auto max-w-2xl-c'>
+    <div className="product">
     <div style={containerStyle}>
       <div >
       

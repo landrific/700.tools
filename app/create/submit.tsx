@@ -220,7 +220,7 @@ export const Submit = () => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className='mx-auto max-w-2xl-c'>
+      <div className="product">
       <div className="flex flex-col gap-4">
         <div
           className="flex flex-wrap w-full gap-4 mb-6 md:mb-0 md:flex-nowrap"
