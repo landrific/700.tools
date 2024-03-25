@@ -29,6 +29,22 @@ export async function POST(request: Request) {
 
   let eventData
 
+  const currentDate = new Date();
+const futureDate = new Date();
+
+let price = 0;
+
+if (attributes['product_name'] === "700.tools (1 Month)") {
+price = 499;
+} else if (attributes['product_name'] === "700.tools (1 Year)") {
+  price = 3499;
+  } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
+    price = 3999;
+    } else if (attributes['product_name'] === "1 month") {
+      price = 499;
+      }
+
+      
   switch (eventName) {
 
     case 'order_created':
