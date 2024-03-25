@@ -80,18 +80,20 @@ export default function RootLayout({
 
 <main className="mb-12">
     
+<ContextProvider>
+            <GlobalStyleProvider>
             <EdgeStoreProvider>
-            <Providers>{children}
-            <SpeedInsights />
-            </Providers>
+            <Providers>{children}</Providers>
             </EdgeStoreProvider>
+            </GlobalStyleProvider>
+          </ContextProvider>
             
           
             </main>
             </div>
           
           <CrispChat />
-          
+          <SpeedInsights />
           <Analytics />
           <Footer />
         </ThemeProvider>
