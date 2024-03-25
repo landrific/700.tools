@@ -143,6 +143,7 @@ const ToolsPage = ({ tools }: Props) => {
   const limitedtools = sortedtools.slice(0, visibleItems);
 
   const limitedtoolsP = sortedtoolsP.slice(0, visibleItems);
+  
   const filteredPromotedTools = limitedtoolsP.filter(
     (tool) => tool.isPromoted && tool.endsPromoted > new Date()
   );

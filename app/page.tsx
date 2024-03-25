@@ -88,7 +88,14 @@ const sortedtools = shuffledtools.sort((a, b) => {
 
 
 const limitedtoolsP = sortedtoolsP;
-const filteredPromotedtools = limitedtoolsP.filter((tool) => tool.isPromoted);
+
+const filteredPromotedtools = limitedtoolsP.filter(
+  (tool) => 
+    tool.isPromoted && 
+    tool.endsPromoted &&  // Ensure endsPromoted is truthy
+    new Date(tool.endsPromoted) > new Date()
+);
+
 
 const newtools = limitedtoolsP.filter((tool) => {
   // Get the current date
