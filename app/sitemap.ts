@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: "https://700.tools/" + item.toolUrl,  // Assuming 'website' is the column name
     lastModified: new Date(),
     changeFrequency: "daily",
-    priority: 0.7,
+    priority: 1,
   }));
 
   // Add additional static URLs
@@ -31,73 +31,68 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: "https://700.tools/add",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
    
     {
       url: "https://700.tools/analytics",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
    
     {
       url: "https://700.tools/contact",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     {
       url: "https://700.tools/create",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     
     {
       url: "https://700.tools/features",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     {
       url: "https://700.tools/invite/free",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     {
       url: "https://700.tools/legal/privacy",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     {
       url: "https://700.tools/legal/terms",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
 
     {
       url: "https://700.tools/pricing",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     
     {
       url: "https://700.tools/signin",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
-    },
-    {
-      url: "https://700.tools/submit",
-      lastModified: new Date(),
-      changeFrequency: "daily",
       priority: 1
     },
+    
     
     
   ];
