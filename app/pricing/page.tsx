@@ -3,6 +3,7 @@
 import React from "react";
 import {Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue} from "@nextui-org/react";
 import styled from "styled-components";
+import '../index.css';
 
 // Styled Component
 const PricingContainer = styled.div`
@@ -75,7 +76,7 @@ const columns = [
 export default function App() {
   return (
     <>
-    
+    <div className="product">
     <Table style={{width:'100%'}} aria-label="Example table with dynamic content">
       <TableHeader columns={columns}>
         {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
@@ -88,8 +89,10 @@ export default function App() {
         )}
       </TableBody>
     </Table>
+
 <br />
-   
+   </div>
+
     </>
   );
 }
