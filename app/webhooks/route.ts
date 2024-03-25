@@ -118,19 +118,8 @@ price = 499;
 
       return new Response('OK')
 
-    
-    
-
-    
-
-    
-    
-
   }
 
   
 
-  /* Send back a 200 response */
-
-  return new Response('OK')
 }
