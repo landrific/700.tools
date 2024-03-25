@@ -13,7 +13,7 @@ import { Header } from "@/components/header"
 import { Inter as FontSans } from "next/font/google"
 // layout.tsx
 import { Providers } from './providers'
-
+import '../index.css';
 
 
 import { EdgeStoreProvider } from '@/lib/edgestore'

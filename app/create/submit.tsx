@@ -11,6 +11,7 @@ import RichTextEditor from "@/components/RichTextEditor";
 import { Tabs, Tab, Textarea } from "@nextui-org/react";
 
 import "./styles.css";
+import '../index.css';
 
 import { Button, Input } from "@nextui-org/react";
 import { SingleImageDropzone } from "@/components/single-image-dropzone";

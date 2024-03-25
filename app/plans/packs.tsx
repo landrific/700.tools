@@ -7,6 +7,8 @@ import Card from './card';
 import Link from 'next/link';
 import {Button} from "@nextui-org/react";
 
+import '../index.css';
+
 interface Props {
   
   
