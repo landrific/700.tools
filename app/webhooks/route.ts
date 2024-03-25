@@ -44,7 +44,7 @@ price = 499;
       price = 499;
       }
 
-      
+
   switch (eventName) {
 
     case 'order_created':
@@ -81,7 +81,7 @@ price = 499;
 
     
 
-    case 'subscription_created':
+    case 'subscription_':
 
     const test = await prisma.subscription.upsert({
         where: {
