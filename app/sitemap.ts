@@ -96,7 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: "https://700.tools/submit",
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7
+      priority: 1
     },
     
     
