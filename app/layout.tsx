@@ -62,7 +62,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/x-icon" href="/favicon.png" />
         <Script defer src="https://eu.umami.is/script.js" data-website-id="b5dcdd29-0252-4c73-8daf-40d24187abe5" />
-        <meta name="google-adsense-account" content="ca-pub-3766795673295637">
+        <meta name="google-adsense-account" content="ca-pub-3766795673295637" />
       </head>
 
   
