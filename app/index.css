@@ -41,7 +41,7 @@
 @media (min-width: 768px) {
   .alertGrid {
     grid-template-columns: repeat(
-      3,
+      2,
       1fr
     ); /* Display 2 card per line on devices with a width of 768px or more (laptop and larger screens) */
   }
