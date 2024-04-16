@@ -168,6 +168,27 @@ const filteredtools = sortedtools.filter((tool) => !newtools.includes(tool));
 
 
 </Alert>
+
+<Alert>
+
+<Link key="create" href={'/add'}>
+  <Button
+    radius="full"
+    style={{width: '100%', marginBottom:'3px', backgroundColor: '#00FFFF', color:'black'}}
+
+  >
+    <PlusCircle /> Add tool
+  </Button>
+
+  
+</Link>
+
+
+
+<Newslett />
+
+
+</Alert>
   </div>
 
 <div className={'cardGrid'}>
