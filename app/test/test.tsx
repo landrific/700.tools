@@ -1,84 +1,98 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
-
-import Link from "next/link";
-
-import React from "react";
-
-import Image from "next/image";
-import { Chip } from "@nextui-org/chip";
-
-import "../style.css";
-import "../ProductCard.css";
-import { Input } from "@nextui-org/react";
-import { SearchIcon } from "../SearchIcon";
-import { useGlobalState } from "@/app/create/context/globalProvider";
-import {
-  Card,
-  CardHeader,
-  CardBody,
-  CardFooter,
-  Avatar,
-  Button,
-} from "@nextui-org/react";
-import ToolCard from "@/components/tools";
-import Newslett from "../subscribe";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import prisma from "@/lib/prisma";
+import { useState, useEffect } from "react";
 
 interface Props {
   tools: any[];
 }
 
-const ToolTEST2 = ({ tools }: Props) => {
-  const [clickedItemId, setClickedItemId] = useState<number | null>(null);
-  const [clicked, setClicked] = useState(false);
 
-  const filteredtools = tools;
+export default function Home({ tools }: Props) {
+  
 
-  const isNewProduct = (createdAt: Date): boolean => {
-    const currentDate = new Date();
-    const differenceInMilliseconds =
-      currentDate.getTime() - createdAt.getTime();
-    const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24);
-    return differenceInDays < 2;
+  const formatDate = (dateString: any) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString(); // Adjust format as needed
   };
 
-  const handleClick = (id: any) => {
-    setClicked(true);
-    setClickedItemId(id);
+  const downloadCsv = () => {
+    const csvContent = "data:text/csv;charset=utf-8," +
+      tools.map((tool) => Object.values(tool).join(",")).join("\n");
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "tools_data.csv");
+    document.body.appendChild(link); // Required for Firefox
+    link.click();
   };
+
+  
 
   return (
-    <>
-      <div className={"cardGrid"}>
-        {tools.length > 0 ? (
-          tools.map((Tool: any) => (
-            <div key={Tool.id} onClick={() => handleClick(Tool.id)}>
-              <ToolCard
-                key={Tool.id}
-                toolName={Tool.toolName}
-                toolUrl={Tool.toolUrl}
-                website={Tool.website}
-                slogan={Tool.slogan}
-                
-                logos={Tool.logos}
-                isClicked={clicked && clickedItemId === Tool.id}
-                twitter={Tool.twitter}
-                isPromoted={false}
-                isNew={isNewProduct(new Date(Tool.createdAt))}
-              />
-            </div>
-          ))
-        ) : (
-          <div className="no-items-found">
-            <Image src="/nop.png" alt="no-product" height={320} width={320} />
-          </div>
-        )}
-      </div>
-    </>
+    <div>
+      <button onClick={downloadCsv}>Download All Table Data as CSV</button>
+      <table>
+        <thead>
+          <tr>
+          <th>ID</th>
+            <th>Owner</th>
+            <th>Tool Name</th>
+            <th>Tool URL</th>
+            <th>Views</th>
+            <th>Clicks</th>
+            <th>Slogan</th>
+            <th>Image URL</th>
+            <th>Logos</th>
+            <th>Description</th>
+            <th>Twitter</th>
+            <th>Plans</th>
+            <th>Website</th>
+            <th>Category</th>
+            <th>Referral</th>
+            <th>Accepted By</th>
+            <th>Verified</th>
+            <th>Promoted</th>
+            <th>Ends Promoted</th>
+            <th>Accepted</th>
+            <th>Rejected</th>
+            <th>Paid To</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+          </tr>
+        </thead>
+        <tbody>
+        {tools.map((tool) => (
+            <tr key={tool.id}>
+              <td>{tool.id}</td>
+              <td>{tool.Owner}</td>
+              <td>{tool.toolName}</td>
+              <td>{tool.toolUrl}</td>
+              <td>{tool.views}</td>
+              <td>{tool.Clicks}</td>
+              <td>{tool.slogan}</td>
+              <td>{tool.imageURL}</td>
+              <td>{tool.logos}</td>
+              <td>{tool.description}</td>
+              <td>{tool.twitter}</td>
+              <td>{tool.plans}</td>
+              <td>{tool.website}</td>
+              <td>{tool.category}</td>
+              <td>{tool.reffer}</td>
+              <td>{tool.acceptedBy}</td>
+              <td>{tool.isVerified ? 'Yes' : 'No'}</td>
+              <td>{tool.isPromoted ? 'Yes' : 'No'}</td>
+              <td>{formatDate(tool.endsPromoted)}</td>
+              <td>{tool.isAccepted ? 'Yes' : 'No'}</td>
+              <td>{tool.isRejected ? 'Yes' : 'No'}</td>
+              <td>{formatDate(tool.paidTo)}</td>
+              <td>{formatDate(tool.createdAt)}</td>
+              <td>{formatDate(tool.updatedAt)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
-};
-
-export default ToolTEST2;
+}
