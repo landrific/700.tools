@@ -1,5 +1,5 @@
 datasource db {
-    provider     = "mysql"
+    provider     = "postgresql"
     url          = env("DATABASE_URL")
     relationMode = "prisma"
 }
@@ -40,9 +40,9 @@ model Tools {
     slogan       String?
     imageURL     String
     logos        String?
-    description  String    @db.LongText
+    description  String    @db.Text
     twitter      String?
-    plans        String?   @db.LongText
+    plans        String?   @db.Text
     website      String?   @unique
     category     String?
     reffer       String?
