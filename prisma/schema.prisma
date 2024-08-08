@@ -83,7 +83,7 @@ model Analytics {
   toolUrl        String
   views          Int?     @default(0)
   Clicks         Int?     @default(0)
-  createdAt      DateTime @default(now()) @db.Timestamptz
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime @updatedAt @db.Timestamptz
   xata_createdat DateTime @default(now()) @db.Timestamptz
   xata_updatedat DateTime @default(now()) @db.Timestamptz
