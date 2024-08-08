@@ -26,8 +26,8 @@ model Users {
 
     tools Tools[]
 
-    createdAt DateTime @default(now()) @db.timestampz
-    updatedAt DateTime @updatedAt @db.timestampz
+    createdAt DateTime @default(now()) @db.Timestamptz
+    updatedAt DateTime @updatedAt @db.Timestamptz
 }
 
 model Tools {
@@ -49,12 +49,12 @@ model Tools {
     acceptedBy   String?
     isVerified   Boolean   @default(false)
     isPromoted   Boolean   @default(false)
-    endsPromoted DateTime?
+    endsPromoted DateTime? @db.Timestamptz
     isAccepted   Boolean   @default(false)
     isRejected   Boolean   @default(false)
-    paidTo       DateTime
-    createdAt    DateTime  @default(now()) @map("created_at")
-    updatedAt    DateTime  @updatedAt
+    paidTo       DateTime @db.Timestamptz
+    createdAt    DateTime  @default(now()) @db.Timestamptz @map("created_at")
+    updatedAt    DateTime  @updatedAt @db.Timestamptz
 
     user Users? @relation(fields: [Owner], references: [email], onDelete: Cascade)
 
@@ -67,11 +67,11 @@ model Subscription {
     name      String?
     email     String   @unique
     status    String
-    renewsAt  DateTime
+    renewsAt  DateTime @db.Timestamptz
     plan      String?
     price     Int?     @default(0)
-    createdAt DateTime @default(now()) @map("created_at")
-    updatedAt DateTime @updatedAt
+    createdAt DateTime @default(now()) @db.Timestamptz @map("created_at")
+    updatedAt DateTime @updatedAt @db.Timestamptz
 }
 
 model Analytics {
@@ -80,6 +80,6 @@ model Analytics {
     toolUrl   String
     views     Int?     @default(0)
     Clicks    Int?     @default(0)
-    createdAt DateTime @default(now()) @map("created_at")
-    updatedAt DateTime @updatedAt @db.timestampz
+    createdAt DateTime @default(now()) @db.Timestamptz @map("created_at")
+    updatedAt DateTime @updatedAt @db.Timestamptz
 }
