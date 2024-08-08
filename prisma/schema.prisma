@@ -1,85 +1,97 @@
-datasource db {
-    provider     = "postgresql"
-    url          = env("DATABASE_URL")
-    relationMode = "prisma"
-}
-
 generator client {
-    provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
-enum UserRole {
-    USER
-    ADMIN
+datasource db {
+  provider     = "postgresql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
 }
 
 model Users {
-    id       Int      @id @default(autoincrement())
-    name     String?
-    toolName String?  @unique
-    email    String   @unique
-    password String?
-    role     UserRole
-    image    String?
-
-    toolsLimit Int @default(0)
-
-    tools Tools[]
-
-    createdAt DateTime @default(now()) @db.Timestamptz
-    updatedAt DateTime @updatedAt @db.Timestamptz
+  id             Int      @id @default(autoincrement())
+  name           String?
+  toolName       String?  @unique
+  email          String   @unique
+  password       String?
+  role           UserRole
+  image          String?
+  toolsLimit     Int      @default(0)
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+  xata_id        String   @unique(map: "Users__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
+  xata_version   Int      @default(0)
+  xata_createdat DateTime @default(now()) @db.Timestamptz(6)
+  xata_updatedat DateTime @default(now()) @db.Timestamptz(6)
+  tools          Tools[]
 }
 
 model Tools {
-    id           Int       @id @default(autoincrement())
-    Owner        String?
-    toolName     String
-    toolUrl      String    @unique
-    views        Int?      @default(0)
-    Clicks       Int?      @default(0)
-    slogan       String?
-    imageURL     String
-    logos        String?
-    description  String    @db.Text
-    twitter      String?
-    plans        String?   @db.Text
-    website      String?   @unique
-    category     String?
-    reffer       String?
-    acceptedBy   String?
-    isVerified   Boolean   @default(false)
-    isPromoted   Boolean   @default(false)
-    endsPromoted DateTime? @db.Timestamptz
-    isAccepted   Boolean   @default(false)
-    isRejected   Boolean   @default(false)
-    paidTo       DateTime @db.Timestamptz
-    createdAt    DateTime  @default(now()) @db.Timestamptz @map("created_at")
-    updatedAt    DateTime  @updatedAt @db.Timestamptz
+  id             Int       @id @default(autoincrement())
+  Owner          String?
+  toolName       String
+  toolUrl        String    @unique
+  views          Int?      @default(0)
+  Clicks         Int?      @default(0)
+  slogan         String?
+  imageURL       String
+  logos          String?
+  description    String
+  twitter        String?
+  plans          String?
+  website        String?   @unique
+  category       String?
+  reffer         String?
+  acceptedBy     String?
+  isVerified     Boolean   @default(false)
+  isPromoted     Boolean   @default(false)
+  endsPromoted   DateTime? @db.Timestamptz(6)
+  isAccepted     Boolean   @default(false)
+  isRejected     Boolean   @default(false)
+  paidTo         DateTime  @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(6)
+  xata_id        String    @unique(map: "Tools__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
+  xata_version   Int       @default(0)
+  xata_createdat DateTime  @default(now()) @db.Timestamptz(6)
+  xata_updatedat DateTime  @default(now()) @db.Timestamptz(6)
+  user           Users?    @relation(fields: [Owner], references: [email], onDelete: Cascade)
 
-    user Users? @relation(fields: [Owner], references: [email], onDelete: Cascade)
-
-    @@index([Owner])
+  @@index([Owner])
 }
 
 model Subscription {
-    id        Int      @id @default(autoincrement())
-    orderId   Int?
-    name      String?
-    email     String   @unique
-    status    String
-    renewsAt  DateTime @db.Timestamptz
-    plan      String?
-    price     Int?     @default(0)
-    createdAt DateTime @default(now()) @db.Timestamptz @map("created_at")
-    updatedAt DateTime @updatedAt @db.Timestamptz
+  id             Int      @id @default(autoincrement())
+  orderId        Int?
+  name           String?
+  email          String   @unique
+  status         String
+  renewsAt       DateTime @db.Timestamptz(6)
+  plan           String?
+  price          Int?     @default(0)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+  xata_id        String   @unique(map: "Subscription__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
+  xata_version   Int      @default(0)
+  xata_createdat DateTime @default(now()) @db.Timestamptz(6)
+  xata_updatedat DateTime @default(now()) @db.Timestamptz(6)
 }
 
 model Analytics {
-    id        Int      @id @default(autoincrement())
-    Owner     String?
-    toolUrl   String
-    views     Int?     @default(0)
-    Clicks    Int?     @default(0)
-    createdAt DateTime @default(now()) @db.Timestamptz @map("created_at")
-    updatedAt DateTime @updatedAt @db.Timestamptz
+  id             Int      @id @default(autoincrement())
+  Owner          String?
+  toolUrl        String
+  views          Int?     @default(0)
+  Clicks         Int?     @default(0)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+  xata_createdat DateTime @default(now()) @db.Timestamptz(6)
+  xata_updatedat DateTime @default(now()) @db.Timestamptz(6)
+  xata_id        String   @unique(map: "Analytics__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
+  xata_version   Int      @default(0)
+}
+
+enum UserRole {
+  USER
+  ADMIN
 }
