@@ -17,12 +17,12 @@ model Users {
   role           UserRole
   image          String?
   toolsLimit     Int      @default(0)
-  createdAt      DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  updatedAt      DateTime @updatedAt @db.Timestamptz
   xata_id        String   @unique(map: "Users__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
   xata_version   Int      @default(0)
-  xata_createdat DateTime @default(now()) @db.Timestamptz(6)
-  xata_updatedat DateTime @default(now()) @db.Timestamptz(6)
+  xata_createdat DateTime @default(now()) @db.Timestamptz
+  xata_updatedat DateTime @default(now()) @db.Timestamptz
   tools          Tools[]
 }
 
@@ -45,16 +45,16 @@ model Tools {
   acceptedBy     String?
   isVerified     Boolean   @default(false)
   isPromoted     Boolean   @default(false)
-  endsPromoted   DateTime? @db.Timestamptz(6)
+  endsPromoted   DateTime? @db.Timestamptz
   isAccepted     Boolean   @default(false)
   isRejected     Boolean   @default(false)
-  paidTo         DateTime  @db.Timestamptz(6)
-  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime  @updatedAt @db.Timestamptz(6)
+  paidTo         DateTime  @db.Timestamptz
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @updatedAt @db.Timestamptz
   xata_id        String    @unique(map: "Tools__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
   xata_version   Int       @default(0)
-  xata_createdat DateTime  @default(now()) @db.Timestamptz(6)
-  xata_updatedat DateTime  @default(now()) @db.Timestamptz(6)
+  xata_createdat DateTime  @default(now()) @db.Timestamptz
+  xata_updatedat DateTime  @default(now()) @db.Timestamptz
   user           Users?    @relation(fields: [Owner], references: [email], onDelete: Cascade)
 
   @@index([Owner])
@@ -66,15 +66,15 @@ model Subscription {
   name           String?
   email          String   @unique
   status         String
-  renewsAt       DateTime @db.Timestamptz(6)
+  renewsAt       DateTime @db.Timestamptz
   plan           String?
   price          Int?     @default(0)
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @updatedAt @db.Timestamptz
   xata_id        String   @unique(map: "Subscription__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
   xata_version   Int      @default(0)
-  xata_createdat DateTime @default(now()) @db.Timestamptz(6)
-  xata_updatedat DateTime @default(now()) @db.Timestamptz(6)
+  xata_createdat DateTime @default(now()) @db.Timestamptz
+  xata_updatedat DateTime @default(now()) @db.Timestamptz
 }
 
 model Analytics {
@@ -83,10 +83,10 @@ model Analytics {
   toolUrl        String
   views          Int?     @default(0)
   Clicks         Int?     @default(0)
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
-  xata_createdat DateTime @default(now()) @db.Timestamptz(6)
-  xata_updatedat DateTime @default(now()) @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  updatedAt      DateTime @updatedAt @db.Timestamptz
+  xata_createdat DateTime @default(now()) @db.Timestamptz
+  xata_updatedat DateTime @default(now()) @db.Timestamptz
   xata_id        String   @unique(map: "Analytics__pgroll_new_xata_id_key") @default(dbgenerated("('rec_'::text || (xata_private.xid())::text)"))
   xata_version   Int      @default(0)
 }
