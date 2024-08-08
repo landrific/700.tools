@@ -186,6 +186,7 @@ key={tool.id}
           isClicked={false}
           twitter={tool.twitter}
           isPromoted={tool.isPromoted}
+          isVerified={tool.isVerified}
           isNew={isNewProduct(new Date(tool.createdAt))}
 />
 
@@ -203,6 +204,7 @@ key={tool.id}
           isClicked={false}
           twitter={tool.twitter}
           isPromoted={false}
+          isVerified={tool.isVerified}
           isNew={isNewProduct(new Date(tool.createdAt))}
 />
 

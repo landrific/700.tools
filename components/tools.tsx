@@ -17,6 +17,7 @@ interface Props {
   website: any;
   twitter: any;
   isPromoted: any;
+  isVerified: any;
   isClicked: any;
   isNew: any;
 }
@@ -36,7 +37,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 
-const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromoted, isNew, isClicked } : Props) => {
+const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromoted, isVerified, isNew, isClicked } : Props) => {
 
   const handleClicks = async (toolUrl: any) => {
 
@@ -64,7 +65,23 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
         <div className="flex gap-5">
           <Image src={logos} alt={toolName} width={60} height={60} style={{borderRadius:'50px'}} />
           <div className="flex flex-col items-start justify-center gap-1">
-          <h4 className="font-semibold leading-none text-small text-default-600">{toolName}
+          <h4 className="font-semibold leading-none text-small text-default-600">
+            {toolName}
+            {isVerified ? (
+                                  <Image
+                                    src={"/verified.png"}
+                                    style={{
+                                      minHeight: "5px",
+                                      margin: "2px",
+                                      display: "inline",
+                                    }}
+                                    alt=""
+                                    width={20}
+                                    height={20}
+                                  />
+                                ) : (
+                                  ""
+                                )}
     </h4>
             <h5 className="tracking-tight text-small ">{twitter && ('@'+twitter)}</h5>
           </div>
