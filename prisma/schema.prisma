@@ -26,8 +26,8 @@ model Users {
 
     tools Tools[]
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+    createdAt DateTime @default(now()) @db.timestampz
+    updatedAt DateTime @updatedAt @db.timestampz
 }
 
 model Tools {
@@ -81,5 +81,5 @@ model Analytics {
     views     Int?     @default(0)
     Clicks    Int?     @default(0)
     createdAt DateTime @default(now()) @map("created_at")
-    updatedAt DateTime @updatedAt
+    updatedAt DateTime @updatedAt @db.timestampz
 }
