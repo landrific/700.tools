@@ -225,7 +225,7 @@ const ToolsPage = ({ tools }: Props) => {
                             <div className="flex flex-col items-start justify-center gap-1">
                               <h4 className="font-semibold leading-none text-small text-default-600">
                                 {product.toolName}{" "}
-                                {product.isPromoted || product.isVerified ? (
+                                {product.isVerified ? (
                                   <Image
                                     src={"/verified.png"}
                                     style={{
@@ -297,7 +297,7 @@ const ToolsPage = ({ tools }: Props) => {
                             <div className="flex flex-col items-start justify-center gap-1">
                               <h4 className="font-semibold leading-none text-small text-default-600">
                                 {product.toolName}{" "}
-                                {product.isPromoted || product.isVerified ? (
+                                {product.isVerified ? (
                                   <Image
                                     src={"/verified.png"}
                                     style={{
