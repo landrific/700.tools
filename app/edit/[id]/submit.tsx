@@ -193,7 +193,7 @@ export const Submit = ({ tool, user, admin }: Props) => {
       twitter,
       plans,
     };
-
+ 
     try {
       const res = await axios.post("/api/tools", Tool);
 

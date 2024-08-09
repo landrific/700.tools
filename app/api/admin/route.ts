@@ -22,7 +22,7 @@ export async function GET(req: Request) {
   }
 }
 
-export async function PUT(req: Request) {
+export async function POST(req: Request) {
   try {
    
     const { isAccepted, isRejected, isPromoted ,toolUrl, isVerified, paidTo } = await req.json();
