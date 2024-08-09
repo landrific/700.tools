@@ -192,27 +192,9 @@ key={tool.id}
 
 ))}
 
-{newtools && newtools.map((tool: any) => (
+{newtools &&  newtools.map((tool: any) => (
 
-<ToolCard 
-key={tool.id}
-          toolName={tool.toolName}
-          toolUrl={tool.toolUrl}
-          website={tool.website}
-          slogan={tool.slogan}
-          logos={tool.logos || tool.imageURL}
-          isClicked={false}
-          twitter={tool.twitter}
-          isPromoted={false}
-          isVerified={tool.isVerified}
-          isNew={isNewProduct(new Date(tool.createdAt))}
-/>
-
-))}
-
-
-{filteredtools && filteredtools.map((tool: any) => (
-
+!tool.isPromoted ? (
   <ToolCard 
   key={tool.id}
             toolName={tool.toolName}
@@ -223,8 +205,37 @@ key={tool.id}
             isClicked={false}
             twitter={tool.twitter}
             isPromoted={false}
+            isVerified={tool.isVerified}
             isNew={isNewProduct(new Date(tool.createdAt))}
   />
+) : (
+  ""
+)
+
+
+
+))}
+
+
+{filteredtools && filteredtools.map((tool: any) => (
+
+!tool.isPromoted ? (
+  <ToolCard 
+  key={tool.id}
+            toolName={tool.toolName}
+            toolUrl={tool.toolUrl}
+            website={tool.website}
+            slogan={tool.slogan}
+            logos={tool.logos || tool.imageURL}
+            isClicked={false}
+            twitter={tool.twitter}
+            isPromoted={false}
+            isVerified={tool.isVerified}
+            isNew={isNewProduct(new Date(tool.createdAt))}
+  />
+) : (
+  ""
+)
 
 ))}
 
