@@ -380,9 +380,9 @@ Twitter:
     </div>
     Views: {tool.views} | Clicks: {tool.Clicks} <br />
     Category: {tool.category ? tool.category : "None"} <br />
-    Promoted: {tool.isPromoted ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handlePromoted}> {tool.isPromoted ? "Disable" : "Enable"} </Button> }  <br />
+    Promoted: {tool.isPromoted ? "Yes" : "No"} <br /> {admins.role === "ADMIN" && <Button onClick={handlePromoted}> {tool.isPromoted ? "Disable" : "Enable"} </Button> }  <br />
     <hr />
-    Verified: {tool.isVerified ? "Yes" : "No"} <br /> {admins.email === "digi.vcc@gmail.com" && <Button onClick={handleVerified}> {tool.isVerified ? "Disable" : "Enable"} </Button> }  <br /><hr />
+    Verified: {tool.isVerified ? "Yes" : "No"} <br /> {admins.role === "ADMIN" && <Button onClick={handleVerified}> {tool.isVerified ? "Disable" : "Enable"} </Button> }  <br /><hr />
     Added on: {tool.createdAt.toLocaleString()} | Expire on: {tool.paidTo.toLocaleString()} <br /><br />
     <Button
           
