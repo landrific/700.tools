@@ -125,7 +125,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("Tool Rejected.");
+         toast.error("Tool Rejected.");
          
         }
         
@@ -205,7 +205,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
          toast.success("Tool Verified.");
          
         } else if (!res.data.error && !Tool.isVerified) {
-          toast.success("Tool Verified.");
+          toast.success("Tool UnVerified.");
           
          }
         
