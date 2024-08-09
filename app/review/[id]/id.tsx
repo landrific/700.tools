@@ -161,7 +161,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
       };
   
       try {
-        const res = await axios.post(`/api/admin`, Tool);
+        const res = await axios.put(`/api/admin`, Tool);
   
         if (res.data.error) {
           
