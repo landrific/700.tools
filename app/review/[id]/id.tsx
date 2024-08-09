@@ -170,7 +170,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         }
   
         if (!res.data.error) {
-         toast.success("Tool Accepted.");
+         toast.success("Tool Promoted.");
          
         }
         
@@ -201,10 +201,13 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
          
         }
   
-        if (!res.data.error) {
+        if (!res.data.error && Tool.isVerified) {
          toast.success("Tool Verified.");
          
-        }
+        } else if (!res.data.error && !Tool.isVerified) {
+          toast.success("Tool Verified.");
+          
+         }
         
       } catch (error) {
        toast.error("Uh, Error Please Try Again.");
