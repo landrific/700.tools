@@ -15,31 +15,44 @@ async function fetchHtmlContent(url) {
 
 // Function to extract the text content from the specific anchor tag
 function extractAnchorText(html) {
-  // Use a regular expression to match the specific anchor tag and extract the text content
   const regex = /<a class="text-14 font-normal text-dark-gray hover:text-blue pointer-events-none" href="\/posts\/[^"]+">([^<]+)<\/a>/;
   const match = html.match(regex);
 
-  // Return the extracted text if a match is found, otherwise return a not found message
   return match ? match[1] : 'Text not found';
 }
 
-// Main component that displays the extracted anchor text
+// Function to extract the image URL
+function extractImageUrl(html) {
+  const regex = /<img [^>]*srcSet="([^ ]+)/;
+  const match = html.match(regex);
+
+  return match ? match[1] : 'Image URL not found';
+}
+
+// Main component that displays the extracted text and image URL
 export default async function HtmlPage({ searchParams }) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
   let htmlContent = '';
-  let extractedContent = '';
+  let extractedText = '';
+  let extractedImageUrl = '';
 
   try {
     htmlContent = await fetchHtmlContent(url);
-    extractedContent = extractAnchorText(htmlContent);
+    extractedText = extractAnchorText(htmlContent);
+    extractedImageUrl = extractImageUrl(htmlContent);
   } catch (error) {
     console.error('Error fetching or processing HTML:', error);
-    extractedContent = 'Failed to load content'; // Fallback content
+    extractedText = 'Failed to load text content';
+    extractedImageUrl = 'Failed to load image URL';
   }
 
   return (
     <div>
-      <p>Extracted Text: {extractedContent}</p>
+      <p>Extracted Text: {extractedText}</p>
+      <p>Extracted Image URL: {extractedImageUrl}</p>
+      {extractedImageUrl !== 'Image URL not found' && (
+        <img src={extractedImageUrl} alt="Extracted Image" />
+      )}
     </div>
   );
-}
+      }
