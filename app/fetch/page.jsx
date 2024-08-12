@@ -1,42 +1,48 @@
 import React from 'react';
+import cheerio from 'cheerio';
 
-// Function to fetch the HTML content from the provided URL
+// Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
-  const response = await fetch(url);
+  const apiUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+  const response = await fetch(apiUrl);
+
   if (!response.ok) {
     throw new Error('Failed to fetch HTML');
   }
-  return response.text();
+
+  const data = await response.json();
+  return data.contents; // `contents` contains the fetched HTML content
 }
 
-// Function to escape HTML characters for safe display as plain text
-function escapeHtml(html) {
-  return html
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+// Function to extract the specific anchor tag
+function extractAnchorTag(html) {
+  const $ = cheerio.load(html);
+  
+  // Assuming you want to find the specific anchor tag with the `href` matching `/posts/folio-wallet-app`
+  const anchorTag = $('a[href="/posts/folio-wallet-app"]');
+
+  // If the tag is found, return its HTML content; otherwise, return a not found message
+  return anchorTag.length > 0 ? $.html(anchorTag) : '<p>Anchor tag not found</p>';
 }
 
-// Main component that displays the HTML source code
+// Main component that displays the extracted anchor tag
 export default async function HtmlPage({ searchParams }) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
   let htmlContent = '';
+  let extractedContent = '';
 
   try {
     htmlContent = await fetchHtmlContent(url);
+    extractedContent = extractAnchorTag(htmlContent);
   } catch (error) {
-    console.error('Error fetching HTML:', error);
-    htmlContent = '<p>Failed to load content</p>'; // Fallback content
+    console.error('Error fetching or processing HTML:', error);
+    extractedContent = '<p>Failed to load content</p>'; // Fallback content
   }
 
   // Escape HTML to display it as plain text
-  const escapedHtmlContent = escapeHtml(htmlContent);
+  const escapedHtmlContent = extractedContent;
 
   return (
-    <pre style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>
-      {escapedHtmlContent}
-    </pre>
+    <div dangerouslySetInnerHTML={{ __html: escapedHtmlContent }} />
   );
 }
