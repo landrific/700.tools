@@ -32,8 +32,8 @@ export default function ProductHubLinkPage() {
   };
 
   return (
-    <div style={{ display: 'flex', paddingTop: '20px', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100vh' }}>
-      <form onSubmit={handleSubmit} style={{ width: '100%', maxWidth: '450px', padding: '0 16px' }}>
+    <div style={{ display: 'flex', paddingTop: '5px', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100vh' }}>
+      <form onSubmit={handleSubmit} style={{ width: '100%', maxWidth: '200px', padding: '0 1px' }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <Input
             label="ProductHub Link"
@@ -41,11 +41,7 @@ export default function ProductHubLinkPage() {
             onChange={(event) => setLink(event.target.value)}
             id="linkInput"
             type="text"
-            startContent={
-              <div className="flex items-center pointer-events-none">
-                <span className="text-default-400 text-small">https://</span>
-              </div>
-            }
+            
             placeholder="Enter ProductHub Link"
             disabled={isLoad}
             css={{ marginBottom: '10px' }}
