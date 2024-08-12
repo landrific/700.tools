@@ -47,15 +47,15 @@ function extractWebsiteUrl(html) {
   return match ? match[1] : 'Website URL not found';
 }
 
-// Function to extract the slogan, assuming it's embedded in a tag or attribute
+// Function to extract the slogan from the <h2> tag
 function extractSlogan(html) {
-  const regex = /"tagline\(\{\"respectEmbargo\":true\}\)":"([^"]+)"/;
+  const regex = /<h2 class="text-24 font-light text-light-gray styles_tagline__svEiR">([^<]+)<\/h2>/;
   const match = html.match(regex);
 
   return match ? match[1] : 'Slogan not found';
 }
 
-// Function to extract the description, assuming it's embedded in a tag or attribute
+// Function to extract the description from the JSON-like data
 function extractDescription(html) {
   const regex = /"description":"([^"]+)"/;
   const match = html.match(regex);
@@ -222,4 +222,4 @@ export default function HtmlPage({ searchParams }) {
       )}
     </div>
   );
-}
+    }
