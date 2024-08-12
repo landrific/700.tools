@@ -107,44 +107,47 @@ export default function HtmlPage({ searchParams }) {
   // Handle input changes
   const handleChange = (name) => (e) => {
     const { value } = e.target;
+const handleChange = (name) => (e) => {
+  const { value } = e.target;
 
-    switch (name) {
-      case 'Owner':
-        setOwner(value);
-        break;
-      case 'toolName':
-        const trimmedName = value.replace(/^( )+/, '');
-        setToolName(trimmedName);
-        const urlTool = trimmedName
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
-          .replace(/^-+|-+$/g, ''); // Remove leading and trailing '-'
-        setToolUrl(urlTool);
-        break;
-      case 'slogan':
-        setSlogan(value);
-        break;
-      case 'website':
-        const webst = value.replace(/https?:\/\//g, '');
-        setWebsite(webst);
-        break;
-      case 'description':
-        setDescription(value);
-        break;
-      case 'twitter':
-        const step1 = value.replace(/^(https?:\/\/)/, '');
-        const step2 = step1.replace(/www\./, '');
-        const step3 = step2.replace(/(twitter\.com|x\.com)\//g, '');
-        const twtr = step3.replace(/@/g, '');
-        setTwitter(twtr);
-        break;
-      case 'imageURL':
-        setImageURL(value);
-        break;
-      default:
-        break;
-    }
-  };
+  switch (name) {
+    case 'Owner':
+      setOwner(value);
+      break;
+    case 'toolName':
+      const trimmedName = value.trim(); // Trims leading and trailing spaces
+      setToolName(trimmedName);
+      const urlTool = trimmedName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
+        .replace(/^-+|-+$/g, ''); // Remove leading and trailing '-'
+      setToolUrl(urlTool);
+      break;
+    case 'slogan':
+      setSlogan(value);
+      break;
+    case 'website':
+      // Remove https:// or http:// from the URL
+      const webst = value.replace(/^https?:\/\//, '');
+      setWebsite(webst);
+      break;
+    case 'description':
+      setDescription(value);
+      break;
+    case 'twitter':
+      const step1 = value.replace(/^(https?:\/\/)/, '');
+      const step2 = step1.replace(/www\./, '');
+      const step3 = step2.replace(/(twitter\.com|x\.com)\//g, '');
+      const twtr = step3.replace(/@/g, '');
+      setTwitter(twtr);
+      break;
+    case 'imageURL':
+      setImageURL(value);
+      break;
+    default:
+      break;
+  }
+};
 
   // Handle form submission
   const handleSubmit = async (e) => {
