@@ -94,7 +94,7 @@ export default async function MyTools() {
                     alt={tool.toolName}
                     height={80}
                     width={80}
-                    priority
+                    
                     style={{maxHeight:'80px', maxWidth:'80px'}}
                   />
                   <div className="card-content">
