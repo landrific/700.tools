@@ -32,8 +32,8 @@ export default function ProductHubLinkPage() {
   };
 
   return (
-    <div style={{ display: 'flex', paddingTop: '5px', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100vh' }}>
-      <form onSubmit={handleSubmit} style={{ width: '100%', maxWidth: '200px', padding: '0 1px' }}>
+    <div style={{ display: 'flex', paddingTop: '20px', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+      <form onSubmit={handleSubmit} style={{ width: '100%', maxWidth: '450px', padding: '0 16px' }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <Input
             label="ProductHub Link"
