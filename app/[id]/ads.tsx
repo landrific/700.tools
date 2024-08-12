@@ -16,7 +16,7 @@ export default function ADS({ ads }: Props) {
       <Card shadow="sm"  isPressable onPress={() => console.log("ad pressed")}>
         <CardBody style={{minHeight:'185', maxHeight:'185'}} className="p-0 overflow-visible">
           <img
-            shadow="sm"
+            
             radius="lg"
             width="100%"
             alt={ad.toolName}
