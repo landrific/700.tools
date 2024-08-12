@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { Submit } from "./submit";
 
 // Function to fetch the HTML content using AllOrigins API
-async function fetchHtmlContent(url) {
+async function fetchHtmlContent(url: any) {
   const apiUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
   const response = await fetch(apiUrl);
 
