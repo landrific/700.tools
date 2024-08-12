@@ -21,17 +21,17 @@ function extractAnchorText(html) {
   return match ? match[1] : 'Text not found';
 }
 
-// Function to extract the image URL up to the first `auto=compress` occurrence
+// Function to extract the image URL up to the first `?auto=compress`
 function extractImageUrl(html) {
-  const regex = /<img [^>]*srcSet="([^"]*?auto=compress[^"]*)/;
+  const regex = /<img [^>]*srcSet="([^"]*)/;
   const match = html.match(regex);
 
-  // Extract URL up to the first occurrence of `auto=compress`
   if (match) {
     const url = match[1];
-    return url.split(' ')[0]; // Get only the first URL part
+    const endIndex = url.indexOf('?auto=compress');
+    return endIndex !== -1 ? url.substring(0, endIndex) : url;
   }
-  
+
   return 'Image URL not found';
 }
 
@@ -73,4 +73,4 @@ export default async function HtmlPage({ searchParams }) {
       )}
     </div>
   );
-    }
+}
