@@ -1,5 +1,4 @@
 import React from 'react';
-import cheerio from 'cheerio';
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
@@ -11,21 +10,20 @@ async function fetchHtmlContent(url) {
   }
 
   const data = await response.json();
-  return data.contents; // `contents` contains the fetched HTML content
+  return data.contents; // `contents` contains the fetched HTML content in an escaped format
 }
 
-// Function to extract the specific anchor tag
-function extractAnchorTag(html) {
-  const $ = cheerio.load(html);
-  
-  // Assuming you want to find the specific anchor tag with the `href` matching `/posts/folio-wallet-app`
-  const anchorTag = $('a[href="/posts/folio-wallet-app"]');
+// Function to extract the text content from the specific anchor tag
+function extractAnchorText(html) {
+  // Use a regular expression to match the specific anchor tag and extract the text content
+  const regex = /<a class="text-14 font-normal text-dark-gray hover:text-blue pointer-events-none" href="\/posts\/[^"]+">([^<]+)<\/a>/;
+  const match = html.match(regex);
 
-  // If the tag is found, return its HTML content; otherwise, return a not found message
-  return anchorTag.length > 0 ? $.html(anchorTag) : '<p>Anchor tag not found</p>';
+  // Return the extracted text if a match is found, otherwise return a not found message
+  return match ? match[1] : 'Text not found';
 }
 
-// Main component that displays the extracted anchor tag
+// Main component that displays the extracted anchor text
 export default async function HtmlPage({ searchParams }) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
   let htmlContent = '';
@@ -33,16 +31,15 @@ export default async function HtmlPage({ searchParams }) {
 
   try {
     htmlContent = await fetchHtmlContent(url);
-    extractedContent = extractAnchorTag(htmlContent);
+    extractedContent = extractAnchorText(htmlContent);
   } catch (error) {
     console.error('Error fetching or processing HTML:', error);
-    extractedContent = '<p>Failed to load content</p>'; // Fallback content
+    extractedContent = 'Failed to load content'; // Fallback content
   }
 
-  // Escape HTML to display it as plain text
-  const escapedHtmlContent = extractedContent;
-
   return (
-    <div dangerouslySetInnerHTML={{ __html: escapedHtmlContent }} />
+    <div>
+      <p>Extracted Text: {extractedContent}</p>
+    </div>
   );
 }
