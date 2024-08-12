@@ -49,7 +49,7 @@ function extractWebsiteUrl(html: any) {
 }
 
 // Main component that handles authentication and HTML content extraction
-export default async function AdminPage({ searchParams }) {
+export default async function AdminPage({ searchParams: any }) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
 
   // Fetch the session
