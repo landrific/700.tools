@@ -94,7 +94,11 @@ export default function HtmlPage({ searchParams }) {
           .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
           .replace(/^-+|-+$/g, '')); // Remove leading and trailing '-'
         setImageURL(extractImageUrl(content));
-        setWebsite(extractWebsiteUrl(content));
+        // Remove https:// or http:// from the URL
+        const web = (extractWebsiteUrl(content));
+      const webst = web.replace(/^https?:\/\//, '');
+      setWebsite(webst);
+        
         setSlogan(extractSlogan(content));
         setDescription(extractDescription(content));
       } catch (error) {
@@ -226,7 +230,7 @@ const handleChange = (name) => (e) => {
         <br />
         <Button type="submit" variant="flat" className="bg-gradient-to-tr from-pink-500 to-yellow-500 text-white shadow-lg" disabled={isLoad}>
           {isLoad ? 'Submitting...' : 'Submit'}
-        </button>
+        </Button>
       </form>
       {imageURL !== 'Image URL not found' && (
         <img src={imageURL} alt="Extracted Image" />
