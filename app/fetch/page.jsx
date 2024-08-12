@@ -1,3 +1,5 @@
+'use client'
+  
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify'; // Ensure you have this dependency for toast notifications
