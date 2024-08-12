@@ -1,5 +1,5 @@
 'use client'
-  
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
@@ -47,25 +47,37 @@ function extractWebsiteUrl(html) {
   return match ? match[1] : 'Website URL not found';
 }
 
-// Main component that displays the extracted text, image URL, and website URL
+// Function to extract the slogan, assuming it's embedded in a tag or attribute
+function extractSlogan(html) {
+  const regex = /"tagline\(\{\"respectEmbargo\":true\}\)":"([^"]+)"/;
+  const match = html.match(regex);
+
+  return match ? match[1] : 'Slogan not found';
+}
+
+// Function to extract the description, assuming it's embedded in a tag or attribute
+function extractDescription(html) {
+  const regex = /"description":"([^"]+)"/;
+  const match = html.match(regex);
+
+  return match ? match[1] : 'Description not found';
+}
+
+// Main component that displays the extracted data
 export default function HtmlPage({ searchParams }) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
 
   // State hooks
   const [htmlContent, setHtmlContent] = useState('');
-  const [extractedText, setExtractedText] = useState('');
-  const [extractedImageUrl, setExtractedImageUrl] = useState('');
-  const [extractedWebsiteUrl, setExtractedWebsiteUrl] = useState('');
-  const [isLoad, setIsLoad] = useState(false);
   const [toolName, setToolName] = useState('');
-  const [toolUrl, setToolUrl] = useState('');
-  const [slogan, setSlogan] = useState('');
   const [imageURL, setImageURL] = useState('');
-  const [description, setDescription] = useState('');
   const [website, setWebsite] = useState('');
+  const [slogan, setSlogan] = useState('');
+  const [description, setDescription] = useState('');
   const [twitter, setTwitter] = useState('');
   const [plans, setPlans] = useState('');
   const [Owner, setOwner] = useState('');
+  const [isLoad, setIsLoad] = useState(false);
 
   // Fetch and process HTML content on component mount
   useEffect(() => {
@@ -74,10 +86,10 @@ export default function HtmlPage({ searchParams }) {
         const content = await fetchHtmlContent(url);
         setHtmlContent(content);
         setToolName(extractAnchorText(content));
-        
-        
         setImageURL(extractImageUrl(content));
         setWebsite(extractWebsiteUrl(content));
+        setSlogan(extractSlogan(content));
+        setDescription(extractDescription(content));
       } catch (error) {
         console.error('Error fetching or processing HTML:', error);
       }
@@ -116,6 +128,9 @@ export default function HtmlPage({ searchParams }) {
         const step3 = step2.replace(/(twitter\.com|x\.com)\//g, '');
         const twtr = step3.replace(/@/g, '');
         setTwitter(twtr);
+        break;
+      case 'imageURL':
+        setImageURL(value);
         break;
       default:
         break;
@@ -193,13 +208,18 @@ export default function HtmlPage({ searchParams }) {
           <input type="text" value={Owner} onChange={handleChange('Owner')} />
         </label>
         <br />
+        <label>
+          Image URL:
+          <input type="text" value={imageURL} onChange={handleChange('imageURL')} />
+        </label>
+        <br />
         <button type="submit" disabled={isLoad}>
           {isLoad ? 'Submitting...' : 'Submit'}
         </button>
       </form>
-      {extractedImageUrl !== 'Image URL not found' && (
-        <img src={extractedImageUrl} alt="Extracted Image" />
+      {imageURL !== 'Image URL not found' && (
+        <img src={imageURL} alt="Extracted Image" />
       )}
     </div>
   );
-  }
+}
