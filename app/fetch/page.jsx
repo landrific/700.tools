@@ -65,9 +65,21 @@ export default async function HtmlPage({ searchParams }) {
 
   return (
     <div>
-      <p>Extracted Text: {extractedText}</p>
-      <p>Extracted Image URL: {extractedImageUrl}</p>
-      <p>Extracted Website URL: {extractedWebsiteUrl}</p>
+      <label>
+        Extracted Text:
+        <input type="text" value={extractedText} readOnly />
+      </label>
+      <br />
+      <label>
+        Extracted Image URL:
+        <input type="text" value={extractedImageUrl} readOnly />
+      </label>
+      <br />
+      <label>
+        Extracted Website URL:
+        <input type="text" value={extractedWebsiteUrl} readOnly />
+      </label>
+      <br />
       {extractedImageUrl !== 'Image URL not found' && (
         <img src={extractedImageUrl} alt="Extracted Image" />
       )}
