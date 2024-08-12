@@ -15,7 +15,7 @@ export default function ProductHubLinkPage() {
   const [isLoad, setLoad] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setLoad(true);
 
@@ -69,4 +69,4 @@ export default function ProductHubLinkPage() {
       </form>
     </div>
   );
-      }
+}
