@@ -104,9 +104,7 @@ export default function HtmlPage({ searchParams }) {
     fetchData();
   }, [url]);
 
-  // Handle input changes
-  const handleChange = (name) => (e) => {
-    const { value } = e.target;
+
 const handleChange = (name) => (e) => {
   const { value } = e.target;
 
