@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
+import { Button, Chip } from '@nextui-org/react';
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
@@ -223,7 +224,7 @@ const handleChange = (name) => (e) => {
           <input type="text" value={imageURL} onChange={handleChange('imageURL')} />
         </label>
         <br />
-        <button type="submit" disabled={isLoad}>
+        <Button type="submit" variant="flat" className="bg-gradient-to-tr from-pink-500 to-yellow-500 text-white shadow-lg" disabled={isLoad}>
           {isLoad ? 'Submitting...' : 'Submit'}
         </button>
       </form>
