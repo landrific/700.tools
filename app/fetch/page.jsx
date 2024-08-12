@@ -70,6 +70,7 @@ export default function HtmlPage({ searchParams }) {
   // State hooks
   const [htmlContent, setHtmlContent] = useState('');
   const [toolName, setToolName] = useState('');
+  const [toolUrl, setToolUrl] = useState('');
   const [imageURL, setImageURL] = useState('');
   const [website, setWebsite] = useState('');
   const [slogan, setSlogan] = useState('');
@@ -85,7 +86,12 @@ export default function HtmlPage({ searchParams }) {
       try {
         const content = await fetchHtmlContent(url);
         setHtmlContent(content);
-        setToolName(extractAnchorText(content));
+        const extractedToolName = extractAnchorText(content);
+        setToolName(extractedToolName);
+        setToolUrl(extractedToolName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
+          .replace(/^-+|-+$/g, '')); // Remove leading and trailing '-'
         setImageURL(extractImageUrl(content));
         setWebsite(extractWebsiteUrl(content));
         setSlogan(extractSlogan(content));
@@ -109,7 +115,10 @@ export default function HtmlPage({ searchParams }) {
       case 'toolName':
         const trimmedName = value.replace(/^( )+/, '');
         setToolName(trimmedName);
-        const urlTool = trimmedName.replace(/\s+/g, '-');
+        const urlTool = trimmedName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
+          .replace(/^-+|-+$/g, ''); // Remove leading and trailing '-'
         setToolUrl(urlTool);
         break;
       case 'slogan':
