@@ -372,8 +372,8 @@ const ToolsPage = ({ tools }: Props) => {
             <div className="no-items-found" style={{ marginTop: "15px" }}>
               <img
                 src="/welcome.png"
-                loading="eager"
-                priority
+                
+                
                 alt="no-product"
                 height={320}
                 width={320}
