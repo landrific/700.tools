@@ -317,7 +317,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
      {/* Circular Image */}
-     <Image
+     <img
        src={tool.logos || tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
        width={80} height={80}

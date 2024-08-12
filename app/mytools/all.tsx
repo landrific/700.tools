@@ -125,7 +125,7 @@ export default function AllTools({ allTools, mytools}: Props) {
     
 
     <div className="products">
-    <Image
+    <img
       src={product.imageURL}
       alt={product.toolName}
       height={80}

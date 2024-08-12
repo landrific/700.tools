@@ -90,7 +90,7 @@ const toolUrl = tool?.toolUrl;
 <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
     
     
-<Image
+<img
        src={tool.logos || tool.imageURL} // Replace with the actual path to your image
        alt={tool.toolName}
        width={90} height={80}
