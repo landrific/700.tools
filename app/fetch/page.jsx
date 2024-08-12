@@ -2,7 +2,7 @@
   
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { toast } from 'react-toastify'; // Ensure you have this dependency for toast notifications
+import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
