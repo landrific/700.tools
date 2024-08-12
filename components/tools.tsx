@@ -63,12 +63,12 @@ const ToolCard = ({ toolName,toolUrl, slogan, logos, website, twitter, isPromote
       <Card className={"card"}>
       <CardHeader className="justify-between">
         <div className="flex gap-5">
-          <Image src={logos} alt={toolName} width={60} height={60} style={{borderRadius:'50px'}} />
+          <img src={logos} alt={toolName} width={60} height={60} style={{borderRadius:'50px'}} />
           <div className="flex flex-col items-start justify-center gap-1">
           <h4 className="font-semibold leading-none text-small text-default-600">
             {toolName}
             {isVerified ? (
-                                  <Image
+                                  <img
                                     src={"/verified.png"}
                                     style={{
                                       minHeight: "5px",

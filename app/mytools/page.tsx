@@ -100,7 +100,7 @@ export default async function MyTools() {
                   <div className="card-content">
                     <h2 className="product-title" style={{ display: 'inline-block' }}>
                       {limitToolName(tool.toolName)}
-                      {tool.isVerified ? <Image src={"/verified.png"} style={{ minHeight: "5px", margin: '3px', display: 'inline' }} alt='' width={20} height={20} />
+                      {tool.isVerified ? <img src={"/verified.png"} style={{ minHeight: "5px", margin: '3px', display: 'inline' }} alt='' width={20} height={20} />
                         : ""}
                     </h2>
                     <p className="product-slogan">{tool.slogan}</p>
@@ -122,7 +122,7 @@ export default async function MyTools() {
                 <PlusCircle /> Add Tool
               </Button>
             </Link>
-            <Image src="/nop.png" alt='no-product' height={320} width={320} />
+            <img src="/nop.png" alt='no-product' height={320} width={320} />
           </div>
         )}
 

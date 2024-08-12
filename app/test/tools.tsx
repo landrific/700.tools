@@ -225,7 +225,7 @@ const ToolTEST = ({ tools }: Props) => {
                               <h4 className="font-semibold leading-none text-small text-default-600">
                                 {product.toolName}{" "}
                                 {product.isVerified ? (
-                                  <Image
+                                  <img
                                     src={"/verified.png"}
                                     style={{
                                       minHeight: "5px",
@@ -297,7 +297,7 @@ const ToolTEST = ({ tools }: Props) => {
                               <h4 className="font-semibold leading-none text-small text-default-600">
                                 {product.toolName}{" "}
                                 {product.isVerified ? (
-                                  <Image
+                                  <img
                                     src={"/verified.png"}
                                     style={{
                                       minHeight: "5px",
@@ -358,7 +358,7 @@ const ToolTEST = ({ tools }: Props) => {
                 ))
               ) : (
                 <div className="no-items-found">
-                  <Image
+                  <img
                     src="/nop.png"
                     alt="no-product"
                     height={320}
@@ -369,7 +369,7 @@ const ToolTEST = ({ tools }: Props) => {
             </div>
           ) : (
             <div className="no-items-found" style={{ marginTop: "15px" }}>
-              <Image
+              <img
                 src="/welcome.png"
                 loading="eager"
                 priority

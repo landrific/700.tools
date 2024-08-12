@@ -52,7 +52,7 @@ export async function Header() {
   return (
     <Navbar onMenuOpenChange={isMenuOpen} isBordered isBlurred={false}>
       <Link href="/">
-        <Image
+        <img
           style={{ cursor: "pointer" }}
           src="/logo.png"
           height={50}

@@ -15,7 +15,7 @@ export default function ADS({ ads }: Props) {
         <Link style={{maxWidth:'160px', minWidth:'160px'}} href={ad.toolUrl} key={index}>
       <Card shadow="sm"  isPressable onPress={() => console.log("ad pressed")}>
         <CardBody style={{minHeight:'185', maxHeight:'185'}} className="p-0 overflow-visible">
-          <Image
+          <img
             shadow="sm"
             radius="lg"
             width="100%"
