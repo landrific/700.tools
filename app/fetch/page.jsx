@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { toast } from 'react-toastify'; // Ensure you have this dependency for toast notifications
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
@@ -44,45 +46,158 @@ function extractWebsiteUrl(html) {
 }
 
 // Main component that displays the extracted text, image URL, and website URL
-export default async function HtmlPage({ searchParams }) {
+export default function HtmlPage({ searchParams }) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
-  let htmlContent = '';
-  let extractedText = '';
-  let extractedImageUrl = '';
-  let extractedWebsiteUrl = '';
 
-  try {
-    htmlContent = await fetchHtmlContent(url);
-    extractedText = extractAnchorText(htmlContent);
-    extractedImageUrl = extractImageUrl(htmlContent);
-    extractedWebsiteUrl = extractWebsiteUrl(htmlContent);
-  } catch (error) {
-    console.error('Error fetching or processing HTML:', error);
-    extractedText = 'Failed to load text content';
-    extractedImageUrl = 'Failed to load image URL';
-    extractedWebsiteUrl = 'Failed to load website URL';
-  }
+  // State hooks
+  const [htmlContent, setHtmlContent] = useState('');
+  const [extractedText, setExtractedText] = useState('');
+  const [extractedImageUrl, setExtractedImageUrl] = useState('');
+  const [extractedWebsiteUrl, setExtractedWebsiteUrl] = useState('');
+  const [isLoad, setIsLoad] = useState(false);
+  const [toolName, setToolName] = useState('');
+  const [toolUrl, setToolUrl] = useState('');
+  const [slogan, setSlogan] = useState('');
+  const [imageURL, setImageURL] = useState('');
+  const [description, setDescription] = useState('');
+  const [website, setWebsite] = useState('');
+  const [twitter, setTwitter] = useState('');
+  const [plans, setPlans] = useState('');
+  const [Owner, setOwner] = useState('');
+
+  // Fetch and process HTML content on component mount
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const content = await fetchHtmlContent(url);
+        setHtmlContent(content);
+        setExtractedText(extractAnchorText(content));
+        setExtractedImageUrl(extractImageUrl(content));
+        setExtractedWebsiteUrl(extractWebsiteUrl(content));
+        setImageURL(extractImageUrl(content));
+        setWebsite(extractWebsiteUrl(content));
+      } catch (error) {
+        console.error('Error fetching or processing HTML:', error);
+      }
+    };
+
+    fetchData();
+  }, [url]);
+
+  // Handle input changes
+  const handleChange = (name) => (e) => {
+    const { value } = e.target;
+
+    switch (name) {
+      case 'Owner':
+        setOwner(value);
+        break;
+      case 'toolName':
+        const trimmedName = value.replace(/^( )+/, '');
+        setToolName(trimmedName);
+        const urlTool = trimmedName.replace(/\s+/g, '-');
+        setToolUrl(urlTool);
+        break;
+      case 'slogan':
+        setSlogan(value);
+        break;
+      case 'website':
+        const webst = value.replace(/https?:\/\//g, '');
+        setWebsite(webst);
+        break;
+      case 'description':
+        setDescription(value);
+        break;
+      case 'twitter':
+        const step1 = value.replace(/^(https?:\/\/)/, '');
+        const step2 = step1.replace(/www\./, '');
+        const step3 = step2.replace(/(twitter\.com|x\.com)\//g, '');
+        const twtr = step3.replace(/@/g, '');
+        setTwitter(twtr);
+        break;
+      default:
+        break;
+    }
+  };
+
+  // Handle form submission
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoad(true);
+
+    const Tool = {
+      toolName,
+      toolUrl,
+      slogan,
+      imageURL,
+      description,
+      website,
+      twitter,
+      plans,
+      Owner: Owner || null,
+    };
+
+    try {
+      const res = await axios.post("/api/free", Tool);
+
+      if (res.data.error) {
+        toast.error(res.data.error);
+      } else {
+        toast.success("Tool created successfully.");
+      }
+    } catch (error) {
+      toast.error("Uh, Error Please Try Again.");
+      console.log(error);
+    } finally {
+      setIsLoad(false);
+    }
+  };
 
   return (
     <div>
-      <label>
-        Extracted Text:
-        <input type="text" value={extractedText} readOnly />
-      </label>
-      <br />
-      <label>
-        Extracted Image URL:
-        <input type="text" value={extractedImageUrl} readOnly />
-      </label>
-      <br />
-      <label>
-        Extracted Website URL:
-        <input type="text" value={extractedWebsiteUrl} readOnly />
-      </label>
-      <br />
+      <form onSubmit={handleSubmit}>
+        <label>
+          Tool Name:
+          <input type="text" value={toolName} onChange={handleChange('toolName')} />
+        </label>
+        <br />
+        <label>
+          Slogan:
+          <input type="text" value={slogan} onChange={handleChange('slogan')} />
+        </label>
+        <br />
+        <label>
+          Website URL:
+          <input type="text" value={website} onChange={handleChange('website')} />
+        </label>
+        <br />
+        <label>
+          Description:
+          <input type="text" value={description} onChange={handleChange('description')} />
+        </label>
+        <br />
+        <label>
+          Twitter Handle:
+          <input type="text" value={twitter} onChange={handleChange('twitter')} />
+        </label>
+        <br />
+        <label>
+          Plans:
+          <input type="text" value={plans} onChange={handleChange('plans')} />
+        </label>
+        <br />
+        <label>
+          Owner:
+          <input type="text" value={Owner} onChange={handleChange('Owner')} />
+        </label>
+        <br />
+        <button type="submit" disabled={isLoad}>
+          {isLoad ? 'Submitting...' : 'Submit'}
+        </button>
+      </form>
       {extractedImageUrl !== 'Image URL not found' && (
         <img src={extractedImageUrl} alt="Extracted Image" />
       )}
     </div>
   );
-}
+  }
