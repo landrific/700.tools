@@ -73,10 +73,15 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
 
   // Fetch the session
-  const session: Session = await getServerSession(authOptions);
+  const session = await getServerSession(authOptions);
+
+  if (!session) {
+    redirect("/");
+    return null; // Ensure nothing is rendered if no session is present
+  }
 
   // Extract user from session
-  const user = session?.user || {};
+  const user: User = session.user || {};
 
   // Check if the user is an admin
   const admin = await prisma.users.findUnique({
