@@ -73,9 +73,9 @@ export default function HtmlPage({ searchParams }) {
       try {
         const content = await fetchHtmlContent(url);
         setHtmlContent(content);
-        setExtractedText(extractAnchorText(content));
-        setExtractedImageUrl(extractImageUrl(content));
-        setExtractedWebsiteUrl(extractWebsiteUrl(content));
+        setToolName(extractAnchorText(content));
+        
+        
         setImageURL(extractImageUrl(content));
         setWebsite(extractWebsiteUrl(content));
       } catch (error) {
