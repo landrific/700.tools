@@ -19,7 +19,7 @@ async function fetchHtmlContent(url: any) {
 }
 
 // Function to extract the text content from the specific anchor tag
-function extractAnchorText(html) {
+function extractAnchorText(html: any) {
   const regex = /<a class="text-14 font-normal text-dark-gray hover:text-blue pointer-events-none" href="\/posts\/[^"]+">([^<]+)<\/a>/;
   const match = html.match(regex);
 
@@ -27,7 +27,7 @@ function extractAnchorText(html) {
 }
 
 // Function to extract the image URL up to the first `?auto=compress`
-function extractImageUrl(html) {
+function extractImageUrl(html: any) {
   const regex = /<img [^>]*srcSet="([^"]*)/;
   const match = html.match(regex);
 
@@ -41,7 +41,7 @@ function extractImageUrl(html) {
 }
 
 // Function to extract the URL from the JSON-like data
-function extractWebsiteUrl(html) {
+function extractWebsiteUrl(html: any) {
   const regex = /"websiteUrl":"(https:\/\/[^"]+)"/;
   const match = html.match(regex);
 
