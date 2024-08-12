@@ -17,7 +17,7 @@ export default function ADS({ ads }: Props) {
         <CardBody style={{minHeight:'185', maxHeight:'185'}} className="p-0 overflow-visible">
           <img
             
-            radius="lg"
+          
             width="100%"
             alt={ad.toolName}
             
