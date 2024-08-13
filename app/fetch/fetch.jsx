@@ -6,6 +6,13 @@ import axios from 'axios';
 import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
 import { Button, Chip } from '@nextui-org/react';
 
+interface FetchDataProps {
+  searchParams: {
+    url: string;
+  };
+}
+
+
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
   const apiUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
