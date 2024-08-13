@@ -1,4 +1,4 @@
-import { FetchData } from "./fetch"
+import FetchData from "./fetch"
 import prisma from "@/lib/prisma";
 
 import { getServerSession } from 'next-auth'
