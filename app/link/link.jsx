@@ -8,7 +8,7 @@ import { useState } from "react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-export default function ProductHubLinkPage() {
+export const ProductHubLinkPage = () => {
   const router = useRouter();
   
   const [link, setLink] = useState('');
