@@ -5,7 +5,11 @@ import Image from "next/image";
 import React, { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 
-export function Footer() {
+interface FooterProps {
+  role: string; // Define the role prop
+}
+
+export function Footer({ role }: FooterProps) {
   const twitter = process.env.NEXT_PUBLIC_TWITTER_HANDLE;
   const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_HANDLE;
   const instagram = process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE;
@@ -21,7 +25,9 @@ export function Footer() {
 
           <Link href="/legal/terms">Terms & Conditions</Link>
           
-         
+         {role === 'ADMIN' && (
+            <Link href="/link">Add PH Tool</Link>
+          )}
         </nav>
 
         
