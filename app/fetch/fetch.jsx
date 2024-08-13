@@ -6,11 +6,7 @@ import axios from 'axios';
 import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
 import { Button, Chip } from '@nextui-org/react';
 
-interface FetchDataProps {
-  searchParams: {
-    url: string;
-  };
-}
+import { useSearchParams } from 'next/navigation';
 
 
 // Function to fetch the HTML content using AllOrigins API
@@ -73,9 +69,10 @@ function extractDescription(html) {
 }
 
 // Main component that displays the extracted data
-const FetchData = ({ searchParams }) => {
-  const url = searchParams.url || 'https://example.com'; // Default URL if none provided
-
+const FetchData = () => {
+  const searchParams = useSearchParams();
+  const url = searchParams.get('url') || 'https://example.com';
+  
   // State hooks
   const [htmlContent, setHtmlContent] = useState('');
   const [toolName, setToolName] = useState('');
