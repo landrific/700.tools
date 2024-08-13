@@ -66,7 +66,7 @@ function extractDescription(html) {
 }
 
 // Main component that displays the extracted data
-export const FetchData = ({ searchParams }) => {
+const FetchData = ({ searchParams }) => {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
 
   // State hooks
@@ -239,3 +239,4 @@ const handleChange = (name) => (e) => {
     </div>
   );
     }
+export default FetchData;
