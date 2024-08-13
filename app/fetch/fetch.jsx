@@ -1,13 +1,11 @@
-'use client'
-
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
-import { Button, Chip } from '@nextui-org/react';
+import { Button } from '@nextui-org/react';
 
 import { useSearchParams } from 'next/navigation';
-
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
@@ -22,12 +20,20 @@ async function fetchHtmlContent(url) {
   return data.contents; // `contents` contains the fetched HTML content in an escaped format
 }
 
-// Function to extract the text content from the specific anchor tag
-function extractAnchorText(html) {
-  const regex = /<a class="text-14 font-normal text-dark-gray hover:text-blue pointer-events-none" href="\/posts\/[^"]+">([^<]+)<\/a>/;
+// Function to extract the Tool Name from the <h1> tag
+function extractToolName(html) {
+  const regex = /<h1 class="[^"]*text-18 sm:text-32[^"]*font-bold text-dark-gray">([^<]+)<\/h1>/;
   const match = html.match(regex);
 
-  return match ? match[1] : 'Text not found';
+  return match ? match[1] : 'Tool Name not found';
+}
+
+// Function to extract the slogan from the <div> tag
+function extractSlogan(html) {
+  const regex = /<div class="text-18 font-normal text-light-gray">([^<]+)<\/div>/;
+  const match = html.match(regex);
+
+  return match ? match[1] : 'Slogan not found';
 }
 
 // Function to extract the image URL up to the first `?auto=compress`
@@ -44,20 +50,12 @@ function extractImageUrl(html) {
   return 'Image URL not found';
 }
 
-// Function to extract the URL from the JSON-like data
+// Function to extract the website URL from the JSON-like data
 function extractWebsiteUrl(html) {
   const regex = /"websiteUrl":"(https:\/\/[^"]+)"/;
   const match = html.match(regex);
 
   return match ? match[1] : 'Website URL not found';
-}
-
-// Function to extract the slogan from the <h2> tag
-function extractSlogan(html) {
-  const regex = /<h2 class="text-24 font-light text-light-gray styles_tagline__svEiR">([^<]+)<\/h2>/;
-  const match = html.match(regex);
-
-  return match ? match[1] : 'Slogan not found';
 }
 
 // Function to extract the description from the JSON-like data
@@ -92,19 +90,23 @@ const FetchData = () => {
       try {
         const content = await fetchHtmlContent(url);
         setHtmlContent(content);
-        const extractedToolName = extractAnchorText(content);
-        setToolName(extractedToolName);
-        setToolUrl(extractedToolName
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
-          .replace(/^-+|-+$/g, '')); // Remove leading and trailing '-'
-        setImageURL(extractImageUrl(content));
-        // Remove https:// or http:// from the URL
-        const web = (extractWebsiteUrl(content));
-      const webst = web.replace(/^https?:\/\//, '');
-      setWebsite(webst);
         
+        // Extract the tool name and slogan using the updated functions
+        const extractedToolName = extractToolName(content);
+        setToolName(extractedToolName);
+        setToolUrl(
+          extractedToolName
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+        );
+
         setSlogan(extractSlogan(content));
+        setImageURL(extractImageUrl(content));
+        
+        const web = extractWebsiteUrl(content).replace(/^https?:\/\//, '');
+        setWebsite(web);
+
         setDescription(extractDescription(content));
       } catch (error) {
         console.error('Error fetching or processing HTML:', error);
@@ -114,48 +116,40 @@ const FetchData = () => {
     fetchData();
   }, [url]);
 
+  const handleChange = (name) => (e) => {
+    const { value } = e.target;
 
-const handleChange = (name) => (e) => {
-  const { value } = e.target;
+    const formattedValue = {
+      Owner: value,
+      toolName: value.trim(),
+      slogan: value,
+      website: value.replace(/^https?:\/\//, ''),
+      description: value,
+      twitter: value.replace(/^(https?:\/\/|www\.)|(twitter\.com|x\.com)\//g, '').replace(/@/g, ''),
+      imageURL: value,
+    };
 
-  switch (name) {
-    case 'Owner':
-      setOwner(value);
-      break;
-    case 'toolName':
-      const trimmedName = value.trim(); // Trims leading and trailing spaces
-      setToolName(trimmedName);
-      const urlTool = trimmedName
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with '-'
-        .replace(/^-+|-+$/g, ''); // Remove leading and trailing '-'
-      setToolUrl(urlTool);
-      break;
-    case 'slogan':
-      setSlogan(value);
-      break;
-    case 'website':
-      // Remove https:// or http:// from the URL
-      const webst = value.replace(/^https?:\/\//, '');
-      setWebsite(webst);
-      break;
-    case 'description':
-      setDescription(value);
-      break;
-    case 'twitter':
-      const step1 = value.replace(/^(https?:\/\/)/, '');
-      const step2 = step1.replace(/www\./, '');
-      const step3 = step2.replace(/(twitter\.com|x\.com)\//g, '');
-      const twtr = step3.replace(/@/g, '');
-      setTwitter(twtr);
-      break;
-    case 'imageURL':
-      setImageURL(value);
-      break;
-    default:
-      break;
-  }
-};
+    const updateState = {
+      Owner: setOwner,
+      toolName: setToolName,
+      slogan: setSlogan,
+      website: setWebsite,
+      description: setDescription,
+      twitter: setTwitter,
+      imageURL: setImageURL,
+    };
+
+    updateState[name](formattedValue[name]);
+
+    if (name === 'toolName') {
+      setToolUrl(
+        formattedValue.toolName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+      );
+    }
+  };
 
   // Handle form submission
   const handleSubmit = async (e) => {
@@ -237,10 +231,11 @@ const handleChange = (name) => (e) => {
           {isLoad ? 'Submitting...' : 'Submit'}
         </Button>
       </form>
-      {imageURL !== 'Image URL not found' && (
+      {imageURL && imageURL !== 'Image URL not found' && (
         <img src={imageURL} alt="Extracted Image" />
       )}
     </div>
   );
-    }
+}
+
 export default FetchData;
