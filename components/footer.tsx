@@ -26,8 +26,12 @@ export function Footer({ role }: FooterProps) {
           <Link href="/legal/terms">Terms & Conditions</Link>
           
          {role === 'ADMIN' && (
-            <br><Link href="/link">Add PH Tool</Link>
-          )}
+           <>
+           <br />
+             <Link href="/link">Add PH Tool</Link>
+           </> 
+          
+    )}
         </nav>
 
         
