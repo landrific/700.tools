@@ -6,6 +6,7 @@ import { toast } from 'react-hot-toast'; // Ensure you have this dependency for 
 import { Button } from '@nextui-org/react';
 
 import { useSearchParams } from 'next/navigation';
+import { useRouter } from "next/navigation";
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
@@ -151,6 +152,7 @@ const FetchData = () => {
     }
   };
 
+  const router = useRouter();
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -175,6 +177,7 @@ const FetchData = () => {
         toast.error(res.data.error);
       } else {
         toast.success("Tool created successfully.");
+        router.push("/review/toolUrl");
       }
     } catch (error) {
       toast.error("Uh, Error Please Try Again.");
