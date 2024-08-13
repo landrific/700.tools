@@ -32,7 +32,7 @@ export function Footer({ role }: FooterProps) {
              <Link href="/link">Add PH Tool
              <Button
       auto
-      color="gradient"
+      color="primary"
       css={{
         px: '$6',
         py: '$3',
