@@ -66,7 +66,7 @@ function extractDescription(html) {
 }
 
 // Main component that displays the extracted data
-export default function HtmlPage({ searchParams }) {
+export const FetchData = ({ searchParams }) => {
   const url = searchParams.url || 'https://example.com'; // Default URL if none provided
 
   // State hooks
