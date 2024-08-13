@@ -2,77 +2,62 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { toast } from 'react-hot-toast'; // Ensure you have this dependency for toast notifications
+import { toast } from 'react-hot-toast';
 import { Button } from '@nextui-org/react';
-
 import { useSearchParams } from 'next/navigation';
-import { useRouter } from "next/navigation";
+import { useRouter } from 'next/navigation';
 
 // Function to fetch the HTML content using AllOrigins API
 async function fetchHtmlContent(url) {
   const apiUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
   const response = await fetch(apiUrl);
 
-  if (!response.ok) {
-    throw new Error('Failed to fetch HTML');
-  }
-
+  if (!response.ok) throw new Error('Failed to fetch HTML');
+  
   const data = await response.json();
-  return data.contents; // `contents` contains the fetched HTML content in an escaped format
+  return data.contents;
 }
 
-// Function to extract the Tool Name from the <h1> tag
+// Updated extraction functions
 function extractToolName(html) {
-  const regex = /<h1 class="[^"]*text-18 sm:text-32[^"]*font-bold text-dark-gray">([^<]+)<\/h1>/;
+  const regex = /<title>([^-]+) - /;
   const match = html.match(regex);
-
-  return match ? match[1] : 'Tool Name not found';
+  return match ? match[1].trim() : 'Tool Name not found';
 }
 
-// Function to extract the slogan from the <div> tag
 function extractSlogan(html) {
-  const regex = /<div class="text-18 font-normal text-light-gray">([^<]+)<\/div>/;
+  const regex = /- (.+?)(?: \| Product Hunt)?<\/title>/;
   const match = html.match(regex);
-
-  return match ? match[1] : 'Slogan not found';
+  return match ? match[1].trim() : 'Slogan not found';
 }
 
-// Function to extract the image URL up to the first `?auto=compress`
 function extractImageUrl(html) {
   const regex = /<img [^>]*srcSet="([^"]*)/;
   const match = html.match(regex);
-
   if (match) {
     const url = match[1];
     const endIndex = url.indexOf('?auto=compress');
     return endIndex !== -1 ? url.substring(0, endIndex) : url;
   }
-
   return 'Image URL not found';
 }
 
-// Function to extract the website URL from the JSON-like data
 function extractWebsiteUrl(html) {
   const regex = /"websiteUrl":"(https:\/\/[^"]+)"/;
   const match = html.match(regex);
-
   return match ? match[1] : 'Website URL not found';
 }
 
-// Function to extract the description from the JSON-like data
 function extractDescription(html) {
   const regex = /"description":"([^"]+)"/;
   const match = html.match(regex);
-
   return match ? match[1] : 'Description not found';
 }
 
-// Main component that displays the extracted data
 const FetchData = () => {
   const searchParams = useSearchParams();
   const url = searchParams.get('url') || 'https://example.com';
   
-  // State hooks
   const [htmlContent, setHtmlContent] = useState('');
   const [toolName, setToolName] = useState('');
   const [toolUrl, setToolUrl] = useState('');
@@ -82,38 +67,29 @@ const FetchData = () => {
   const [description, setDescription] = useState('');
   const [twitter, setTwitter] = useState('');
   const [plans, setPlans] = useState('');
-  const [Owner, setOwner] = useState('');
+  const [owner, setOwner] = useState('');
   const [isLoad, setIsLoad] = useState(false);
 
-  // Fetch and process HTML content on component mount
   useEffect(() => {
     const fetchData = async () => {
       try {
         const content = await fetchHtmlContent(url);
         setHtmlContent(content);
-        
-        // Extract the tool name and slogan using the updated functions
-        const extractedToolName = extractToolName(content);
-        setToolName(extractedToolName);
+        setToolName(extractToolName(content));
         setToolUrl(
-          extractedToolName
+          extractToolName(content)
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '')
         );
-
         setSlogan(extractSlogan(content));
         setImageURL(extractImageUrl(content));
-        
-        const web = extractWebsiteUrl(content).replace(/^https?:\/\//, '');
-        setWebsite(web);
-
+        setWebsite(extractWebsiteUrl(content).replace(/^https?:\/\//, ''));
         setDescription(extractDescription(content));
       } catch (error) {
         console.error('Error fetching or processing HTML:', error);
       }
     };
-
     fetchData();
   }, [url]);
 
@@ -153,7 +129,6 @@ const FetchData = () => {
   };
 
   const router = useRouter();
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoad(true);
@@ -167,21 +142,20 @@ const FetchData = () => {
       website,
       twitter,
       plans,
-      Owner: Owner || null,
+      Owner: owner || null,
     };
 
     try {
       const res = await axios.post("/api/free", Tool);
-
       if (res.data.error) {
         toast.error(res.data.error);
       } else {
         toast.success("Tool created successfully.");
-        router.push("/review/" + toolUrl);
+        router.push(`/review/${toolUrl}`);
       }
     } catch (error) {
       toast.error("Uh, Error Please Try Again.");
-      console.log(error);
+      console.error(error);
     } finally {
       setIsLoad(false);
     }
@@ -222,7 +196,7 @@ const FetchData = () => {
         <br />
         <label>
           Owner:
-          <input type="text" value={Owner} onChange={handleChange('Owner')} />
+          <input type="text" value={owner} onChange={handleChange('Owner')} />
         </label>
         <br />
         <label>
@@ -239,6 +213,6 @@ const FetchData = () => {
       )}
     </div>
   );
-}
+};
 
 export default FetchData;
