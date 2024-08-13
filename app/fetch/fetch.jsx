@@ -177,7 +177,7 @@ const FetchData = () => {
         toast.error(res.data.error);
       } else {
         toast.success("Tool created successfully.");
-        router.push("/review/toolUrl");
+        router.push("/review/" + toolUrl);
       }
     } catch (error) {
       toast.error("Uh, Error Please Try Again.");
