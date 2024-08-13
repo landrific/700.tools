@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image";
 import React, { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { Button } from '@nextui-org/react';
 
 interface FooterProps {
   role: string; // Define the role prop
@@ -28,7 +29,26 @@ export function Footer({ role }: FooterProps) {
          {role === 'ADMIN' && (
            <>
            <br /><br />
-             <Link href="/link">Add PH Tool</Link>
+             <Link href="/link">Add PH Tool
+             <Button
+      auto
+      color="gradient"
+      css={{
+        px: '$6',
+        py: '$3',
+        fontWeight: '$bold',
+        borderRadius: '$md',
+        boxShadow: '$md',
+        '&:hover': {
+          bgColor: '$primaryLight',
+          transform: 'scale(1.05)',
+        },
+        transition: 'all 0.3s ease',
+      }}
+    >
+      Stylish Button
+    </Button>
+             </Link>
            </> 
           
     )}
