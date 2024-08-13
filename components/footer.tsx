@@ -27,7 +27,7 @@ export function Footer({ role }: FooterProps) {
           
          {role === 'ADMIN' && (
            <>
-           <br />
+           <br /><br />
              <Link href="/link">Add PH Tool</Link>
            </> 
           
