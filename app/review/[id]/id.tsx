@@ -425,7 +425,7 @@ Twitter:
 
       <AlertDialog>
       <AlertDialogTrigger asChild>
-      {user.email === "digi.vcc@gmail.com" && (
+      {user.email === "digi.vcc@gmail.com" || email === "soufianeelbasraoui@gmail.com" && (
   <Button
   className="delete"
 >
