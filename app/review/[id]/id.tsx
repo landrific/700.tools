@@ -425,7 +425,7 @@ Twitter:
 
       <AlertDialog>
       <AlertDialogTrigger asChild>
-      {user.email === "digi.vcc@gmail.com" && (
+      {admins.role === "ADMIN" && (
   <Button
   className="delete"
 >
