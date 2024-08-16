@@ -43,11 +43,11 @@ const ToolsPage = ({ tools }: Props) => {
   // Function to check if a product is new
   const isNewProduct = (createdAt: Date): boolean => {
     const currentDate = new Date();
-    const differenceInMilliseconds =
-      currentDate.getTime() - createdAt.getTime();
-    const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24);
-    return differenceInDays < 2;
+    const differenceInMilliseconds = currentDate.getTime() - createdAt.getTime();
+    const differenceInHours = differenceInMilliseconds / (1000 * 60 * 60); // Convert milliseconds to hours
+    return differenceInHours < 18;
   };
+  
 
   // Shuffle all tools randomly
   const shuffledtools = [...tools].sort(() => Math.random() - 0.5);
