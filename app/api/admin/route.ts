@@ -41,6 +41,7 @@ export async function POST(req: Request) {
         acceptedBy: user.name,
         isPromoted,
         isVerified,
+        endsPromoted: paidTo,
         paidTo,
         
       },

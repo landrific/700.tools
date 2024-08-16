@@ -157,6 +157,7 @@ const [allplans, setAllPlans] = useState<Plan[]>(tool.plans && JSON.parse(tool.p
         
         toolUrl,
         isPromoted: !tool.isPromoted,
+        endsPromoted: tool.paidTo,
         
       };
   
