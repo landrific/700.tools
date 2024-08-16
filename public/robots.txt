@@ -1,6 +1,5 @@
 # *
 User-agent: *
 Allow: /
-
 # Sitemaps
 Sitemap: https://700.tools/sitemap.xml
