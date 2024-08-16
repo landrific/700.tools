@@ -25,7 +25,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
    
-    const { isAccepted, isRejected, isPromoted ,toolUrl, isVerified, paidTo } = await req.json();
+    const { isAccepted, isRejected, isPromoted ,toolUrl, isVerified, paidTo, endsPromoted } = await req.json();
 
     const session = await getServerSession(authOptions);
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
         acceptedBy: user.name,
         isPromoted,
         isVerified,
-        endsPromoted: paidTo,
+        endsPromoted,
         paidTo,
         
       },
