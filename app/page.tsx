@@ -60,7 +60,7 @@ const isNewProduct = (createdAt: Date): boolean => {
     const currentDate = new Date();
     const differenceInMilliseconds = currentDate.getTime() - createdAt.getTime();
     const differenceInHours = differenceInMilliseconds / (1000 * 60 * 60); // Convert milliseconds to hours
-    return differenceInHours < 18;
+    return differenceInHours < 24;
   };
 
 
@@ -109,15 +109,15 @@ const filteredPromotedtools = Ptools ;
 
 
 const newtools = limitedtoolsP.filter((tool) => {
-  // Get the current date
+  // Get the current date and time
   const currentDate = new Date();
 
-  // Calculate the date two days ago
-  const twoDaysAgo = new Date(currentDate);
-  twoDaysAgo.setDate(currentDate.getDate() - 2);
+  // Calculate the date and time 24 hours ago
+  const twentyFourHoursAgo = new Date(currentDate);
+  twentyFourHoursAgo.setHours(currentDate.getHours() - 24);
 
-  // Compare the tool's createdAt with two days ago
-  return new Date(tool.createdAt) > twoDaysAgo;
+  // Compare the tool's createdAt with 24 hours ago
+  return new Date(tool.createdAt) > twentyFourHoursAgo;
 });
 
 const filteredtools = sortedtools.filter((tool) => !newtools.includes(tool));
