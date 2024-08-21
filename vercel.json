@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "handle-subdomains.js": {
+      "runtime": "edge"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "handle-subdomains.js"
+    }
+  ]
+}
