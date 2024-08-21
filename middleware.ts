@@ -30,7 +30,7 @@ export function middleware(req: NextRequest) {
   console.log('Incoming request from:', hostname);
 
   // Handle requests specifically from pay.royalsandal.com
-  if (hostname === 'pay.royalsandal.com') {
+  if (hostname === 'try.700.tools') {
     // Rewrite all requests from pay.royalsandal.com to /contact
     return NextResponse.rewrite(new URL('/contact', req.url));
   }
