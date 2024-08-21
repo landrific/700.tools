@@ -21,30 +21,20 @@ export const config = {
   ],
 };
 
-// Custom Middleware to handle specific domains and paths
-export function middleware(req: NextRequest) {
-  const hostname = req.headers.get('host') ?? '';
-  const url = new URL(req.url);
+// app/middleware.ts
 
-  // Log incoming request domain for debugging
-  console.log('Incoming request from:', hostname);
 
-  // Handle requests specifically from ismail.700.tools
-  if (hostname === 'ismail.700.tools') {
-    // Rewrite all requests from ismail.700.tools to /contact on the same domain
-    return NextResponse.rewrite(new URL('/contact', req.url));
+export function middleware(request: NextRequest) {
+  const hostname = request.headers.get('host');
+  const subdomain = hostname?.split('.')[0];
+
+  // Check if the subdomain is 'ismail'
+  if (subdomain === 'ismail') {
+    // Redirect to the /contact page
+    const url = request.nextUrl.clone();
+    url.pathname = '/contact';
+    return NextResponse.redirect(url);
   }
 
-  // Check if the request path matches any of the specified paths
-  const matchedPath = config.matcher.some(pattern => {
-    const regex = new RegExp(`^${pattern.replace(/:[^/]+/g, '([^/]+)')}`);
-    return regex.test(url.pathname);
-  });
-
-  if (matchedPath) {
-    return NextResponse.next(); // Allow processing for matched paths
-  }
-
-  // Allow normal processing for all other requests
   return NextResponse.next();
 }
