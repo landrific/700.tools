@@ -29,9 +29,9 @@ export function middleware(req: NextRequest) {
   // Log incoming request domain for debugging
   console.log('Incoming request from:', hostname);
 
-  // Handle requests specifically from pay.royalsandal.com
+  // Handle requests specifically from ismail.700.tools
   if (hostname === 'ismail.700.tools') {
-    // Rewrite all requests from pay.royalsandal.com to /contact
+    // Rewrite all requests from ismail.700.tools to /contact on the same domain
     return NextResponse.rewrite(new URL('/contact', req.url));
   }
 
@@ -47,4 +47,4 @@ export function middleware(req: NextRequest) {
 
   // Allow normal processing for all other requests
   return NextResponse.next();
-    }
+}
