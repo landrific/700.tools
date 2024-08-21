@@ -21,16 +21,30 @@ export const config = {
   ],
 };
 
-// Custom Middleware to handle any domain or subdomain
+// Custom Middleware to handle specific domains and paths
 export function middleware(req: NextRequest) {
   const hostname = req.headers.get('host');
+  const url = new URL(req.url);
 
-  // If you want to log or perform other actions with the hostname, you can do that here.
+  // Log incoming request domain for debugging
   console.log('Incoming request from:', hostname);
 
-  // Rewrite all requests from any domain or subdomain to a specific page on 700.tools
-  return NextResponse.rewrite(new URL('/contact', req.url)); // Replace '/specific-page' with the actual path on 700.tools
+  // Handle requests specifically from pay.royalsandal.com
+  if (hostname === 'pay.royalsandal.com') {
+    // Rewrite all requests from pay.royalsandal.com to /contact
+    return NextResponse.rewrite(new URL('/contact', req.url));
+  }
 
-  // You can still allow the next-auth middleware to run for specific paths or domains
-  // return NextResponse.next(); // Uncomment this if you want to allow normal processing for some domains
-}
+  // Check if the request path matches any of the specified paths
+  const matchedPath = config.matcher.some(pattern => {
+    const regex = new RegExp(`^${pattern.replace(/:[^/]+/g, '([^/]+)')}`);
+    return regex.test(url.pathname);
+  });
+
+  if (matchedPath) {
+    return NextResponse.next(); // Allow processing for matched paths
+  }
+
+  // Allow normal processing for all other requests
+  return NextResponse.next();
+    }
