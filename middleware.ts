@@ -23,7 +23,7 @@ export const config = {
 
 // Custom Middleware to handle specific domains and paths
 export function middleware(req: NextRequest) {
-  const hostname = req.headers.get('host');
+  const hostname = req.headers.get('host') ?? '';
   const url = new URL(req.url);
 
   // Log incoming request domain for debugging
