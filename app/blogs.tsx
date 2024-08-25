@@ -32,7 +32,7 @@ const ToolsPage = ({ tools }: Props) => {
   const [isFollowed, setIsFollowed] = React.useState(false);
 
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [visibleItems, setVisibleItems] = useState<number>(20);
+  const [visibleItems, setVisibleItems] = useState<number>(15);
 
   const handleSearchInputChange = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -97,7 +97,7 @@ const ToolsPage = ({ tools }: Props) => {
 
       // Load more items when the user is close to the bottom (adjust the threshold as needed)
       if (scrollPosition >= totalHeight - 800 && visibleItems < tools.length) {
-        setVisibleItems((prevVisibleItems) => prevVisibleItems + 100); // Adjust as needed
+        setVisibleItems((prevVisibleItems) => prevVisibleItems + 10); // Adjust as needed
       }
     };
 
@@ -137,7 +137,7 @@ const ToolsPage = ({ tools }: Props) => {
   // Function to load more products
   const loadMore = () => {
     // Increment the visibleItems state by the desired number
-    setVisibleItems((prevVisibleItems) => prevVisibleItems + 100); // Adjust as needed
+    setVisibleItems((prevVisibleItems) => prevVisibleItems + 10); // Adjust as needed
   };
 
   const limitedtools = sortedtools.slice(0, visibleItems);
