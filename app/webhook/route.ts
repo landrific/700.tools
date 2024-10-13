@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     const productName = attributes.product_name;
     
     // Calculate renewsAt based on created_at and product_name
-    const renewsAt = calculateRenewalDate(created_at, productName);
+    const renewsAt = new Date();
     
     // Subscription management logic
     const subscriptionData = {
