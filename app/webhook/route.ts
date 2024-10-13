@@ -47,9 +47,9 @@ price = 499;
       // Set renewsAt date
   let renewsAt = new Date(); // Default renewsAt is now
   if (attributes['product_name'] === "700.tools (1 Month)") {
-    renewsAt.setMonth(renewsAt.getMonth() + 1); // +1 month for monthly subscriptions
+    renewsAt = attributes['renews_at'];
   } else if (attributes['product_name'] === "700.tools (1 Year)") {
-    renewsAt.setFullYear(renewsAt.getFullYear() + 1); // +1 year for yearly subscriptions
+    renewsAt = attributes['renews_at'];
   } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
     renewsAt.setFullYear(renewsAt.getFullYear() + 100); // +100 years for one-time payments
   } 
