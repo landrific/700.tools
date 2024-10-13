@@ -1,7 +1,26 @@
-'use client'
 import prisma from "@/lib/prisma";
 import { createHmac, timingSafeEqual } from 'crypto';
-import { useEffect, useState } from "react";
+
+
+function calculateRenewalDate(created_at: string, productName: string): Date {
+  const createdAtDate = new Date(created_at);
+  
+  if (productName === '700.tools (1 Month)') {
+    // Add 1 month to createdAtDate
+    createdAtDate.setMonth(createdAtDate.getMonth() + 1);
+
+  } else if (productName === '700.tools (1 Year)') {
+    // Add 1 year to createdAtDate
+    createdAtDate.setFullYear(createdAtDate.getFullYear() + 1);
+
+  } else if (productName === '700.tools (One Time Payment)') {
+    // Add 100 years to createdAtDate for "One Time Payment"
+    createdAtDate.setFullYear(createdAtDate.getFullYear() + 100);
+  }
+
+  return createdAtDate;
+}
+
 
 export async function POST(request: Request) {
   try {
@@ -22,46 +41,26 @@ export async function POST(request: Request) {
     const attributes = data.data.attributes;
     const objId = data.data.id;
 
-    const createdAt = attributes.created_at;
+   
+    
+    // Usage in your main logic
+    const created_at = attributes.created_at;
     const productName = attributes.product_name;
-
-    const [renewsAt, setRenewsAt] = useState(() => new Date(createdAt));
-
-    useEffect(() => {
-      const adjustRenewsAt = () => {
-        const currentDate = new Date(createdAt);
-        
-        if (productName === '700.tools (1 Month)') {
-          const currentMonth = currentDate.getMonth();
-          currentDate.setMonth(currentMonth + 1);
-  
-          // Handle month overflow
-          if (currentDate.getMonth() !== (currentMonth + 1) % 12) {
-            currentDate.setDate(0); // Set to the last day of the previous month if overflow
-          }
-        } else if (productName === '700.tools (1 Year)') {
-          currentDate.setFullYear(currentDate.getFullYear() + 1);
-        } else if (productName === '700.tools (One Time Payment)') {
-          currentDate.setFullYear(currentDate.getFullYear() + 100); // 100-year extension
-        }
-  
-        setRenewsAt(currentDate); // Update the state
-      };
-  
-      adjustRenewsAt();
-    }, [createdAt, productName]);
-
-
+    
+    // Calculate renewsAt based on created_at and product_name
+    const renewsAt = calculateRenewalDate(created_at, productName);
+    
     // Subscription management logic
     const subscriptionData = {
       orderId: attributes.order_number || attributes.order_id,
       name: attributes.user_name,
       email: attributes.user_email,
       status: attributes.status,
-      renewsAt: renewsAt,
+      renewsAt: renewsAt,  // Calculated renewsAt
       plan: attributes.first_order_item?.product_name || attributes.product_name,
       price: attributes.total || attributes.total_usd || attributes.first_order_item?.price || 0,
     };
+    
 
     switch (eventName) {
       case 'order_created':
