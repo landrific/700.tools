@@ -1,116 +1,68 @@
 "use client"
 
 import { useState } from 'react';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
-// Initialize Supabase client outside the component to reuse across renders
-const supabaseUrl = process.env.SUPABASE_URL || 'https://fqogvykzslopftyhgbxq.supabase.co'; // Replace with your Supabase URL
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxb2d2eWt6c2xvcGZ0eWhnYnhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTMyNjcyNDksImV4cCI6MjAyODg0MzI0OX0.U03OCF7ihkBUXNok08xGomEp3BQDWBoaQDtjhci8dKY'; // Replace with your Supabase anon key
-const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey);
+const RenewalPage: React.FC = () => {
+  // Simulate subscription attributes
+  const [attributes, setAttributes] = useState({
+    created_at: '2024-10-13T15:10:04.000000Z', // Example created_at date
+    product_name: '700.tools (1 Month)', // Example product (can be changed to test)
+  });
 
-type SubscriptionData = {
-  order_id: string;
-  name: string;
-  email: string;
-  status: string;
-  product_name: string;
-  price: number;
-  renews_at: Date;
-};
+  // Function to calculate the renewal date
+  const calculateRenewalDate = (createdAt: string, productName: string): string => {
+    // Parse the created_at string into a Date object
+    let renewsAt = new Date(createdAt);
 
-const SubscriptionPage: React.FC = () => {
-  const [message, setMessage] = useState<string | null>(null);
-
-  // Define random subscription data generator
-  const generateRandomSubscriptionData = (): SubscriptionData => {
-    const products = [
-      { name: '700.tools (1 Month)', price: 499, duration: 1, unit: 'month' },
-      { name: '700.tools (1 Year)', price: 3499, duration: 1, unit: 'year' },
-      { name: '700.tools (One Time Payment)', price: 3999, duration: 100, unit: 'year' },
-    ];
-
-    const randomIndex = Math.floor(Math.random() * products.length);
-    const randomProduct = products[randomIndex];
-
-      // Set renewsAt date
-  let renewsAt = new Date(); // Default renewsAt is now
-  
- 
-    renewsAt.setFullYear(renewsAt.getFullYear() + 100); // +100 years for one-time payments
-  
-
-
-    return {
-      order_id: 'order_' + Math.random().toString(36).substring(2, 10), // Random order ID
-      name: 'User_' + Math.random().toString(36).substring(2, 10), // Random user name
-      email: 'user' + Math.random().toString(36).substring(2, 6) + '@example.com', // Random email
-      status: 'active', // Example status
-      product_name: randomProduct.name,
-      price: randomProduct.price,
-      renews_at: renewsAt, // Calculate renew date
-    };
-  };
-
- 
-
-  // Function to create or update a subscription in Supabase
-  const upsertSubscription = async (subscriptionData: SubscriptionData) => {
-    try {
-      // Check if the subscription already exists by email
-      const { data: existingSubscription, error: fetchError } = await supabase
-        .from('subscription')
-        .select('*')
-        .eq('email', subscriptionData.email)
-        .single();
-
-     
-
-      if (existingSubscription) {
-        // Update existing subscription
-        const { error: updateError } = await supabase
-          .from('subscription')
-          .update(subscriptionData)
-          .eq('email', subscriptionData.email);
-
-        if (updateError) {
-          throw new Error('Failed to update subscription.');
-        } else {
-          setMessage('Subscription updated successfully.');
-        }
-      } else {
-        // Create new subscription
-        const { error: insertError } = await supabase
-          .from('subscription')
-          .insert([subscriptionData]);
-
-        if (insertError) {
-          throw new Error('Failed to create subscription.');
-        } else {
-          setMessage('Subscription created successfully.');
-        }
-      }
-    } catch (error) {
-      console.error(error);
-      setMessage('An error occurred.');
+    // Adjust renewsAt based on the product_name
+    if (productName === '700.tools (1 Month)') {
+      renewsAt.setMonth(renewsAt.getMonth() + 1); // Add 1 month
+    } else if (productName === '700.tools (1 Year)') {
+      renewsAt.setFullYear(renewsAt.getFullYear() + 1); // Add 1 year
+    } else if (productName === '700.tools (One Time Payment)') {
+      renewsAt.setFullYear(renewsAt.getFullYear() + 120); // Add 100 years
     }
+
+    // Return the renewsAt date as an ISO string for display
+    return renewsAt.toISOString();
   };
 
-  // Handle the button click event
-  const handleClick = async () => {
-    setMessage(null); // Clear message
-    const randomSubscriptionData = generateRandomSubscriptionData();
-    await upsertSubscription(randomSubscriptionData);
-  };
+  // Calculate renewsAt based on the current attributes
+  const renewsAtDate = calculateRenewalDate(attributes.created_at, attributes.product_name);
 
   return (
-    <>
-    <div>
-      <h1>Supabase Subscription Example</h1>
-      <button onClick={handleClick}>Create/Update Subscription</button>
-      {message && <p>{message}</p>}
+    <div style={{ padding: '20px' }}>
+      <h1>Subscription Renewal Date</h1>
+      <div>
+        <strong>Product Name:</strong> {attributes.product_name}
+      </div>
+      <div>
+        <strong>Created At:</strong> {attributes.created_at}
+      </div>
+      <div style={{ marginTop: '20px' }}>
+        <strong>Renewal Date:</strong> {renewsAtDate}
+      </div>
+
+      <h2 style={{ marginTop: '40px' }}>Change Subscription Type</h2>
+      <button
+        onClick={() => setAttributes({ ...attributes, product_name: '700.tools (1 Month)' })}
+        style={{ marginRight: '10px' }}
+      >
+        Set 1 Month
+      </button>
+      <button
+        onClick={() => setAttributes({ ...attributes, product_name: '700.tools (1 Year)' })}
+        style={{ marginRight: '10px' }}
+      >
+        Set 1 Year
+      </button>
+      <button
+        onClick={() => setAttributes({ ...attributes, product_name: '700.tools (One Time Payment)' })}
+      >
+        Set One Time Payment
+      </button>
     </div>
-    </>
   );
 };
 
-export default SubscriptionPage;
+export default RenewalPage;
