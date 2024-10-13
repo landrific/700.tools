@@ -32,8 +32,8 @@ export async function POST(request: Request) {
   const currentDate = new Date();
 
 
-  const created_at = obj['created_at'];
-  const productName = obj['product_name'];
+  const created_at = attributes['created_at'];
+  const productName = attributes['product_name'];
 
   let renewsAt = new Date(created_at);
 
