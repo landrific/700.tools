@@ -32,17 +32,7 @@ export async function POST(request: Request) {
   const currentDate = new Date();
 
 
-let price = 0;
 
-if (attributes['product_name'] === "700.tools (1 Month)") {
-price = 499;
-} else if (attributes['product_name'] === "700.tools (1 Year)") {
-  price = 3499;
-  } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
-    price = 3999;
-    } else if (attributes['product_name'] === "1 month") {
-      price = 499;
-      }
 
       let renewsAt = new Date(attributes['created_at']);
 
@@ -71,7 +61,7 @@ price = 499;
           status: attributes['status'],
           renewsAt: attributes['created_at'],
           plan: attributes['first_order_item']['product_name'],
-          price: attributes['total'] || attributes['total_usd'],
+          price: attributes['total'] || attributes['total_usd'] || 0,
         },
     
         create: {
@@ -81,7 +71,7 @@ price = 499;
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['first_order_item']['product_name'],
-            price: attributes['total'] || attributes['total_usd'],
+            price: attributes['total'] || attributes['total_usd'] || 0,
     
         },
     
@@ -105,7 +95,7 @@ price = 499;
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-          price: price || 0,
+         price: attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -118,7 +108,7 @@ price = 499;
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-            price: price || 0,
+           price: attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
@@ -141,7 +131,7 @@ price = 499;
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-          price: price || 0,
+         price: attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -154,7 +144,7 @@ price = 499;
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-            price: price || 0,
+           price: attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
@@ -177,7 +167,7 @@ price = 499;
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-          price: price || 0,
+         price: attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -190,7 +180,7 @@ price = 499;
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-            price: price || 0,
+           price: attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
@@ -213,7 +203,7 @@ price = 499;
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-          price: price || 0,
+         price: attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -226,7 +216,7 @@ price = 499;
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-            price: price || 0,
+           price: attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
