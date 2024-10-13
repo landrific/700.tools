@@ -54,7 +54,7 @@ export async function POST(request: Request) {
           name: attributes['user_name'],
           email: attributes['user_email'],
           status: attributes['status'],
-          renewsAt: attributes['created_at'],
+          renewsAt: renewsAt,
           plan: attributes['first_order_item']['product_name'],
           price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
         },
