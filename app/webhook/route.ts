@@ -44,15 +44,16 @@ price = 499;
       price = 499;
       }
 
-      // Set renewsAt date
-      let renewsAt = attributes['created_at'];
-  if (attributes['product_name'] === "700.tools (1 Month)") {
-    renewsAt.setMonth(renewsAt.getMonth() + 1); // +1 month for monthly subscriptions
-  } else if (attributes['product_name'] === "700.tools (1 Year)") {
-    renewsAt.setFullYear(renewsAt.getFullYear() + 1); // +1 year for yearly subscriptions
-  } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
-    renewsAt.setFullYear(renewsAt.getFullYear() + 100); // +100 years for one-time payments
-  } 
+      let renewsAt = new Date(attributes['created_at']);
+
+      // Adjust renewsAt based on the product_name
+      if (attributes['product_name'] === "700.tools (1 Month)") {
+        renewsAt.setMonth(renewsAt.getMonth() + 1); // Add 1 month for monthly subscriptions
+      } else if (attributes['product_name'] === "700.tools (1 Year)") {
+        renewsAt.setFullYear(renewsAt.getFullYear() + 1); // Add 1 year for yearly subscriptions
+      } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
+        renewsAt.setFullYear(renewsAt.getFullYear() + 100); // Add 100 years for one-time payments
+      }
 
 
   switch (eventName) {
