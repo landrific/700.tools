@@ -22,7 +22,7 @@ export default async function Home() {
     });
   
     if (subscription) {
-      redirect("/create");
+      //redirect("/create");
     }
 
   return <Packs user={user} />;
