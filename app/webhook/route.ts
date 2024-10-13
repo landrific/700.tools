@@ -32,17 +32,18 @@ export async function POST(request: Request) {
   const currentDate = new Date();
 
 
+  const created_at = obj['created_at'];
+  const productName = obj['product_name'];
 
-
-  let renewsAt = new Date(attributes['created_at']);
+  let renewsAt = new Date(created_at);
 
   // Adjust renewsAt based on the product_name
-  if (attributes['product_name'] === "700.tools (1 Month)") {
-    renewsAt.setMonth(renewsAt.getMonth() + 1); // Add 1 month for monthly subscriptions
-  } else if (attributes['product_name'] === "700.tools (1 Year)") {
-    renewsAt.setFullYear(renewsAt.getFullYear() + 1); // Add 1 year for yearly subscriptions
-  } else if (attributes['product_name'] === "700.tools (One Time Payment)") {
-    renewsAt.setFullYear(renewsAt.getFullYear() + 100); // Add 100 years for one-time payments
+  if (productName === '700.tools (1 Month)') {
+    renewsAt.setMonth(renewsAt.getMonth() + 1); // Add 1 month
+  } else if (productName === '700.tools (1 Year)') {
+    renewsAt.setFullYear(renewsAt.getFullYear() + 1); // Add 1 year
+  } else if (productName === '700.tools (One Time Payment)') {
+    renewsAt.setFullYear(renewsAt.getFullYear() + 120); // Add 100 years
   }
       
 
