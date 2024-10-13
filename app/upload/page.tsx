@@ -63,9 +63,7 @@ const SubscriptionPage: React.FC = () => {
         .eq('email', subscriptionData.email)
         .single();
 
-      if (fetchError && fetchError.code !== 'PGRST116') {
-        throw new Error('Failed to fetch subscription.');
-      }
+     
 
       if (existingSubscription) {
         // Update existing subscription
