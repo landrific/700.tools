@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 // Initialize Supabase client outside the component to reuse across renders
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''; // Replace with your Supabase URL
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''; // Replace with your Supabase anon key
+const supabaseUrl = process.env.SUPABASE_URL || ''; // Replace with your Supabase URL
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || ''; // Replace with your Supabase anon key
 const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey);
 
 type SubscriptionData = {
@@ -106,11 +106,13 @@ const SubscriptionPage: React.FC = () => {
   };
 
   return (
+    <>
     <div>
       <h1>Supabase Subscription Example</h1>
       <button onClick={handleClick}>Create/Update Subscription</button>
       {message && <p>{message}</p>}
     </div>
+    </>
   );
 };
 
