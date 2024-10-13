@@ -61,7 +61,7 @@ export async function POST(request: Request) {
           status: attributes['status'],
           renewsAt: attributes['created_at'],
           plan: attributes['first_order_item']['product_name'],
-          price: attributes['total'] || attributes['total_usd'] || 0,
+          price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
         },
     
         create: {
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['first_order_item']['product_name'],
-            price: attributes['total'] || attributes['total_usd'] || 0,
+            price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
     
         },
     
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-         price: attributes['total'] || attributes['total_usd'] || 0,
+         price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -108,7 +108,7 @@ export async function POST(request: Request) {
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-           price: attributes['total'] || attributes['total_usd'] || 0,
+           price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
@@ -131,7 +131,7 @@ export async function POST(request: Request) {
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-         price: attributes['total'] || attributes['total_usd'] || 0,
+         price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -144,7 +144,7 @@ export async function POST(request: Request) {
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-           price: attributes['total'] || attributes['total_usd'] || 0,
+           price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
@@ -167,7 +167,7 @@ export async function POST(request: Request) {
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-         price: attributes['total'] || attributes['total_usd'] || 0,
+         price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -180,7 +180,7 @@ export async function POST(request: Request) {
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-           price: attributes['total'] || attributes['total_usd'] || 0,
+           price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
@@ -203,7 +203,7 @@ export async function POST(request: Request) {
           status: attributes['status'],
           renewsAt: renewsAt,
           plan: attributes['product_name'],
-         price: attributes['total'] || attributes['total_usd'] || 0,
+         price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
             
             
     
@@ -216,7 +216,7 @@ export async function POST(request: Request) {
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['product_name'],
-           price: attributes['total'] || attributes['total_usd'] || 0,
+           price: attributes['first_order_item']['price'] || attributes['total'] || attributes['total_usd'] || 0,
         },
     
        
