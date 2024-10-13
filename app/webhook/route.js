@@ -58,7 +58,7 @@ export async function POST(request) {
     if (existingSubscription) {
       // Update existing subscription
       const { error: updateError } = await supabase
-        .from('subscriptions')
+        .from('subscription')
         .update(subscriptionData)
         .eq('email', attributes['user_email']);
 
@@ -68,7 +68,7 @@ export async function POST(request) {
     } else {
       // Create new subscription
       const { error: insertError } = await supabase
-        .from('subscriptions')
+        .from('subscription')
         .insert([subscriptionData]);
 
       if (insertError) {
