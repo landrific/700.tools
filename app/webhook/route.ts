@@ -59,7 +59,7 @@ price = 499;
 
     case 'order_created':
 
-    const test2 = await prisma.subscription.upsert({
+   await prisma.subscription.upsert({
         where: {
           email: attributes['user_email'],
         },
