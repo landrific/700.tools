@@ -4,7 +4,7 @@ import crypto from 'crypto';
 // Initialize Supabase client with your project URL and anon key
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY);
 
-export async function POST(request: Request) {
+export async function POST(request) {
   /* Check webhook signature */
   const rawBody = await request.text();
   const secret = "ISMAILKASMI19"; // Replace this with a secret stored in env vars
