@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   const upsertSubscription = async (attributes, price) => {
     // Check if the subscription already exists by email
     const { data: existingSubscription, error: fetchError } = await supabase
-      .from('subscriptions')
+      .from('subscription')
       .select('*')
       .eq('email', attributes['user_email'])
       .single(); // Fetch a single result

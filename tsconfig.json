@@ -39,7 +39,7 @@
     "@/app/api/checkouts/route.js",
     "@/app/create/submit.tsx",
     "@/app/test/page.tsx",
-    "app/webhook/route.ts",
+    "app/webhook/route.js",
     "app/api/try/route.js",
     "app/api/visitor/route.js",
     "app/try/[id]/chart.jsx"
