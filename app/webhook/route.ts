@@ -1,5 +1,7 @@
+'use client'
 import prisma from "@/lib/prisma";
 import { createHmac, timingSafeEqual } from 'crypto';
+import { useEffect, useState } from "react";
 
 export async function POST(request: Request) {
   try {
@@ -20,19 +22,35 @@ export async function POST(request: Request) {
     const attributes = data.data.attributes;
     const objId = data.data.id;
 
-    const created_at = attributes.created_at;
+    const createdAt = attributes.created_at;
     const productName = attributes.product_name;
 
-    let renewsAt = new Date(created_at);
+    const [renewsAt, setRenewsAt] = useState(() => new Date(createdAt));
 
-    // Adjust renewsAt based on product_name
-    if (productName === '700.tools (1 Month)') {
-      renewsAt.setMonth(renewsAt.getMonth() + 1);
-    } else if (productName === '700.tools (1 Year)') {
-      renewsAt.setFullYear(renewsAt.getFullYear() + 1);
-    } else if (productName === '700.tools (One Time Payment)') {
-      renewsAt.setFullYear(renewsAt.getFullYear() + 100); // Adjust to 100 years for "one-time payment"
-    }
+    useEffect(() => {
+      const adjustRenewsAt = () => {
+        const currentDate = new Date(createdAt);
+        
+        if (productName === '700.tools (1 Month)') {
+          const currentMonth = currentDate.getMonth();
+          currentDate.setMonth(currentMonth + 1);
+  
+          // Handle month overflow
+          if (currentDate.getMonth() !== (currentMonth + 1) % 12) {
+            currentDate.setDate(0); // Set to the last day of the previous month if overflow
+          }
+        } else if (productName === '700.tools (1 Year)') {
+          currentDate.setFullYear(currentDate.getFullYear() + 1);
+        } else if (productName === '700.tools (One Time Payment)') {
+          currentDate.setFullYear(currentDate.getFullYear() + 100); // 100-year extension
+        }
+  
+        setRenewsAt(currentDate); // Update the state
+      };
+  
+      adjustRenewsAt();
+    }, [createdAt, productName]);
+
 
     // Subscription management logic
     const subscriptionData = {
