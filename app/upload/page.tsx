@@ -15,7 +15,7 @@ type SubscriptionData = {
   status: string;
   product_name: string;
   price: number;
-  renews_at: string;
+  renews_at: Date;
 };
 
 const SubscriptionPage: React.FC = () => {
@@ -32,6 +32,14 @@ const SubscriptionPage: React.FC = () => {
     const randomIndex = Math.floor(Math.random() * products.length);
     const randomProduct = products[randomIndex];
 
+      // Set renewsAt date
+  let renewsAt = new Date(); // Default renewsAt is now
+  
+ 
+    renewsAt.setFullYear(renewsAt.getFullYear() + 100); // +100 years for one-time payments
+  
+
+
     return {
       order_id: 'order_' + Math.random().toString(36).substring(2, 10), // Random order ID
       name: 'User_' + Math.random().toString(36).substring(2, 10), // Random user name
@@ -39,27 +47,18 @@ const SubscriptionPage: React.FC = () => {
       status: 'active', // Example status
       product_name: randomProduct.name,
       price: randomProduct.price,
-      renews_at: calculateRenewalDate(randomProduct.duration, randomProduct.unit), // Calculate renew date
+      renews_at: renewsAt, // Calculate renew date
     };
   };
 
-  // Function to calculate renew date
-  const calculateRenewalDate = (duration: number, unit: 'month' | 'year'): string => {
-    const renewsAt = new Date();
-    if (unit === 'month') {
-      renewsAt.setMonth(renewsAt.getMonth() + duration);
-    } else if (unit === 'year') {
-      renewsAt.setFullYear(renewsAt.getFullYear() + duration);
-    }
-    return renewsAt.toISOString(); // Return as ISO string
-  };
+ 
 
   // Function to create or update a subscription in Supabase
   const upsertSubscription = async (subscriptionData: SubscriptionData) => {
     try {
       // Check if the subscription already exists by email
       const { data: existingSubscription, error: fetchError } = await supabase
-        .from('subscriptions')
+        .from('subscription')
         .select('*')
         .eq('email', subscriptionData.email)
         .single();
@@ -71,7 +70,7 @@ const SubscriptionPage: React.FC = () => {
       if (existingSubscription) {
         // Update existing subscription
         const { error: updateError } = await supabase
-          .from('subscriptions')
+          .from('subscription')
           .update(subscriptionData)
           .eq('email', subscriptionData.email);
 
@@ -83,7 +82,7 @@ const SubscriptionPage: React.FC = () => {
       } else {
         // Create new subscription
         const { error: insertError } = await supabase
-          .from('subscriptions')
+          .from('subscription')
           .insert([subscriptionData]);
 
         if (insertError) {
