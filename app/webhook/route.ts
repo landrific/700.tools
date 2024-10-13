@@ -69,7 +69,7 @@ price = 499;
           name: attributes['user_name'],
           email: attributes['user_email'],
           status: attributes['status'],
-          renewsAt: renewsAt,
+          renewsAt: attributes['created_at'],
           plan: attributes['first_order_item']['product_name'],
           price: attributes['total'],
         },
