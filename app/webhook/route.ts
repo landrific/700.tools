@@ -71,7 +71,7 @@ price = 499;
           status: attributes['status'],
           renewsAt: attributes['created_at'],
           plan: attributes['first_order_item']['product_name'],
-          price: attributes['total'],
+          price: attributes['total'] || attributes['total_usd'],
         },
     
         create: {
@@ -81,7 +81,7 @@ price = 499;
             status: attributes['status'],
             renewsAt: renewsAt,
             plan: attributes['first_order_item']['product_name'],
-            price: attributes['total'],
+            price: attributes['total'] || attributes['total_usd'],
     
         },
     
