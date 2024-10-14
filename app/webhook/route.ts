@@ -64,12 +64,7 @@ await supabase
  .select();
       
 
-    if (error) {
-      console.error('Error upserting subscription:', error);
-      return new Response('Internal Server Error', { status: 500 });
-    }
-
-    return new Response('OK', { status: 200 });
+    
 
   default:
     return new Response('Event not handled', { status: 400 });
