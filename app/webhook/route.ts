@@ -35,11 +35,23 @@ const subscriptionData = {
   name: attributes.user_name,
   email: attributes.user_email,
   status: attributes.status,
-  renewsAt: renews_at, // Immediately invoked function expression (IIFE) to calculate renewsAt
+  renewsAt: (function() {
+    const baseDate = new Date(created_at);
+
+    // Adjust the date based on the productName
+    if (productName === '700.tools (1 Month)') {
+      renews_at
+    } else if (productName === '700.tools (1 Year)') {
+      renews_at
+    } else if (productName === '700.tools (One Time Payment)') {
+      baseDate.setFullYear(baseDate.getFullYear() + 100); // Add 100 years for one-time payment
+    }
+    
+    return baseDate; // Return the adjusted date
+  })(),  // Immediately invoked function expression (IIFE) to calculate renewsAt
   plan: attributes.first_order_item?.product_name || attributes.product_name,
   price: attributes.total || attributes.total_usd || attributes.first_order_item?.price || 0,
 };
-
 
     
 
