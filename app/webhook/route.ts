@@ -27,6 +27,7 @@ export async function POST(request: Request) {
     
     const created_at = attributes.created_at;
 const productName = attributes.product_name;
+const renews_at = attributes.renews_at;
 
 // Subscription management logic with inline renewsAt calculation
 const subscriptionData = {
@@ -35,22 +36,26 @@ const subscriptionData = {
   email: attributes.user_email,
   status: attributes.status,
   renewsAt: (function() {
+    if (renews_at) {
+      // If renews_at is already provided, use it for all products except "One Time Payment"
+      return new Date(renews_at);
+    }
+
     const baseDate = new Date(created_at);
 
-    // Adjust the date based on the productName
-    if (productName === '700.tools (1 Month)') {
-      baseDate.setMonth(baseDate.getMonth() + 1); // Add 1 month
-    } else if (productName === '700.tools (1 Year)') {
-      baseDate.setFullYear(baseDate.getFullYear() + 1); // Add 1 year
-    } else if (productName === '700.tools (One Time Payment)') {
+    // Adjust the date only for "One Time Payment" case
+    if (productName === '700.tools (One Time Payment)') {
       baseDate.setFullYear(baseDate.getFullYear() + 100); // Add 100 years for one-time payment
+      return baseDate;
     }
-    
-    return baseDate; // Return the adjusted date
-  })(),  // Immediately invoked function expression (IIFE) to calculate renewsAt
+
+    // For other cases, return baseDate as a fallback (though renews_at should be present)
+    return baseDate;
+  })(), // Immediately invoked function expression (IIFE) to calculate renewsAt
   plan: attributes.first_order_item?.product_name || attributes.product_name,
   price: attributes.total || attributes.total_usd || attributes.first_order_item?.price || 0,
 };
+
 
     
 
