@@ -57,12 +57,14 @@ switch (eventName) {
   case 'subscription_payment_failed':
   case 'subscription_updated':
   case 'subscription_cancelled':
-    // Supabase "upsert" using insert with onConflict
-    const { error } = await supabase
-      .from('subscription') // Assuming the table name is 'subscriptions'
-      .insert([subscriptionData], { returning: 'minimal' }) // Insert the data
-      .onConflict('user_email') // Upsert conflict on email
-      .merge(); // Merge updates if conflict occurs
+    
+
+ // Proceed to upsert the form data
+ const { data, error } = await supabase
+ .from('Subscription')
+ .upsert(subscriptionData)
+ .select();
+      
 
     if (error) {
       console.error('Error upserting subscription:', error);
