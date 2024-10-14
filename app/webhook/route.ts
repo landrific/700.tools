@@ -58,7 +58,7 @@ switch (eventName) {
     
 
  // Proceed to upsert the form data
- const { data, error } = await supabase
+await supabase
  .from('Subscription')
  .upsert(subscriptionData)
  .select();
