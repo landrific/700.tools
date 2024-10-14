@@ -35,23 +35,7 @@ const subscriptionData = {
   name: attributes.user_name,
   email: attributes.user_email,
   status: attributes.status,
-  renewsAt: (function() {
-    if (renews_at) {
-      // If renews_at is already provided, use it for all products except "One Time Payment"
-      return new Date(renews_at);
-    }
-
-    const baseDate = new Date(created_at);
-
-    // Adjust the date only for "One Time Payment" case
-    if (productName === '700.tools (One Time Payment)') {
-      baseDate.setFullYear(baseDate.getFullYear() + 100); // Add 100 years for one-time payment
-      return baseDate;
-    }
-
-    // For other cases, return baseDate as a fallback (though renews_at should be present)
-    return baseDate;
-  })(), // Immediately invoked function expression (IIFE) to calculate renewsAt
+  renewsAt: renews_at, // Immediately invoked function expression (IIFE) to calculate renewsAt
   plan: attributes.first_order_item?.product_name || attributes.product_name,
   price: attributes.total || attributes.total_usd || attributes.first_order_item?.price || 0,
 };
