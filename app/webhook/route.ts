@@ -1,7 +1,12 @@
 import prisma from "@/lib/prisma";
 import { createHmac, timingSafeEqual } from 'crypto';
 
+import { createClient } from '@supabase/supabase-js';
 
+// Initialize Supabase client
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+const supabase = createClient(supabaseUrl!, supabaseKey!);
 
 
 export async function POST(request: Request) {
@@ -46,24 +51,32 @@ const subscriptionData = {
 
     
 
-    switch (eventName) {
-      case 'order_created':
-      case 'subscription_created':
-      case 'subscription_payment_failed':
-      case 'subscription_updated':
-      case 'subscription_cancelled':
-        await prisma.subscription.upsert({
-          where: { email: attributes.user_email },
-          update: subscriptionData,
-          create: subscriptionData,
-        });
-        return new Response('OK', { status: 200 });
+switch (eventName) {
+  case 'order_created':
+  case 'subscription_created':
+  case 'subscription_payment_failed':
+  case 'subscription_updated':
+  case 'subscription_cancelled':
+    // Supabase "upsert" using insert with onConflict
+    const { error } = await supabase
+      .from('subscription') // Assuming the table name is 'subscriptions'
+      .insert([subscriptionData], { returning: 'minimal' }) // Insert the data
+      .onConflict('user_email') // Upsert conflict on email
+      .merge(); // Merge updates if conflict occurs
 
-      default:
-        return new Response('Event not handled', { status: 400 });
+    if (error) {
+      console.error('Error upserting subscription:', error);
+      return new Response('Internal Server Error', { status: 500 });
     }
-  } catch (error) {
-    console.error('Error handling webhook:', error);
-    return new Response('Internal Server Error', { status: 500 });
-  }
+
+    return new Response('OK', { status: 200 });
+
+  default:
+    return new Response('Event not handled', { status: 400 });
+}
+} catch (error) {
+console.error('Error handling webhook:', error);
+return new Response('Internal Server Error', { status: 500 });
+}
+
 }
