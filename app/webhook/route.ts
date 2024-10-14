@@ -60,7 +60,7 @@ switch (eventName) {
  // Proceed to upsert the form data
 await supabase
  .from('Subscription')
- .upsert(subscriptionData)
+ .upsert([subscriptionData])
  .select();
       
 
