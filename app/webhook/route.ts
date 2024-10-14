@@ -55,19 +55,21 @@ switch (eventName) {
   case 'subscription_payment_failed':
   case 'subscription_updated':
   case 'subscription_cancelled':
-    
+   // Perform upsert to the Supabase table
+   const { error } = await supabase
+   .from('Subscription')  // Ensure table name is correct
+   .upsert([subscriptionData])
+   .select(); // Optionally select inserted/updated rows to verify
 
- // Proceed to upsert the form data
-await supabase
- .from('Subscription')
- .upsert([subscriptionData])
- .select();
-      
+ if (error) {
+   console.error('Error during upsert:', error);
+   return new Response('Internal Server Error', { status: 500 });
+ }
 
-    
+ return new Response('OK', { status: 200 });
 
-  default:
-    return new Response('Event not handled', { status: 400 });
+default:
+ return new Response('Event not handled', { status: 400 });
 }
 } catch (error) {
 console.error('Error handling webhook:', error);
