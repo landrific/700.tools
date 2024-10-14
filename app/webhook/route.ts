@@ -2,24 +2,6 @@ import prisma from "@/lib/prisma";
 import { createHmac, timingSafeEqual } from 'crypto';
 
 
-function calculateRenewalDate(created_at: string, productName: string): Date {
-  const createdAtDate = new Date(created_at);
-  
-  if (productName === '700.tools (1 Month)') {
-    // Add 1 month to createdAtDate
-    createdAtDate.setMonth(createdAtDate.getMonth() + 1);
-
-  } else if (productName === '700.tools (1 Year)') {
-    // Add 1 year to createdAtDate
-    createdAtDate.setFullYear(createdAtDate.getFullYear() + 1);
-
-  } else if (productName === '700.tools (One Time Payment)') {
-    // Add 100 years to createdAtDate for "One Time Payment"
-    createdAtDate.setFullYear(createdAtDate.getFullYear() + 100);
-  }
-
-  return createdAtDate;
-}
 
 
 export async function POST(request: Request) {
@@ -43,23 +25,33 @@ export async function POST(request: Request) {
 
    
     
-    // Usage in your main logic
     const created_at = attributes.created_at;
-    const productName = attributes.product_name;
+const productName = attributes.product_name;
+
+// Subscription management logic with inline renewsAt calculation
+const subscriptionData = {
+  orderId: attributes.order_number || attributes.order_id,
+  name: attributes.user_name,
+  email: attributes.user_email,
+  status: attributes.status,
+  renewsAt: (function() {
+    const baseDate = new Date(created_at);
+
+    // Adjust the date based on the productName
+    if (productName === '700.tools (1 Month)') {
+      baseDate.setMonth(baseDate.getMonth() + 1); // Add 1 month
+    } else if (productName === '700.tools (1 Year)') {
+      baseDate.setFullYear(baseDate.getFullYear() + 1); // Add 1 year
+    } else if (productName === '700.tools (One Time Payment)') {
+      baseDate.setFullYear(baseDate.getFullYear() + 100); // Add 100 years for one-time payment
+    }
     
-    // Calculate renewsAt based on created_at and product_name
-    const renewsAt = new Date();
-    
-    // Subscription management logic
-    const subscriptionData = {
-      orderId: attributes.order_number || attributes.order_id,
-      name: attributes.user_name,
-      email: attributes.user_email,
-      status: attributes.status,
-      renewsAt: renewsAt,  // Calculated renewsAt
-      plan: attributes.first_order_item?.product_name || attributes.product_name,
-      price: attributes.total || attributes.total_usd || attributes.first_order_item?.price || 0,
-    };
+    return baseDate; // Return the adjusted date
+  })(),  // Immediately invoked function expression (IIFE) to calculate renewsAt
+  plan: attributes.first_order_item?.product_name || attributes.product_name,
+  price: attributes.total || attributes.total_usd || attributes.first_order_item?.price || 0,
+};
+
     
 
     switch (eventName) {
